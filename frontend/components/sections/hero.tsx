@@ -1,0 +1,84 @@
+import { Camera, Coffee, Fuel, Map, Mountain, Route, Tent } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const categories = [
+  { icon: Route, label: "เส้นทางแนะนำ", sub: "Route" },
+  { icon: Coffee, label: "คาเฟ่", sub: "Cafe" },
+  { icon: Tent, label: "ลานกางเต็นท์", sub: "Camping" },
+  { icon: Camera, label: "จุดถ่ายรูป", sub: "Photo Spot" },
+  { icon: Mountain, label: "จุดชมวิว", sub: "View Point" },
+  { icon: Fuel, label: "ปั๊มน้ำมัน", sub: "Gas Station" },
+];
+
+export function Hero() {
+  return (
+    <section className="relative min-h-screen overflow-hidden px-5 pb-12 pt-28">
+      <div className="absolute inset-0 -z-10">
+        <img
+          src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90"
+          alt="Road trip mountain"
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-cream via-transparent to-cream/20" />
+      </div>
+
+      <div className="mx-auto grid max-w-7xl items-center gap-10 pt-12 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          <div className="mb-5 inline-flex rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-forest shadow-soft backdrop-blur">
+            🌿 Roava Prototype v0.1
+          </div>
+          <h1 className="max-w-2xl text-5xl font-black leading-tight tracking-tight text-slate md:text-7xl">
+            ออกเดินทาง...
+            <span className="block text-forest">ง่ายกว่าที่เคย</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-slate/75">
+            วางแผน Road Trip ค้นหาสถานที่ สร้างเส้นทาง และเช็กข้อมูลสำคัญในที่เดียว
+            เหลือแค่แพ็กกระเป๋าแล้วออกเดินทาง
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button className="text-base">เริ่มวางแผนทริป</Button>
+            <Button variant="secondary" className="gap-2 text-base"><Map size={18} /> ดูเส้นทางแนะนำ</Button>
+          </div>
+        </div>
+
+        <div className="rounded-3xl border border-white/70 bg-white/70 p-4 shadow-soft backdrop-blur-xl">
+          <div className="rounded-[1.35rem] bg-cream p-4">
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <div className="text-sm font-semibold text-forest">Ready to Go</div>
+                <div className="text-xs text-slate/60">Route readiness summary</div>
+              </div>
+              <span className="rounded-full bg-forest px-3 py-1 text-xs font-bold text-white">92%</span>
+            </div>
+            <div className="grid gap-3">
+              {[
+                ["ร้านเปิด", "ตรวจล่าสุด 2 ชม. ก่อน"],
+                ["น้ำมัน", "มีปั๊มก่อนขึ้นเขา"],
+                ["ฝน", "โอกาส 20%"],
+                ["ระยะทาง", "420 กม. / 3 วัน"],
+              ].map(([title, value]) => (
+                <div key={title} className="flex items-center justify-between rounded-2xl bg-white p-4">
+                  <div className="font-semibold">{title}</div>
+                  <div className="text-sm text-slate/60">{value}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-12 max-w-6xl rounded-3xl bg-white/90 p-4 shadow-soft backdrop-blur">
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-6">
+          {categories.map((item) => (
+            <div key={item.label} className="rounded-2xl p-4 text-center transition hover:bg-cream">
+              <item.icon className="mx-auto mb-2 text-forest" />
+              <div className="text-sm font-bold">{item.label}</div>
+              <div className="text-xs text-slate/50">{item.sub}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
