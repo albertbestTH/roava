@@ -12,7 +12,7 @@ export function HeroSection({ categoryShortcuts }: { categoryShortcuts: Category
         <p>วางแผน Road Trip ค้นหาสถานที่ และสร้างเส้นทางในที่เดียว พร้อมข้อมูลที่ช่วยให้ตัดสินใจได้เร็วขึ้น</p>
         <div className="hero-actions">
           <a className="primary-button" href="#map">เริ่มวางแผนทริป</a>
-          <a className="secondary-button" href="#routes"><Play size={16} /> ดูเส้นทางแนะนำ</a>
+          <a className="secondary-button" href="/routes"><Play size={16} /> ดูเส้นทางแนะนำ</a>
         </div>
       </div>
       <CategoryDock shortcuts={categoryShortcuts} />
