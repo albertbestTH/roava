@@ -1,3 +1,7 @@
+> Superseded: Superseded for product architecture by docs/information-architecture.md and docs/data-contracts.md. Keep as historical technical context only.
+>
+> Do not use this document as the source of truth when it conflicts with the Sprint 02.5 documentation index in docs/README.md.
+
 # System Architecture
 
 > Version 0.1  

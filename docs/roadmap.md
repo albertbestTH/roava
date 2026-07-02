@@ -1,3 +1,7 @@
+> Superseded: Superseded by docs/project-status.md and docs/mvp-scope.md for current sprint planning.
+>
+> Do not use this document as the source of truth when it conflicts with the Sprint 02.5 documentation index in docs/README.md.
+
 # Product Roadmap
 
 > Version 0.2  

@@ -1,84 +1,38 @@
-# Thailand Travel Platform — Sprint 01 Foundation Pack
 
-เวอร์ชันเอกสาร: 0.1  
-วันที่: 1 กรกฎาคม 2026  
-สถานะ: Foundation / ก่อนเริ่มพัฒนา
+# Roava
 
-## เป้าหมายของแพ็กนี้
+Road Trip Community Platform for travelers in Thailand.
 
-แพ็กนี้เป็นเอกสารตั้งต้นสำหรับพัฒนา Thailand Travel Platform ด้วยแนวทาง Custom Build
+Current documentation source of truth: docs/README.md
 
-เทคโนโลยีหลักที่เลือกไว้:
+## Current Sprint
 
-- Frontend: Next.js + TypeScript
-- Database / Auth / Storage: Supabase
-- Automation: n8n
-- Deployment: Vercel
-- Maps: Google Maps หรือ Mapbox — ตัดสินใจขั้นสุดท้ายใน Sprint 02
-- AI: ยังไม่อยู่ใน MVP
+Sprint 02.5: Product Alignment Reset
 
-## โครงสร้างไฟล์
+This repository was originally started as a generic Thailand Travel Platform foundation pack. The current approved product direction is Roava: a road-trip community platform focused first on motorcycle road-trip travelers in Thailand, with architecture that can later support car travelers, campers, and broader road-trip users.
 
-```text
-Sprint-01-Foundation-Pack/
-├── README.md
-├── docs/
-│   ├── vision.md
-│   ├── product-principles.md
-│   ├── roadmap.md
-│   ├── feature-backlog.md
-│   ├── user-flow.md
-│   ├── sitemap.md
-│   ├── system-architecture.md
-│   ├── database-schema.md
-│   ├── decision-log.md
-│   └── risk-register.md
-└── database/
-    ├── README.md
-    └── schema-draft.sql
-```
+## Recommended Reading
 
-## MVP ที่ตกลงไว้
+Start here:
 
-ผู้ใช้ต้องสามารถ:
+1. docs/README.md
+2. docs/product-brief.md
+3. docs/mvp-scope.md
+4. docs/user-journey.md
+5. docs/information-architecture.md
+6. docs/data-contracts.md
+7. docs/project-status.md
 
-1. เปิดแผนที่ประเทศไทยและเลือกจังหวัด
-2. ดูรายการสถานที่ในจังหวัด
-3. เปิดหน้ารายละเอียดสถานที่
-4. ค้นหาและกรองสถานที่
-5. บันทึกสถานที่โปรด
-6. เลือกสถานที่และจัดลำดับ Route
-7. เปิด Route ต่อใน Google Maps
-8. เห็นสถานะและวันที่ตรวจสอบข้อมูลล่าสุด
+## Frontend
 
-## สิ่งที่ยังไม่ทำใน MVP
+The frontend lives in frontend/ and currently contains:
 
-- AI ตรวจร้านเปิด–ปิดอัตโนมัติ
-- Scraping Facebook อัตโนมัติ
-- Push Notification ก่อนเดินทาง
-- Business Claim
-- Community Editing เต็มรูปแบบ
-- Travel Passport / Achievement
-- ระบบรีวิวเต็มรูปแบบ
+- Public Roava homepage
+- Separated mobile preview route at /mobile-preview
+- Mock UI and mock data only
 
-## วิธีอัปโหลดเข้า GitHub
+## Historical Notes
 
-1. แตกไฟล์ ZIP
-2. เข้า Repository `thailand-travel-platform`
-3. กด **Add file → Upload files**
-4. ลากโฟลเดอร์และไฟล์ทั้งหมดลงในหน้า Upload
-5. Commit message:
+Older Sprint 01 documents are preserved for context. Files marked as superseded are not the current source of truth.
 
-```text
-Add Sprint 01 foundation pack
-```
-
-## Definition of Done — Sprint 01
-
-Sprint 01 ถือว่าเสร็จเมื่อ:
-
-- เอกสารทั้งหมดถูกอัปโหลดเข้า GitHub
-- Founder ยืนยันขอบเขต MVP
-- Database model ได้รับการยืนยัน
-- User Flow และ Sitemap พร้อมใช้ทำ Wireframe
-- พร้อมเริ่ม Sprint 02: UX/UI และ Prototype
+Product changes require Founder approval before implementation.

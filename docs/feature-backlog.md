@@ -1,3 +1,7 @@
+> Superseded: Superseded by docs/mvp-scope.md for current MVP scope.
+>
+> Do not use this document as the source of truth when it conflicts with the Sprint 02.5 documentation index in docs/README.md.
+
 # Prioritized Feature Backlog
 
 > Version 0.2 — MoSCoW  

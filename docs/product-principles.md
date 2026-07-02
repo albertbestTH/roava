@@ -1,3 +1,7 @@
+> Superseded: Superseded by docs/product-brief.md for current product principles.
+>
+> Do not use this document as the source of truth when it conflicts with the Sprint 02.5 documentation index in docs/README.md.
+
 # Product Principles
 
 > Version 0.2  

@@ -1,3 +1,7 @@
+> Superseded: Superseded for product-level data shape by docs/data-contracts.md. Keep as historical schema draft only.
+>
+> Do not use this document as the source of truth when it conflicts with the Sprint 02.5 documentation index in docs/README.md.
+
 # Database Schema
 
 > Version 0.2  

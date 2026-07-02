@@ -1,3 +1,7 @@
+> Superseded: Superseded by docs/user-journey.md for current user journeys.
+>
+> Do not use this document as the source of truth when it conflicts with the Sprint 02.5 documentation index in docs/README.md.
+
 # User Flow
 
 > Version 0.1  

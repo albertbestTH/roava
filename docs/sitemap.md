@@ -1,3 +1,7 @@
+> Superseded: Superseded by docs/information-architecture.md for proposed MVP routes.
+>
+> Do not use this document as the source of truth when it conflicts with the Sprint 02.5 documentation index in docs/README.md.
+
 # Sitemap
 
 > Version 0.1  
