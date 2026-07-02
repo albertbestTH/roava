@@ -5,6 +5,31 @@ Command: Plan
 Owner: COT / Founder approval required before execution
 Recommended commit message: docs: plan thailand core dataset foundation
 
+## Foundation-Data-01A Implementation Note
+
+Status: Complete
+Command: Execute
+Recommended commit message: refactor: modularize thailand data foundation
+
+Foundation-Data-01A prepares the current mock dataset for future Thailand-wide expansion without generating the 77-province dataset yet.
+
+Completed:
+
+- Refactored existing province data into region-based modules under frontend/data/thailand/provinces.
+- Refactored existing place data into province-based modules under frontend/data/thailand/places.
+- Refactored existing route data into region-based modules under frontend/data/thailand/routes, owned by each route's primary province.
+- Kept frontend/data/provinces.ts, frontend/data/places.ts, and frontend/data/routes.ts as compatibility exports so mock-db, search, pages, links, and UI behavior remain unchanged.
+- Added reusable optional provenance/source metadata types for future verified real-world data.
+- Updated the DataVerification contract documentation with the optional provenance fields.
+
+Not completed in 01A:
+
+- No new provinces were added.
+- No new places were added.
+- No new routes were added.
+- No new coordinates, source claims, or factual claims were invented.
+- The 77-province dataset remains a future approved data sprint.
+
 ## Goal
 
 Prepare the foundation plan for Thailand's core Roava dataset before Discovery work expands further.

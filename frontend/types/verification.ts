@@ -1,3 +1,5 @@
+import type { DataProvenance, SourceMetadata } from "./provenance";
+
 export type VerificationStatus = "verified" | "needs_check" | "stale" | "unknown";
 
 export interface DataVerification {
@@ -6,5 +8,7 @@ export interface DataVerification {
   verifiedBy?: string;
   sourceLabel?: string;
   sourceUrl?: string;
+  sources?: SourceMetadata[];
+  provenance?: DataProvenance;
   note?: string;
 }

@@ -248,12 +248,31 @@ Important fields:
 ## DataVerification
 
 ~~~typescript
+type SourceMetadata = {
+  id: string;
+  label: string;
+  type: "official" | "editorial" | "community" | "map" | "partner" | "unknown";
+  url?: string;
+  retrievedAt?: string;
+  note?: string;
+};
+
+type DataProvenance = {
+  sourceIds: string[];
+  confidence: "high" | "medium" | "low" | "unknown";
+  reviewedAt?: string;
+  reviewedBy?: string;
+  note?: string;
+};
+
 type DataVerification = {
   status: "verified" | "needs_check" | "stale" | "unknown";
   lastVerifiedAt?: string;
   verifiedBy?: string;
   sourceLabel?: string;
   sourceUrl?: string;
+  sources?: SourceMetadata[];
+  provenance?: DataProvenance;
   note?: string;
 };
 ~~~
@@ -263,6 +282,7 @@ Important fields:
 - status: Required for public trust display.
 - lastVerifiedAt: Required whenever data has been checked.
 - sourceLabel and sourceUrl: Help admins understand provenance.
+- sources and provenance: Optional structured metadata for future verified real-world data. These fields are additive and do not require existing mock records to change.
 - note: Allows short explanation without turning the UI into a review feed.
 
 ## InformationReport

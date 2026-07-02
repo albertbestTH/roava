@@ -1,23 +1,23 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: RDK v1.0 Roava Development Kit
+Sprint: Foundation-Data-01A Modular Thailand Data Foundation
 Status: Source of truth
 Last updated: 2 July 2026
 
 ## Latest Implementation Update
 
-RDK v1.0 - Roava Development Kit is complete.
+Foundation-Data-01A - Modular Thailand Data Foundation is complete.
 
-Created permanent Codex execution instructions, sprint brief storage rules, a sprint template, Definition of Done standards, and a validation checklist. Updated the documentation reading order so future Codex work can use shorter approved sprint prompts.
+Refactored the current province, place, and route mock datasets into scalable region/province-based modules while preserving existing records, imports, mock-db behavior, search behavior, links, and UI output. Added optional provenance/source metadata contracts for future verified real-world data without attaching unverified sources to current mock records.
 
 Next planned sprint: Sprint 03.7 - Search UI Entry Point.
 
 ## Current Sprint
 
-RDK v1.0: Roava Development Kit
+Foundation-Data-01A: Modular Thailand Data Foundation
 
-Goal: Create a permanent development kit so future Codex work can use short sprint prompts instead of long repeated prompts.
+Goal: Prepare the current Thailand mock dataset for future expansion by modularizing data files and adding reusable provenance metadata structure.
 
 Status: Complete
 
@@ -51,6 +51,9 @@ Recommended focus:
 - Province discovery pages
 - Expanded mock route and province coverage
 - Roava Development Kit documentation
+- Prompt Protocol documentation
+- Foundation data planning brief
+- Modular Thailand data foundation
 
 ## In Progress
 
@@ -73,6 +76,7 @@ Recommended focus:
 
 - MVP scope can become too broad if AI, reviews, booking, or full community editing are pulled forward too early.
 - Route and place data may become hardcoded in UI if contracts and repository flow are not followed.
+- Modular data exports must stay compatible with mock-db so future dataset growth does not leak raw data imports into pages or components.
 - Province pages depend on Route.provinceIds and Place.provinceId staying consistent with Province.id values.
 - Verification freshness is central to trust but requires admin workflow and data discipline.
 - Google Maps export may have practical limitations around stop count and URL formats.
@@ -108,6 +112,7 @@ Recommended focus:
 
 - The frontend contains the approved public homepage direction and a separated mobile preview route.
 - Routes, places, provinces, categories, and search projections currently use mock data only.
+- Province, place, and route data are now split into region/province-based modules and re-exported through the original data entry points for compatibility.
 - Province listing and detail pages are now available through /provinces and /provinces/[slug].
 - The existing database draft remains historical and should not be run as production schema without review.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.
