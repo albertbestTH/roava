@@ -1,23 +1,23 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: Foundation-Data-01B Thailand Province Dataset Expansion
+Sprint: Foundation-Data-02A Province Anchor Destinations
 Status: Source of truth
 Last updated: 2 July 2026
 
 ## Latest Implementation Update
 
-Foundation-Data-01B - Thailand Province Dataset Expansion is complete.
+Foundation-Data-02A - Province Anchor Destinations is complete.
 
-Expanded the Province dataset to all 77 province-level entries, including Bangkok, using the modular frontend/data/thailand/provinces structure. Existing 17 province records and route/place relationships remain stable. Added dataset-level DOPA provenance metadata and documented Roava's six-region discovery convention.
+Added one source-backed anchor destination for every province that did not yet have place coverage. The Place dataset now covers all 77 province-level entries while preserving existing place records, route relationships, mock-db behavior, search projections, and UI behavior.
 
 Next planned sprint: Sprint 03.7 - Search UI Entry Point.
 
 ## Current Sprint
 
-Foundation-Data-01B: Thailand Province Dataset Expansion
+Foundation-Data-02A: Province Anchor Destinations
 
-Goal: Expand the province dataset to all 77 official Thai province-level entries while preserving current Places, Routes, links, search projections, and UI behavior.
+Goal: Add at least one stable, source-backed anchor destination for each Thai province without adding descriptions, coordinates, images, routes, or UI changes.
 
 Status: Complete
 
@@ -55,6 +55,7 @@ Recommended focus:
 - Foundation data planning brief
 - Modular Thailand data foundation
 - Thailand province dataset expansion to 77 province-level entries
+- Province anchor destination coverage for all 77 province-level entries
 
 ## In Progress
 
@@ -81,6 +82,7 @@ Recommended focus:
 - Province pages depend on Route.provinceIds and Place.provinceId staying consistent with Province.id values.
 - Verification freshness is central to trust but requires admin workflow and data discipline.
 - New province records intentionally omit descriptions and images until verified source-backed editorial data is approved.
+- New anchor destinations intentionally omit optional facts until a deeper editorial verification pass approves them.
 - Google Maps export may have practical limitations around stop count and URL formats.
 - Supabase implementation before contract approval may lock the project into premature schema decisions.
 
@@ -116,6 +118,7 @@ Recommended focus:
 - Routes, places, provinces, categories, and search projections currently use mock data only.
 - Province, place, and route data are now split into region/province-based modules and re-exported through the original data entry points for compatibility.
 - Province data now covers all 77 province-level entries; new province records remain minimal until verified editorial content is approved.
+- Place data now has at least one destination record for every province-level entry; new anchor records are minimal and source-backed.
 - Province listing and detail pages are now available through /provinces and /provinces/[slug].
 - The existing database draft remains historical and should not be run as production schema without review.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.

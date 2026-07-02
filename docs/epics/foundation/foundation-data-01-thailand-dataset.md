@@ -69,6 +69,38 @@ Not completed in 01B:
 - No unverified province descriptions were invented.
 - No Supabase work was added.
 
+## Foundation-Data-02A Implementation Note
+
+Status: Complete
+Command: Execute
+Recommended commit message: feat: add province anchor destinations
+
+Foundation-Data-02A adds province coverage for destination discovery by ensuring every one of Thailand's 77 province-level entries has at least one place record.
+
+Completed:
+
+- Added 60 new anchor destination place records for provinces that previously had no place module.
+- Preserved all existing place IDs, slugs, records, links, and module contents.
+- Kept each new place minimal: required Place fields, category, `anchor-destination` tag, empty gallery, and source-backed verification metadata.
+- Added provenance metadata to every new place through `verification.sourceLabel`, `verification.sourceUrl`, `verification.sources`, and `verification.provenance`.
+- Used Tourism Authority of Thailand attraction pages as the source reference for the new anchor destination batch.
+- Kept `frontend/data/places.ts` as the compatibility export consumed by mock-db and search.
+- Kept Routes unchanged.
+
+Data rules followed:
+
+- No coordinates were added.
+- No opening hours were added.
+- No descriptions were added.
+- No images were added.
+- No commercial cafes, hotels, or temporary businesses were added.
+- Unavailable optional fields were left empty.
+
+Known data note:
+
+- The new anchors provide province coverage and search/discovery structure.
+- Future editorial passes should review each anchor page manually before adding descriptions, road-trip notes, images, coordinates, or operating details.
+
 ## Goal
 
 Prepare the foundation plan for Thailand's core Roava dataset before Discovery work expands further.
