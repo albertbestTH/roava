@@ -7,11 +7,11 @@ Last updated: 2 July 2026
 
 ## Latest Implementation Update
 
-Sprint 03.4 - Search Foundation + Search Projection Layer is complete.
+Sprint 03.5.5 - Design System Specification is complete.
 
-Implemented a mock-data-backed search projection layer for routes, places, and provinces without changing UI, adding pages, changing domain contracts, adding dependencies, or connecting Supabase.
+Documented the approved Roava visual language, typography direction, color tokens, spacing, layout, shape, elevation, component rules, imagery, motion, accessibility, and design governance. This was a documentation-only sprint with no application code, CSS, dependency, route, Supabase, or UI changes.
 
-Next planned sprint: Sprint 03.5 - Dynamic Places.
+Next planned sprint: Sprint 03.6 - Province Discovery.
 
 ## Current Sprint
 
