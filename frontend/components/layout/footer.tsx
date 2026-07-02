@@ -2,7 +2,7 @@ import { Mountain } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate/10 px-5 py-10">
+    <footer className="border-t border-slate/10 bg-cream px-5 py-10">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 md:flex-row">
         <div>
           <div className="flex items-center gap-3 text-forest">
@@ -13,7 +13,7 @@ export function Footer() {
             Road Trip Community Platform สำหรับนักเดินทางที่อยากวางแผนง่ายขึ้นและออกเดินทางมั่นใจขึ้น
           </p>
         </div>
-        <div className="text-sm text-slate/50">© 2026 Roava. Sprint 03 Starter.</div>
+        <div className="text-sm text-slate/50">© 2026 Roava. Prototype Match v0.2</div>
       </div>
     </footer>
   );
