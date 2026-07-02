@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, Map, MapPin, Route as RouteIcon } from "lucide-react";
+import { ArrowRight, Compass, Map, MapPin, Route as RouteIcon, Search } from "lucide-react";
 import { getCategoryIcon } from "@/components/category/category-icon";
 import { RouteCard } from "@/components/route/route-card";
 import { formatRouteDistance, formatRouteDuration, getRouteDifficulty } from "@/components/route/route-format";
@@ -200,7 +200,8 @@ export function FinalDiscoveryCta({ routeCount }: FinalDiscoveryCtaProps) {
           <p>เลือกเส้นทางที่เข้ากับเวลา จังหวัด และสไตล์การเดินทางของคุณ แล้วค่อยเปิดรายละเอียดเพื่อดูจุดแวะและเช็กลิสต์ก่อนออกเดินทาง</p>
         </div>
         <div className="home-final-actions">
-          <a className="primary-button" href="/routes"><RouteIcon size={16} /> สำรวจเส้นทางทั้งหมด</a>
+          <a className="primary-button" href="/explore"><Search size={16} /> เปิด Explore</a>
+          <a className="secondary-button" href="/routes"><RouteIcon size={16} /> สำรวจเส้นทางทั้งหมด</a>
           <a className="secondary-button" href="/places"><MapPin size={16} /> ดูจุดแวะ</a>
           <a className="secondary-button" href="/provinces"><Map size={16} /> เลือกจังหวัด</a>
         </div>

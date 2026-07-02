@@ -6,6 +6,7 @@ export function DesktopNavigation() {
     <nav className="public-nav" aria-label="Main navigation">
       <a href="/">หน้าแรก</a>
       <a href="/#map">แผนที่</a>
+      <a href="/explore">สำรวจ</a>
       <a href="/routes">เส้นทาง</a>
       <a href="/places">สถานที่</a>
       <a href="/provinces">จังหวัด</a>

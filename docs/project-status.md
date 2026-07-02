@@ -1,23 +1,23 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: Discovery-01 Homepage Discovery Experience
+Sprint: Discovery-02 Explore Experience
 Status: Source of truth
 Last updated: 3 July 2026
 
 ## Latest Implementation Update
 
-Discovery-01 - Homepage Discovery Experience is complete.
+Discovery-02 - Explore Experience is complete.
 
-The public homepage now presents Roava as a discovery experience using the existing mock repository data: clear hero links to Routes, Places, and Provinces, balanced featured road trips, weekend inspiration, region/province discovery, category browsing, and a final route exploration CTA.
+Roava now has a responsive `/explore` page that lets users browse existing mock repository data by region, province, place category, and route duration with shareable URL query parameters. Matching Routes, Places, and Provinces are separated into clear result sections with counts, reset controls, and empty states.
 
 Next planned sprint: Sprint 03.7 - Search UI Entry Point.
 
 ## Current Sprint
 
-Discovery-01: Homepage Discovery Experience
+Discovery-02: Explore Experience
 
-Goal: Improve the homepage discovery flow using existing 77 provinces, 110 places, and 70 routes without changing detail pages, dependencies, Supabase scope, planner scope, or source data.
+Goal: Add a query-driven Explore page that filters existing Roava Routes, Places, and Provinces without changing source data, detail-page behavior, dependencies, Supabase scope, planner scope, or authentication scope.
 
 Status: Complete
 
@@ -58,6 +58,7 @@ Recommended focus:
 - Province anchor destination coverage for all 77 province-level entries
 - Thailand route dataset expansion to 70 published routes
 - Homepage discovery experience
+- Explore discovery experience
 
 ## In Progress
 
@@ -125,5 +126,6 @@ Recommended focus:
 - Route data now contains 70 published routes across all six Roava regions, using existing provinces and places only.
 - Province listing and detail pages are now available through /provinces and /provinces/[slug].
 - The homepage now derives discovery sections from `mock-db` instead of duplicating dataset records inside UI components.
+- The Explore page at /explore derives filter options and result sections from `mock-db` and keeps filter state in URL query parameters.
 - The existing database draft remains historical and should not be run as production schema without review.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.
