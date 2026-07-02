@@ -1,29 +1,23 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: 03.6 Province Discovery + Expanded Mock Routes
+Sprint: RDK v1.0 Roava Development Kit
 Status: Source of truth
 Last updated: 2 July 2026
 
 ## Latest Implementation Update
 
-Sprint 03.6 - Province Discovery + Expanded Mock Routes is complete.
+RDK v1.0 - Roava Development Kit is complete.
 
-Implemented Province Discovery pages, expanded mock route coverage across Thailand, added province relationship repository helpers, connected province navigation, and documented the new province discovery flow.
-
-Current mock coverage:
-
-- 10 published routes
-- 17 active provinces
-- 50 published places
+Created permanent Codex execution instructions, sprint brief storage rules, a sprint template, Definition of Done standards, and a validation checklist. Updated the documentation reading order so future Codex work can use shorter approved sprint prompts.
 
 Next planned sprint: Sprint 03.7 - Search UI Entry Point.
 
 ## Current Sprint
 
-Sprint 03.6: Province Discovery + Expanded Mock Routes
+RDK v1.0: Roava Development Kit
 
-Goal: Create province listing and dynamic province detail pages while expanding mock routes so Roava feels broader than the first 3 route prototypes.
+Goal: Create a permanent development kit so future Codex work can use short sprint prompts instead of long repeated prompts.
 
 Status: Complete
 
@@ -56,6 +50,7 @@ Recommended focus:
 - Workflow rules documentation
 - Province discovery pages
 - Expanded mock route and province coverage
+- Roava Development Kit documentation
 
 ## In Progress
 
