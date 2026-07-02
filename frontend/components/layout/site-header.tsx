@@ -23,7 +23,7 @@ export function SiteHeader() {
         <a href="/" aria-label="Roava home"><RoavaLogo /></a>
         <DesktopNavigation />
         <div className="header-actions">
-          <button className="icon-button" aria-label="ค้นหา"><Search /></button>
+          <a className="icon-button" aria-label="ค้นหา" href="/search"><Search /></a>
           <button className="primary-button">เข้าสู่ระบบ</button>
           <button className="secondary-button">สมัครใช้งาน</button>
         </div>

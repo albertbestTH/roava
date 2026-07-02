@@ -1,34 +1,34 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: Discovery-02 Explore Experience
+Sprint: Discovery-03 Universal Search Experience
 Status: Source of truth
 Last updated: 3 July 2026
 
 ## Latest Implementation Update
 
-Discovery-02 - Explore Experience is complete.
+Discovery-03 - Universal Search Experience is complete.
 
-Roava now has a responsive `/explore` page that lets users browse existing mock repository data by region, province, place category, and route duration with shareable URL query parameters. Matching Routes, Places, and Provinces are separated into clear result sections with counts, reset controls, and empty states.
+Roava now has a responsive `/search` page that searches existing repository-backed Provinces, Routes, and Places at the same time. Results are grouped by entity type, include counts, preserve `/search?q=` query parameters, highlight matched text, and show popular repository suggestions when the query is empty.
 
-Next planned sprint: Sprint 03.7 - Search UI Entry Point.
+Next planned sprint: To be defined by COT and Founder review.
 
 ## Current Sprint
 
-Discovery-02: Explore Experience
+Discovery-03: Universal Search Experience
 
-Goal: Add a query-driven Explore page that filters existing Roava Routes, Places, and Provinces without changing source data, detail-page behavior, dependencies, Supabase scope, planner scope, or authentication scope.
+Goal: Add the first public search experience on top of the existing search repository without changing source data, detail-page behavior, dependencies, Supabase scope, planner scope, or authentication scope.
 
 Status: Complete
 
 ## Next Approved Sprint
 
-Sprint 03.7: Search UI Entry Point
+To be defined after Discovery-03 review
 
 Recommended focus:
 
-- Add a lightweight entry point for the existing search foundation.
-- Keep Search UI scoped and mock-data driven.
+- Review the public search experience with Founder and COT.
+- Decide whether the next sprint should refine Search, continue Discovery, or prepare Supabase planning.
 - Do not add AI search, persistence, analytics, Supabase, planner, login, or favorites unless explicitly approved.
 
 ## Completed
@@ -59,10 +59,10 @@ Recommended focus:
 - Thailand route dataset expansion to 70 published routes
 - Homepage discovery experience
 - Explore discovery experience
+- Universal search experience
 
 ## In Progress
 
-- Search UI entry planning
 - Mock-data validation before Supabase migration
 
 ## Not Started
@@ -75,7 +75,7 @@ Recommended focus:
 - Admin
 - Community reporting
 - Real map integration
-- Full Search UI
+- Advanced Search UI
 
 ## Known Risks
 
@@ -127,5 +127,6 @@ Recommended focus:
 - Province listing and detail pages are now available through /provinces and /provinces/[slug].
 - The homepage now derives discovery sections from `mock-db` instead of duplicating dataset records inside UI components.
 - The Explore page at /explore derives filter options and result sections from `mock-db` and keeps filter state in URL query parameters.
+- The Search page at /search derives results and suggestions from the existing search repository and keeps query state in URL query parameters.
 - The existing database draft remains historical and should not be run as production schema without review.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.
