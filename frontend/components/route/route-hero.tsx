@@ -1,5 +1,6 @@
 import type { Province } from "@/types/province";
 import type { Route as RoadTripRoute } from "@/types/route";
+import { AddToTripButton } from "@/components/planner/add-to-trip-button";
 import { formatRouteDistance, formatRouteDuration, formatRouteRating, getRouteDifficulty } from "./route-format";
 
 export function RouteHero({ route, provinces, googleMapsUrl }: { route: RoadTripRoute; provinces: Province[]; googleMapsUrl: string }) {
@@ -20,7 +21,19 @@ export function RouteHero({ route, provinces, googleMapsUrl }: { route: RoadTrip
           <b>{getRouteDifficulty(route)}</b>
         </div>
         <div className="hero-actions">
-          <a className="primary-button" href="#itinerary">เริ่มวางแผนจากเส้นทางนี้</a>
+          <AddToTripButton
+            item={{
+              entityType: "route",
+              entityId: route.id,
+              slug: route.slug,
+              title: route.title,
+              subtitle: formatRouteDuration(route),
+              image: route.coverImageUrl,
+              sourcePath: "/routes/" + route.slug,
+            }}
+            label="เพิ่มเส้นทางในทริป"
+            addedLabel="เพิ่มเส้นทางแล้ว"
+          />
           <a className="secondary-button" href={googleMapsUrl} target="_blank" rel="noreferrer">เปิดใน Google Maps</a>
         </div>
       </div>

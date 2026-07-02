@@ -1,4 +1,5 @@
 import type { Place } from "@/types/place";
+import { AddToTripButton } from "@/components/planner/add-to-trip-button";
 import { LocationSummary } from "./location-summary";
 import { PlaceStatusBadge } from "./place-status-badge";
 
@@ -24,7 +25,17 @@ export function PlaceHero({ place, categoryLabel, provinceName, googleMapsUrl }:
           <b><LocationSummary place={place} provinceName={provinceName} /></b>
         </div>
         <div className="hero-actions">
-          <button className="primary-button" type="button">เพิ่มในทริป</button>
+          <AddToTripButton
+            item={{
+              entityType: "place",
+              entityId: place.id,
+              slug: place.slug,
+              title: place.nameTh,
+              subtitle: [categoryLabel, provinceName].filter(Boolean).join(" / "),
+              image: place.coverImageUrl,
+              sourcePath: "/places/" + place.slug,
+            }}
+          />
           <a className="secondary-button" href={googleMapsUrl} target="_blank" rel="noreferrer">เปิดใน Google Maps</a>
         </div>
       </div>

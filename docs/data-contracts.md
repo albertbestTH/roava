@@ -3,7 +3,7 @@
 Version: 0.1
 Sprint: 02.5 Product Alignment Reset
 Status: Source of truth
-Last updated: 2 July 2026
+Last updated: 3 July 2026
 
 ## Purpose
 
@@ -250,6 +250,42 @@ Important fields:
 - routeId: Optional reference to a published route used as starting point.
 - stops: User-customized ordered stops.
 - updatedAt: Supports draft recovery and sorting.
+
+## PlannerDraft
+
+~~~typescript
+type PlannerEntityType = "route" | "place";
+
+type PlannerDraftItem = {
+  id: string;
+  entityType: PlannerEntityType;
+  entityId: string;
+  slug: string;
+  title: string;
+  subtitle?: string;
+  image?: string;
+  sourcePath: string;
+  order: number;
+  addedAt: string;
+};
+
+type PlannerDraft = {
+  id: string;
+  name: string;
+  durationDays: number;
+  items: PlannerDraftItem[];
+  createdAt: string;
+  updatedAt: string;
+};
+~~~
+
+Important fields:
+
+- entityType and entityId: Reference existing Route or Place records without copying the full dataset.
+- sourcePath: Keeps local draft items linked to public detail pages.
+- order: Supports client-side reordering before real planner optimization exists.
+- durationDays: User-selected trip duration for draft planning only.
+- Planner-01 stores this contract in localStorage only; it is not an authenticated SavedRoute or Supabase record yet.
 
 ## DataVerification
 

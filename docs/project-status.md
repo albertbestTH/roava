@@ -1,35 +1,35 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: Discovery-03 Universal Search Experience
+Sprint: Planner-01 Trip Planner Foundation
 Status: Source of truth
 Last updated: 3 July 2026
 
 ## Latest Implementation Update
 
-Discovery-03 - Universal Search Experience is complete.
+Planner-01 - Trip Planner Foundation is complete.
 
-Roava now has a responsive `/search` page that searches existing repository-backed Provinces, Routes, and Places at the same time. Results are grouped by entity type, include counts, preserve `/search?q=` query parameters, highlight matched text, and show popular repository suggestions when the query is empty.
+Roava now has a responsive `/planner` page with a local trip draft stored in the user's browser. Travelers can name the trip, choose duration, add existing Routes and Places from repository data, reorder or remove items, clear the draft, and add items directly from Route and Place detail pages.
 
 Next planned sprint: To be defined by COT and Founder review.
 
 ## Current Sprint
 
-Discovery-03: Universal Search Experience
+Planner-01: Trip Planner Foundation
 
-Goal: Add the first public search experience on top of the existing search repository without changing source data, detail-page behavior, dependencies, Supabase scope, planner scope, or authentication scope.
+Goal: Add the first client-side trip draft experience using existing repository/mock data without authentication, Supabase, maps, AI planning, route optimization, bookings, or new dataset records.
 
 Status: Complete
 
 ## Next Approved Sprint
 
-To be defined after Discovery-03 review
+To be defined after Planner-01 review
 
 Recommended focus:
 
-- Review the public search experience with Founder and COT.
-- Decide whether the next sprint should refine Search, continue Discovery, or prepare Supabase planning.
-- Do not add AI search, persistence, analytics, Supabase, planner, login, or favorites unless explicitly approved.
+- Review the local planner foundation with Founder and COT.
+- Decide whether the next sprint should refine planner UX, continue Discovery, or prepare Supabase planning.
+- Do not add AI planning, route optimization, maps, bookings, Supabase, login, or favorites unless explicitly approved.
 
 ## Completed
 
@@ -60,6 +60,7 @@ Recommended focus:
 - Homepage discovery experience
 - Explore discovery experience
 - Universal search experience
+- Trip planner foundation
 
 ## In Progress
 
@@ -67,7 +68,6 @@ Recommended focus:
 
 ## Not Started
 
-- Route planner
 - Supabase integration
 - Authentication
 - Favorites
@@ -76,6 +76,8 @@ Recommended focus:
 - Community reporting
 - Real map integration
 - Advanced Search UI
+- Route optimization
+- Real planner accounts/sync
 
 ## Known Risks
 
@@ -128,5 +130,6 @@ Recommended focus:
 - The homepage now derives discovery sections from `mock-db` instead of duplicating dataset records inside UI components.
 - The Explore page at /explore derives filter options and result sections from `mock-db` and keeps filter state in URL query parameters.
 - The Search page at /search derives results and suggestions from the existing search repository and keeps query state in URL query parameters.
+- The Planner page at /planner builds a localStorage draft from existing `mock-db` Routes and Places; it is not an authenticated SavedRoute or Supabase-backed planner.
 - The existing database draft remains historical and should not be run as production schema without review.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.

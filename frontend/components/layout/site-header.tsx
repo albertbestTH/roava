@@ -7,6 +7,7 @@ export function DesktopNavigation() {
       <a href="/">หน้าแรก</a>
       <a href="/#map">แผนที่</a>
       <a href="/explore">สำรวจ</a>
+      <a href="/planner">วางแผน</a>
       <a href="/routes">เส้นทาง</a>
       <a href="/places">สถานที่</a>
       <a href="/provinces">จังหวัด</a>
