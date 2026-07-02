@@ -1,0 +1,84 @@
+import { PlaceCard } from "@/components/place";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { getCategories, getPlaces, getProvinces } from "@/lib/mock-db";
+import { roavaStyles } from "../roava-styles";
+
+type PlacesPageProps = {
+  searchParams?: Promise<{ category?: string; province?: string }>;
+};
+
+function placesHref(filters: { category?: string; province?: string }) {
+  const params = new URLSearchParams();
+  if (filters.category) params.set("category", filters.category);
+  if (filters.province) params.set("province", filters.province);
+  const query = params.toString();
+  return "/places" + (query ? "?" + query : "");
+}
+
+export default async function PlacesPage({ searchParams }: PlacesPageProps) {
+  const params = await searchParams;
+  const categories = getCategories().filter((category) => category.id !== "route");
+  const provinces = getProvinces();
+  const places = getPlaces();
+  const selectedCategory = categories.find((category) => category.id === params?.category)?.id;
+  const selectedProvince = provinces.find((province) => province.slug === params?.province);
+  const provinceById = new Map(provinces.map((province) => [province.id, province]));
+  const categoryById = new Map(categories.map((category) => [category.id, category]));
+  const filteredPlaces = places.filter((place) => {
+    const matchesCategory = selectedCategory ? place.category === selectedCategory : true;
+    const matchesProvince = selectedProvince ? place.provinceId === selectedProvince.id : true;
+    return matchesCategory && matchesProvince;
+  });
+
+  return (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: roavaStyles }} />
+      <main className="roava-page">
+        <SiteHeader />
+        <section className="roava-shell routes-page-hero places-page-hero">
+          <p>Place Discovery</p>
+          <h1>สถานที่สำหรับ Road Trip</h1>
+          <span>ค้นหาคาเฟ่ จุดชมวิว ลานกางเต็นท์ ปั๊มน้ำมัน และจุดแวะที่ช่วยให้ทริปเดินทางง่ายขึ้น</span>
+        </section>
+        <section className="roava-shell places-filter-section">
+          <div className="place-filter-panel panel">
+            <div>
+              <p>หมวดหมู่</p>
+              <div className="place-filter-row">
+                <a className={!selectedCategory ? "active" : undefined} href={placesHref({ province: selectedProvince?.slug })}>ทั้งหมด</a>
+                {categories.map((category) => (
+                  <a key={category.id} className={selectedCategory === category.id ? "active" : undefined} href={placesHref({ category: category.id, province: selectedProvince?.slug })}>{category.shortLabelTh ?? category.labelTh}</a>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p>จังหวัด</p>
+              <div className="place-filter-row">
+                <a className={!selectedProvince ? "active" : undefined} href={placesHref({ category: selectedCategory })}>ทั้งหมด</a>
+                {provinces.map((province) => (
+                  <a key={province.id} className={selectedProvince?.slug === province.slug ? "active" : undefined} href={placesHref({ category: selectedCategory, province: province.slug })}>{province.nameTh}</a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="roava-shell routes-grid-section">
+          {filteredPlaces.length > 0 ? (
+            <div className="places-page-grid">
+              {filteredPlaces.map((place) => <PlaceCard key={place.slug} place={place} categoryLabel={categoryById.get(place.category)?.labelTh} />)}
+            </div>
+          ) : (
+            <div className="place-empty-state panel">
+              <p>ไม่พบสถานที่</p>
+              <h2>ยังไม่มีสถานที่ที่ตรงกับตัวกรองนี้</h2>
+              <span>ลองเลือกหมวดหมู่หรือจังหวัดอื่นจากตัวกรองด้านบน</span>
+              <a className="primary-button" href="/places">ล้างตัวกรอง</a>
+            </div>
+          )}
+        </section>
+        <SiteFooter />
+      </main>
+    </>
+  );
+}
