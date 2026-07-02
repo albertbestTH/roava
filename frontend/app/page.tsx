@@ -1,25 +1,50 @@
-import { Camera, Coffee, Fuel, Home as HomeIcon, Map, MapPin, Mountain, Navigation, Play, Route, Search, ShieldCheck, Tent, User, Users, MoreHorizontal } from "lucide-react";
+import { Camera, Coffee, Fuel, Home as HomeIcon, Landmark, Map, MapPin, Mountain, Navigation, Play, Route, Search, ShieldCheck, Tent, User, Users, MoreHorizontal } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { getCategories, getPlaces, getRoutes } from "@/lib/mock-db";
+import type { CategoryIconKey, PlaceCategoryId } from "@/types/category";
+import type { Route as RoadTripRoute } from "@/types/route";
 import { roavaStyles } from "./roava-styles";
 
-type Category = { icon: LucideIcon; label: string; sub: string };
-type RouteCardData = { title: string; meta: string; rating: string; image: string };
+type CategoryShortcut = { id: string; icon: LucideIcon; label: string; sub: string };
 type Feature = { icon: LucideIcon; title: string; text: string; tone: string };
 
-const categories: Category[] = [
-  { icon: Route, label: "เส้นทางแนะนำ", sub: "Route" },
-  { icon: Coffee, label: "คาเฟ่", sub: "Cafe" },
-  { icon: Tent, label: "ลานกางเต็นท์", sub: "Camping" },
-  { icon: Camera, label: "จุดถ่ายรูป", sub: "Photo Spot" },
-  { icon: Mountain, label: "จุดชมวิว", sub: "View Point" },
-  { icon: Fuel, label: "ปั๊มน้ำมัน", sub: "Gas Station" },
-  { icon: MoreHorizontal, label: "เพิ่มเติม", sub: "More" },
-];
+const categoryIconMap: Record<CategoryIconKey, LucideIcon> = {
+  route: Route,
+  coffee: Coffee,
+  tent: Tent,
+  camera: Camera,
+  mountain: Mountain,
+  fuel: Fuel,
+  temple: Landmark,
+  users: Users,
+};
 
-const routes: RouteCardData[] = [
-  { title: "เชียงใหม่ - ปาย - แม่ฮ่องสอน", meta: "3 วัน 2 คืน · 420 กม.", rating: "4.8", image: "https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=900&q=85" },
-  { title: "เขาค้อ - ภูทับเบิก", meta: "2 วัน 1 คืน · 180 กม.", rating: "4.7", image: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=85" },
-  { title: "น่าน - บ่อเกลือ - สะปัน", meta: "3 วัน 2 คืน · 260 กม.", rating: "4.9", image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85" },
+const categoryData = getCategories();
+const categoryShortcuts: CategoryShortcut[] = [
+  ...categoryData.slice(0, 6).map((category) => ({
+    id: category.id,
+    icon: categoryIconMap[category.iconKey],
+    label: category.labelTh,
+    sub: category.labelEn,
+  })),
+  { id: "more", icon: MoreHorizontal, label: "เพิ่มเติม", sub: "More" },
+];
+const routes = getRoutes();
+const mapPlaces = getPlaces().slice(0, 8);
+const mapPinClasses = ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8"];
+
+function categoryLabel(id: PlaceCategoryId, fallback: string, options?: { short?: boolean }) {
+  const category = categoryData.find((item) => item.id === id);
+  return (options?.short ? category?.shortLabelTh : undefined) ?? category?.labelTh ?? fallback;
+}
+
+const mapFilterLabels = [
+  "ทั้งหมด",
+  categoryLabel("route", "เส้นทาง", { short: true }),
+  "สถานที่",
+  categoryLabel("cafe", "คาเฟ่"),
+  categoryLabel("camping", "ลานกางเต็นท์"),
+  categoryLabel("viewpoint", "จุดชมวิว"),
 ];
 
 const features: Feature[] = [
@@ -39,6 +64,15 @@ const sideItems = [
   { icon: Users, label: "คอมมูนิตี้" },
   { icon: User, label: "โปรไฟล์" },
 ];
+
+function formatRouteMeta(route: RoadTripRoute) {
+  const distance = typeof route.estimatedDistanceKm === "number" ? route.estimatedDistanceKm + " กม." : "กำลังตรวจสอบ";
+  return route.durationDays + " วัน " + route.durationNights + " คืน · " + distance;
+}
+
+function formatRouteRating(route: RoadTripRoute) {
+  return typeof route.editorialRating === "number" ? route.editorialRating.toFixed(1) : "-";
+}
 
 function Logo({ large = false }: { large?: boolean }) {
   return <div className={large ? "logo logo-large" : "logo"}><Mountain /><b>Roava</b></div>;
@@ -80,8 +114,8 @@ function Hero() {
         </div>
       </div>
       <div className="category-dock" aria-label="หมวดหมู่สถานที่">
-        {categories.map((category) => (
-          <div key={category.sub}><category.icon /><b>{category.label}</b><span>{category.sub}</span></div>
+        {categoryShortcuts.map((category) => (
+          <div key={category.id}><category.icon /><b>{category.label}</b><span>{category.sub}</span></div>
         ))}
       </div>
     </section>
@@ -102,21 +136,21 @@ function MapPreview() {
           </aside>
           <div className="map-area">
             <div className="search-box"><Search size={14} />ค้นหาสถานที่, เส้นทาง, จังหวัด...</div>
-            <div className="filters">{["ทั้งหมด", "เส้นทาง", "สถานที่", "คาเฟ่", "ลานกางเต็นท์", "จุดชมวิว"].map((filter) => <span key={filter}>{filter}</span>)}</div>
-            {["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8"].map((pin, index) => <i key={pin} className={pin}>{index + 1}</i>)}
+            <div className="filters">{mapFilterLabels.map((filter) => <span key={filter}>{filter}</span>)}</div>
+            {mapPlaces.map((place, index) => <i key={place.id} className={mapPinClasses[index]}>{index + 1}</i>)}
           </div>
         </div>
         <div id="routes" className="panel route-list-panel">
           <h3>เส้นทางแนะนำสำหรับคุณ</h3>
-          <div className="route-grid">{routes.map((route) => <RouteCard key={route.title} route={route} />)}</div>
+          <div className="route-grid">{routes.map((route) => <RouteCard key={route.slug} route={route} />)}</div>
         </div>
       </div>
     </section>
   );
 }
 
-function RouteCard({ route }: { route: RouteCardData }) {
-  return <article className="route-card"><img src={route.image} alt={route.title} /><div><b>{route.title}</b><span>{route.meta}</span><small>★ {route.rating} (120)</small></div></article>;
+function RouteCard({ route }: { route: RoadTripRoute }) {
+  return <article className="route-card"><img src={route.coverImageUrl} alt={route.title} /><div><b>{route.title}</b><span>{formatRouteMeta(route)}</span><small>★ {formatRouteRating(route)} ({route.communityReviewCount ?? 120})</small></div></article>;
 }
 
 function FeatureOverview() {
