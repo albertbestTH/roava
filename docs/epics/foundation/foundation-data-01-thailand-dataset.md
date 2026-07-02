@@ -101,6 +101,46 @@ Known data note:
 - The new anchors provide province coverage and search/discovery structure.
 - Future editorial passes should review each anchor page manually before adding descriptions, road-trip notes, images, coordinates, or operating details.
 
+## Foundation-Data-03 Implementation Note
+
+Status: Complete
+Command: Execute
+Recommended commit message: feat: expand thailand route dataset
+
+Foundation-Data-03 expands Roava's route dataset from the original 10 routes to a broader road-trip knowledge base covering all six Roava discovery regions.
+
+Completed:
+
+- Added 60 new route records, bringing the route dataset to 70 published routes.
+- Preserved the original 10 route IDs, slugs, and records unchanged.
+- Kept all new route records inside the modular frontend/data/thailand/routes structure.
+- Connected every new route to existing Province records and existing Place records only.
+- Added provenance metadata to every new route through `verification.sources` and `verification.provenance`.
+- Kept route summaries concise and based on referenced places and provinces.
+- Kept `frontend/data/routes.ts` as the compatibility export consumed by mock-db and search.
+
+Coverage:
+
+- North: 15 total routes.
+- Northeast: 15 total routes.
+- Central: 15 total routes.
+- East: 8 total routes.
+- West: 6 total routes.
+- South: 11 total routes.
+
+Data rules followed:
+
+- No new places were added.
+- No new provinces were added.
+- No coordinates were added.
+- No fake kilometer estimates were added to new routes.
+- No AI-written travel articles were added.
+- No planner, UI, Supabase, or search behavior changes were made.
+
+Known data note:
+
+- New routes use `needs_check` verification status because the place/province references are source-backed where available, but route sequencing still needs a future editorial review before production use.
+
 ## Goal
 
 Prepare the foundation plan for Thailand's core Roava dataset before Discovery work expands further.
