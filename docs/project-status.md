@@ -7,9 +7,9 @@ Last updated: 2 July 2026
 
 ## Latest Implementation Update
 
-Sprint 03.5.5 - Design System Specification is complete.
+Sprint 03.5.6 - Workflow Rules is complete.
 
-Documented the approved Roava visual language, typography direction, color tokens, spacing, layout, shape, elevation, component rules, imagery, motion, accessibility, and design governance. This was a documentation-only sprint with no application code, CSS, dependency, route, Supabase, or UI changes.
+Documented the Roava development workflow, approval flow, sprint rules, commit rules, GitHub Desktop checklist, Codex final report requirements, source-of-truth documents, and change-control rules. This was a documentation-only sprint with no application code, CSS, dependency, route, feature, product scope, or Supabase changes.
 
 Next planned sprint: Sprint 03.6 - Province Discovery.
 

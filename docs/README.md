@@ -14,7 +14,8 @@ The following files are the current product and architecture source of truth:
 4. information-architecture.md
 5. data-contracts.md
 6. design-system.md
-7. project-status.md
+7. workflow-rules.md
+8. project-status.md
 
 Future implementation must follow these documents unless the Founder approves a product change.
 
@@ -26,7 +27,8 @@ Future implementation must follow these documents unless the Founder approves a 
 4. information-architecture.md - Understand proposed routes and page responsibilities.
 5. data-contracts.md - Understand the reusable data shape required before implementation.
 6. design-system.md - Understand the approved Roava UI source of truth.
-7. project-status.md - Understand current sprint status, risks, and locked decisions.
+7. workflow-rules.md - Understand the approved development workflow and commit rules.
+8. project-status.md - Understand current sprint status, risks, and locked decisions.
 
 ## Historical Documents
 
