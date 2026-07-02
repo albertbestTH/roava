@@ -9,34 +9,36 @@ Last updated: 2 July 2026
 The following files are the current product and architecture source of truth:
 
 1. codex-instructions.md
-2. product-brief.md
-3. mvp-scope.md
-4. user-journey.md
-5. information-architecture.md
-6. data-contracts.md
-7. design-system.md
-8. workflow-rules.md
-9. definition-of-done.md
-10. validation-checklist.md
-11. sprints/README.md
-12. project-status.md
+2. prompt-protocol.md
+3. product-brief.md
+4. mvp-scope.md
+5. user-journey.md
+6. information-architecture.md
+7. data-contracts.md
+8. design-system.md
+9. workflow-rules.md
+10. definition-of-done.md
+11. validation-checklist.md
+12. sprints/README.md
+13. project-status.md
 
 Future implementation must follow these documents unless the Founder approves a product change.
 
 ## Recommended Reading Order
 
 1. codex-instructions.md - Understand Codex role, scope rules, validation expectations, and final report format.
-2. workflow-rules.md - Understand the approved development workflow and commit rules.
-3. product-brief.md - Understand what Roava is and is not.
-4. mvp-scope.md - Understand what belongs in the MVP and what must wait.
-5. user-journey.md - Understand the core user flows.
-6. information-architecture.md - Understand proposed routes and page responsibilities.
-7. data-contracts.md - Understand the reusable data shape required before implementation.
-8. design-system.md - Understand the approved Roava UI source of truth.
-9. definition-of-done.md - Understand completion standards by sprint type.
-10. validation-checklist.md - Understand required validation and scope checks.
-11. sprints/README.md - Understand how future sprint briefs should be stored and executed.
-12. project-status.md - Understand current sprint status, risks, and locked decisions.
+2. prompt-protocol.md - Understand short command verbs such as Plan, Execute, Review, Refactor, Validate, Document, and Sync.
+3. workflow-rules.md - Understand the approved development workflow and commit rules.
+4. product-brief.md - Understand what Roava is and is not.
+5. mvp-scope.md - Understand what belongs in the MVP and what must wait.
+6. user-journey.md - Understand the core user flows.
+7. information-architecture.md - Understand proposed routes and page responsibilities.
+8. data-contracts.md - Understand the reusable data shape required before implementation.
+9. design-system.md - Understand the approved Roava UI source of truth.
+10. definition-of-done.md - Understand completion standards by sprint type.
+11. validation-checklist.md - Understand required validation and scope checks.
+12. sprints/README.md - Understand how future sprint briefs should be stored and executed.
+13. project-status.md - Understand current sprint status, risks, and locked decisions.
 
 ## Historical Documents
 
