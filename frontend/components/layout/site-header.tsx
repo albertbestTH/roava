@@ -1,0 +1,30 @@
+import { Search } from "lucide-react";
+import { RoavaLogo } from "./roava-logo";
+
+export function DesktopNavigation() {
+  return (
+    <nav className="public-nav" aria-label="Main navigation">
+      <a href="#home">หน้าแรก</a>
+      <a href="#map">แผนที่</a>
+      <a href="#routes">เส้นทาง</a>
+      <a href="#features">ฟีเจอร์</a>
+      <a className="mobile-preview-link" href="/mobile-preview">ดู Mobile Preview</a>
+    </nav>
+  );
+}
+
+export function SiteHeader() {
+  return (
+    <header className="public-header">
+      <div className="roava-shell public-header-inner">
+        <a href="#home" aria-label="Roava home"><RoavaLogo /></a>
+        <DesktopNavigation />
+        <div className="header-actions">
+          <button className="icon-button" aria-label="ค้นหา"><Search /></button>
+          <button className="primary-button">เข้าสู่ระบบ</button>
+          <button className="secondary-button">สมัครใช้งาน</button>
+        </div>
+      </div>
+    </header>
+  );
+}
