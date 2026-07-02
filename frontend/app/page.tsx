@@ -19,7 +19,7 @@ const categoryShortcuts: CategoryDockItem[] = [
   })),
   { id: "more", icon: MoreCategoryIcon, label: "เพิ่มเติม", subLabel: "More" },
 ];
-const routes = getRoutes();
+const routes = getRoutes().slice(0, 3);
 const mapPlaces = getPlaces().slice(0, 8);
 
 function categoryLabel(id: PlaceCategoryId, fallback: string, options?: { short?: boolean }) {

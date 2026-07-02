@@ -8,6 +8,7 @@ export function DesktopNavigation() {
       <a href="/#map">แผนที่</a>
       <a href="/routes">เส้นทาง</a>
       <a href="/places">สถานที่</a>
+      <a href="/provinces">จังหวัด</a>
       <a href="/#features">ฟีเจอร์</a>
       <a className="mobile-preview-link" href="/mobile-preview">ดู Mobile Preview</a>
     </nav>

@@ -33,6 +33,25 @@ export function getProvinceBySlug(slug: string) {
   return getProvinces().find((province) => province.slug === slug);
 }
 
+export function getRoutesByProvinceSlug(slug: string) {
+  const province = getProvinceBySlug(slug);
+  if (!province) return [];
+  return getRoutes().filter((route) => route.provinceIds.includes(province.id));
+}
+
+export function getPlacesByProvinceSlug(slug: string) {
+  const province = getProvinceBySlug(slug);
+  if (!province) return [];
+  return getPlaces().filter((place) => place.provinceId === province.id);
+}
+
+export function getProvinceStats(slug: string) {
+  return {
+    routeCount: getRoutesByProvinceSlug(slug).length,
+    placeCount: getPlacesByProvinceSlug(slug).length,
+  };
+}
+
 export function getCategories() {
   return categories;
 }
