@@ -1,23 +1,23 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: Foundation-Data-03 Thailand Route Dataset Expansion
+Sprint: Discovery-01 Homepage Discovery Experience
 Status: Source of truth
-Last updated: 2 July 2026
+Last updated: 3 July 2026
 
 ## Latest Implementation Update
 
-Foundation-Data-03 - Thailand Route Dataset Expansion is complete.
+Discovery-01 - Homepage Discovery Experience is complete.
 
-Expanded the Route dataset from 10 to 70 published routes across all six Roava discovery regions. Existing route IDs, slugs, and records remain unchanged. New routes reference existing provinces and places only, include provenance metadata, and use `needs_check` status pending future editorial route review.
+The public homepage now presents Roava as a discovery experience using the existing mock repository data: clear hero links to Routes, Places, and Provinces, balanced featured road trips, weekend inspiration, region/province discovery, category browsing, and a final route exploration CTA.
 
 Next planned sprint: Sprint 03.7 - Search UI Entry Point.
 
 ## Current Sprint
 
-Foundation-Data-03: Thailand Route Dataset Expansion
+Discovery-01: Homepage Discovery Experience
 
-Goal: Expand Roava's Thailand road-trip route knowledge base while preserving current UI, search behavior, planner scope, and Supabase restrictions.
+Goal: Improve the homepage discovery flow using existing 77 provinces, 110 places, and 70 routes without changing detail pages, dependencies, Supabase scope, planner scope, or source data.
 
 Status: Complete
 
@@ -57,10 +57,11 @@ Recommended focus:
 - Thailand province dataset expansion to 77 province-level entries
 - Province anchor destination coverage for all 77 province-level entries
 - Thailand route dataset expansion to 70 published routes
+- Homepage discovery experience
 
 ## In Progress
 
-- MVP frontend discovery flows
+- Search UI entry planning
 - Mock-data validation before Supabase migration
 
 ## Not Started
@@ -123,5 +124,6 @@ Recommended focus:
 - Place data now has at least one destination record for every province-level entry; new anchor records are minimal and source-backed.
 - Route data now contains 70 published routes across all six Roava regions, using existing provinces and places only.
 - Province listing and detail pages are now available through /provinces and /provinces/[slug].
+- The homepage now derives discovery sections from `mock-db` instead of duplicating dataset records inside UI components.
 - The existing database draft remains historical and should not be run as production schema without review.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.
