@@ -30,5 +30,37 @@ export const eastProvinces: Province[] = [
     "description": "เส้นทางทะเลใกล้กรุงเทพฯ และจุดแวะวันหยุดสั้น",
     "coverImageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
     "isActive": true
+  },
+  {
+    "id": "province-chachoengsao",
+    "slug": "chachoengsao",
+    "nameTh": "ฉะเชิงเทรา",
+    "nameEn": "Chachoengsao",
+    "region": "ภาคตะวันออก",
+    "isActive": true
+  },
+  {
+    "id": "province-rayong",
+    "slug": "rayong",
+    "nameTh": "ระยอง",
+    "nameEn": "Rayong",
+    "region": "ภาคตะวันออก",
+    "isActive": true
+  },
+  {
+    "id": "province-sa-kaeo",
+    "slug": "sa-kaeo",
+    "nameTh": "สระแก้ว",
+    "nameEn": "Sa Kaeo",
+    "region": "ภาคตะวันออก",
+    "isActive": true
+  },
+  {
+    "id": "province-trat",
+    "slug": "trat",
+    "nameTh": "ตราด",
+    "nameEn": "Trat",
+    "region": "ภาคตะวันออก",
+    "isActive": true
   }
 ];

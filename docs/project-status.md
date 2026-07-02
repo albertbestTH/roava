@@ -1,23 +1,23 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: Foundation-Data-01A Modular Thailand Data Foundation
+Sprint: Foundation-Data-01B Thailand Province Dataset Expansion
 Status: Source of truth
 Last updated: 2 July 2026
 
 ## Latest Implementation Update
 
-Foundation-Data-01A - Modular Thailand Data Foundation is complete.
+Foundation-Data-01B - Thailand Province Dataset Expansion is complete.
 
-Refactored the current province, place, and route mock datasets into scalable region/province-based modules while preserving existing records, imports, mock-db behavior, search behavior, links, and UI output. Added optional provenance/source metadata contracts for future verified real-world data without attaching unverified sources to current mock records.
+Expanded the Province dataset to all 77 province-level entries, including Bangkok, using the modular frontend/data/thailand/provinces structure. Existing 17 province records and route/place relationships remain stable. Added dataset-level DOPA provenance metadata and documented Roava's six-region discovery convention.
 
 Next planned sprint: Sprint 03.7 - Search UI Entry Point.
 
 ## Current Sprint
 
-Foundation-Data-01A: Modular Thailand Data Foundation
+Foundation-Data-01B: Thailand Province Dataset Expansion
 
-Goal: Prepare the current Thailand mock dataset for future expansion by modularizing data files and adding reusable provenance metadata structure.
+Goal: Expand the province dataset to all 77 official Thai province-level entries while preserving current Places, Routes, links, search projections, and UI behavior.
 
 Status: Complete
 
@@ -54,6 +54,7 @@ Recommended focus:
 - Prompt Protocol documentation
 - Foundation data planning brief
 - Modular Thailand data foundation
+- Thailand province dataset expansion to 77 province-level entries
 
 ## In Progress
 
@@ -79,6 +80,7 @@ Recommended focus:
 - Modular data exports must stay compatible with mock-db so future dataset growth does not leak raw data imports into pages or components.
 - Province pages depend on Route.provinceIds and Place.provinceId staying consistent with Province.id values.
 - Verification freshness is central to trust but requires admin workflow and data discipline.
+- New province records intentionally omit descriptions and images until verified source-backed editorial data is approved.
 - Google Maps export may have practical limitations around stop count and URL formats.
 - Supabase implementation before contract approval may lock the project into premature schema decisions.
 
@@ -113,6 +115,7 @@ Recommended focus:
 - The frontend contains the approved public homepage direction and a separated mobile preview route.
 - Routes, places, provinces, categories, and search projections currently use mock data only.
 - Province, place, and route data are now split into region/province-based modules and re-exported through the original data entry points for compatibility.
+- Province data now covers all 77 province-level entries; new province records remain minimal until verified editorial content is approved.
 - Province listing and detail pages are now available through /provinces and /provinces/[slug].
 - The existing database draft remains historical and should not be run as production schema without review.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.

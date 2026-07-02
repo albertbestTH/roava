@@ -64,6 +64,12 @@ Important fields:
 - region: Supports regional browsing and filters.
 - isActive: Controls whether the province is visible in MVP discovery.
 
+Province dataset provenance:
+
+- Foundation-Data-01B does not change the Province record contract.
+- Dataset-level source metadata may be exported separately from data/thailand/province-provenance.ts.
+- Province records should not receive descriptions, images, coordinates, or statistics unless a verified source exists.
+
 ## Place
 
 ~~~typescript

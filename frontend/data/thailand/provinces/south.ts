@@ -40,5 +40,85 @@ export const southProvinces: Province[] = [
     "description": "ปลายทางอันดามันที่รวมเมืองเก่า ชายหาด และจุดพักครบ",
     "coverImageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
     "isActive": true
+  },
+  {
+    "id": "province-krabi",
+    "slug": "krabi",
+    "nameTh": "กระบี่",
+    "nameEn": "Krabi",
+    "region": "ภาคใต้",
+    "isActive": true
+  },
+  {
+    "id": "province-nakhon-si-thammarat",
+    "slug": "nakhon-si-thammarat",
+    "nameTh": "นครศรีธรรมราช",
+    "nameEn": "Nakhon Si Thammarat",
+    "region": "ภาคใต้",
+    "isActive": true
+  },
+  {
+    "id": "province-narathiwat",
+    "slug": "narathiwat",
+    "nameTh": "นราธิวาส",
+    "nameEn": "Narathiwat",
+    "region": "ภาคใต้",
+    "isActive": true
+  },
+  {
+    "id": "province-pattani",
+    "slug": "pattani",
+    "nameTh": "ปัตตานี",
+    "nameEn": "Pattani",
+    "region": "ภาคใต้",
+    "isActive": true
+  },
+  {
+    "id": "province-phatthalung",
+    "slug": "phatthalung",
+    "nameTh": "พัทลุง",
+    "nameEn": "Phatthalung",
+    "region": "ภาคใต้",
+    "isActive": true
+  },
+  {
+    "id": "province-satun",
+    "slug": "satun",
+    "nameTh": "สตูล",
+    "nameEn": "Satun",
+    "region": "ภาคใต้",
+    "isActive": true
+  },
+  {
+    "id": "province-songkhla",
+    "slug": "songkhla",
+    "nameTh": "สงขลา",
+    "nameEn": "Songkhla",
+    "region": "ภาคใต้",
+    "isActive": true
+  },
+  {
+    "id": "province-surat-thani",
+    "slug": "surat-thani",
+    "nameTh": "สุราษฎร์ธานี",
+    "nameEn": "Surat Thani",
+    "region": "ภาคใต้",
+    "isActive": true
+  },
+  {
+    "id": "province-trang",
+    "slug": "trang",
+    "nameTh": "ตรัง",
+    "nameEn": "Trang",
+    "region": "ภาคใต้",
+    "isActive": true
+  },
+  {
+    "id": "province-yala",
+    "slug": "yala",
+    "nameTh": "ยะลา",
+    "nameEn": "Yala",
+    "region": "ภาคใต้",
+    "isActive": true
   }
 ];

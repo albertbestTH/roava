@@ -20,5 +20,21 @@ export const westProvinces: Province[] = [
     "description": "ถนนเลียบทะเล ภูเขาหินปูน และจุดพักริมอ่าว",
     "coverImageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
     "isActive": true
+  },
+  {
+    "id": "province-phetchaburi",
+    "slug": "phetchaburi",
+    "nameTh": "เพชรบุรี",
+    "nameEn": "Phetchaburi",
+    "region": "ภาคตะวันตก",
+    "isActive": true
+  },
+  {
+    "id": "province-ratchaburi",
+    "slug": "ratchaburi",
+    "nameTh": "ราชบุรี",
+    "nameEn": "Ratchaburi",
+    "region": "ภาคตะวันตก",
+    "isActive": true
   }
 ];

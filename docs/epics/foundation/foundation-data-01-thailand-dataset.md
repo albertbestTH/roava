@@ -30,6 +30,45 @@ Not completed in 01A:
 - No new coordinates, source claims, or factual claims were invented.
 - The 77-province dataset remains a future approved data sprint.
 
+## Foundation-Data-01B Implementation Note
+
+Status: Complete
+Command: Execute
+Recommended commit message: feat: expand thailand province dataset
+
+Foundation-Data-01B expands the Province dataset to all 77 official first-level province-level entries used by Roava discovery, including Bangkok.
+
+Completed:
+
+- Expanded frontend/data/thailand/provinces to 77 unique active province records.
+- Preserved the existing 17 province records, slugs, IDs, descriptions, cover images, and route/place relationships.
+- Added only bare province records for the remaining provinces: id, slug, Thai name, English name, region, and isActive.
+- Added dataset-level province provenance metadata at frontend/data/thailand/province-provenance.ts.
+- Kept frontend/data/provinces.ts as the compatibility export consumed by mock-db and search.
+- Kept Places and Routes unchanged.
+
+Region convention:
+
+- Roava uses one internal six-region discovery convention for province browsing: ภาคเหนือ, ภาคตะวันออกเฉียงเหนือ, ภาคกลาง, ภาคตะวันออก, ภาคตะวันตก, and ภาคใต้.
+- This convention is for product discovery and filtering consistency.
+- Existing province relationships are preserved by stable province IDs, not by region label.
+- Phetchabun remains in ภาคกลาง for continuity with Roava's existing mock route grouping.
+
+Provenance:
+
+- Province source metadata references the Department of Provincial Administration official statistics registration system CCAATT administrative directory.
+- The source metadata is dataset-level because the current Province contract remains unchanged.
+
+Not completed in 01B:
+
+- No new places were added.
+- No new routes were added.
+- No coordinates were added.
+- No images were added.
+- No statistics were added.
+- No unverified province descriptions were invented.
+- No Supabase work was added.
+
 ## Goal
 
 Prepare the foundation plan for Thailand's core Roava dataset before Discovery work expands further.
