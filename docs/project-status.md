@@ -1,23 +1,23 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: MVP-Review-01 Product Hardening Sprint
+Sprint: Planner-02 Trip Builder Timeline
 Status: Source of truth
 Last updated: 3 July 2026
 
 ## Latest Implementation Update
 
-MVP-Review-01 - Product Hardening Sprint is complete.
+Planner-02 - Trip Builder Timeline is complete.
 
-The MVP has been reviewed across Home, Explore, Search, Routes, Places, Provinces, Planner, and desktop/mobile navigation. Confirmed fixes were limited to planner feedback/count behavior, planner reorder persistence, and a mobile footer overflow issue.
+The Planner now uses a day-based localStorage draft with an editable starting point, Day 1...Day N timeline sections, manual ordering within each day, and controls to move Routes and Places between days. Existing Planner-01 flat drafts are safely migrated into Day 1 without losing selected items.
 
 Next planned sprint: To be defined by COT and Founder review.
 
 ## Current Sprint
 
-MVP-Review-01: Product Hardening Sprint
+Planner-02: Trip Builder Timeline
 
-Goal: Harden the current MVP by fixing only confirmed high-confidence issues in navigation, planner feedback, mobile layout, state handling, and validation.
+Goal: Upgrade the local planner from a flat saved list into a day-based trip builder while preserving existing localStorage drafts and keeping the traveler in control.
 
 Status: Complete
 
@@ -62,6 +62,7 @@ Recommended focus:
 - Universal search experience
 - Trip planner foundation
 - MVP product hardening review
+- Day-based trip builder timeline
 
 ## In Progress
 
@@ -93,6 +94,7 @@ Recommended focus:
 - Google Maps export may have practical limitations around stop count and URL formats.
 - Supabase implementation before contract approval may lock the project into premature schema decisions.
 - Planner localStorage remains browser-local and should not be treated as account sync.
+- Planner day ordering is manual only; it does not calculate travel time, distance, route optimization, or map feasibility.
 - Broad link sweeps can become expensive because Explore exposes many shareable filter URLs; curated route validation is preferred until automated tests exist.
 
 ## Decisions Already Locked
@@ -133,7 +135,7 @@ Recommended focus:
 - The homepage now derives discovery sections from `mock-db` instead of duplicating dataset records inside UI components.
 - The Explore page at /explore derives filter options and result sections from `mock-db` and keeps filter state in URL query parameters.
 - The Search page at /search derives results and suggestions from the existing search repository and keeps query state in URL query parameters.
-- The Planner page at /planner builds a localStorage draft from existing `mock-db` Routes and Places; it is not an authenticated SavedRoute or Supabase-backed planner.
+- The Planner page at /planner builds a day-based localStorage draft from existing `mock-db` Routes and Places, including an editable starting point and manual item movement between days; it is not an authenticated SavedRoute or Supabase-backed planner.
 - MVP hardening confirmed planner add/remove/reorder/clear, reload persistence, nav item count, and representative desktop/mobile route behavior in the browser.
 - The existing database draft remains historical and should not be run as production schema without review.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.

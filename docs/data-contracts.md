@@ -255,6 +255,8 @@ Important fields:
 
 ~~~typescript
 type PlannerEntityType = "route" | "place";
+type PlannerDraftVersion = 2;
+type PlannerMigrationStatus = "fresh" | "current" | "migrated_flat_v1";
 
 type PlannerDraftItem = {
   id: string;
@@ -269,10 +271,18 @@ type PlannerDraftItem = {
   addedAt: string;
 };
 
+type PlannerDay = {
+  dayNumber: number;
+  items: PlannerDraftItem[];
+};
+
 type PlannerDraft = {
+  version: PlannerDraftVersion;
   id: string;
   name: string;
+  startingPoint: string;
   durationDays: number;
+  days: PlannerDay[];
   items: PlannerDraftItem[];
   createdAt: string;
   updatedAt: string;
@@ -281,12 +291,16 @@ type PlannerDraft = {
 
 Important fields:
 
+- version: Identifies the day-based Planner-02 draft format.
+- startingPoint: User-editable text only; it is not geocoded and does not imply distance or routing calculations.
+- durationDays: User-selected trip duration for local draft planning only.
+- days: Source of truth for day-by-day planner ordering.
+- items: Compatibility aggregate derived from days for duplicate checks, badges, and existing planner actions.
 - entityType and entityId: Reference existing Route or Place records without copying the full dataset.
 - sourcePath: Keeps local draft items linked to public detail pages.
-- order: Supports client-side reordering before real planner optimization exists.
-- durationDays: User-selected trip duration for draft planning only.
-- Planner-01 stores this contract in localStorage only; it is not an authenticated SavedRoute or Supabase record yet.
-
+- order: Supports manual ordering within each day.
+- Planner-02 stores this contract in localStorage only; it is not an authenticated SavedRoute or Supabase record yet.
+- Existing Planner-01 flat drafts are safely migrated by moving prior `items` into Day 1 and creating empty Day 2...Day N from the selected duration.
 ## DataVerification
 
 ~~~typescript

@@ -1,7 +1,18 @@
-import type { PlannerAddStatus, PlannerDraft, PlannerDraftItem, PlannerItemInput } from "@/types/planner";
+import type {
+  PlannerAddStatus,
+  PlannerDay,
+  PlannerDraft,
+  PlannerDraftItem,
+  PlannerDraftReadResult,
+  PlannerItemInput,
+} from "@/types/planner";
 
 export const PLANNER_STORAGE_KEY = "roava.tripDraft.v1";
 export const PLANNER_DRAFT_CHANGED_EVENT = "roava:planner-draft-change";
+export const PLANNER_DRAFT_VERSION = 2;
+
+const DEFAULT_DURATION_DAYS = 3;
+const MAX_DURATION_DAYS = 14;
 
 function nowIso() {
   return new Date().toISOString();
@@ -15,8 +26,18 @@ function createId(prefix: string) {
   return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
 }
 
+function clampDuration(value: unknown) {
+  const duration = typeof value === "number" && Number.isFinite(value) ? Math.round(value) : DEFAULT_DURATION_DAYS;
+  return Math.max(1, Math.min(MAX_DURATION_DAYS, duration));
+}
+
+function clampDayNumber(dayNumber: number, durationDays: number) {
+  return Math.max(1, Math.min(durationDays, Math.round(dayNumber) || 1));
+}
+
 function normalizeItems(items: PlannerDraftItem[]) {
   return [...items]
+    .filter((item) => item && typeof item.id === "string")
     .sort((a, b) => a.order - b.order)
     .map((item, index) => ({ ...item, order: index + 1 }));
 }
@@ -25,55 +46,118 @@ function resequenceItems(items: PlannerDraftItem[]) {
   return items.map((item, index) => ({ ...item, order: index + 1 }));
 }
 
-function isPlannerDraft(value: unknown): value is PlannerDraft {
-  if (!value || typeof value !== "object") return false;
-  const draft = value as PlannerDraft;
-  return (
-    typeof draft.id === "string" &&
-    typeof draft.name === "string" &&
-    typeof draft.durationDays === "number" &&
-    Array.isArray(draft.items) &&
-    typeof draft.createdAt === "string" &&
-    typeof draft.updatedAt === "string"
-  );
+function flattenDays(days: PlannerDay[]) {
+  return days.flatMap((day) => normalizeItems(day.items));
+}
+
+function normalizeDays(durationDays: number, days: PlannerDay[], fallbackItems: PlannerDraftItem[] = []) {
+  const buckets = new Map<number, PlannerDraftItem[]>();
+  const incomingDays = days.length > 0 ? days : [{ dayNumber: 1, items: fallbackItems }];
+
+  incomingDays.forEach((day) => {
+    const dayNumber = clampDayNumber(day.dayNumber, durationDays);
+    const currentItems = buckets.get(dayNumber) ?? [];
+    buckets.set(dayNumber, [...currentItems, ...normalizeItems(day.items ?? [])]);
+  });
+
+  return Array.from({ length: durationDays }, (_, index) => {
+    const dayNumber = index + 1;
+    return {
+      dayNumber,
+      items: normalizeItems(buckets.get(dayNumber) ?? []),
+    };
+  });
+}
+
+function syncDraft(draft: PlannerDraft): PlannerDraft {
+  const durationDays = clampDuration(draft.durationDays);
+  const days = normalizeDays(durationDays, draft.days, draft.items);
+
+  return {
+    ...draft,
+    version: PLANNER_DRAFT_VERSION,
+    startingPoint: draft.startingPoint ?? "",
+    durationDays,
+    days,
+    items: flattenDays(days),
+  };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object";
+}
+
+function migratePlannerDraft(value: unknown): PlannerDraftReadResult {
+  const timestamp = nowIso();
+
+  if (!isRecord(value)) {
+    return { draft: createPlannerDraft(), migrationStatus: "fresh" };
+  }
+
+  const id = typeof value.id === "string" ? value.id : createId("trip");
+  const name = typeof value.name === "string" ? value.name : "เน€เธโ€”เน€เธเธเน€เธเธ”เน€เธยเน€เธยเน€เธเธเน€เธเธเน€เธยเน€เธยเน€เธเธเน€เธยเน€เธยเน€เธเธ‘เน€เธย";
+  const startingPoint = typeof value.startingPoint === "string" ? value.startingPoint : "";
+  const durationDays = clampDuration(value.durationDays);
+  const createdAt = typeof value.createdAt === "string" ? value.createdAt : timestamp;
+  const updatedAt = typeof value.updatedAt === "string" ? value.updatedAt : timestamp;
+  const legacyItems = Array.isArray(value.items) ? (value.items as PlannerDraftItem[]) : [];
+  const incomingDays = Array.isArray(value.days) ? (value.days as PlannerDay[]) : [];
+  const migrationStatus = value.version === PLANNER_DRAFT_VERSION && incomingDays.length > 0 ? "current" : "migrated_flat_v1";
+
+  const draft = syncDraft({
+    version: PLANNER_DRAFT_VERSION,
+    id,
+    name,
+    startingPoint,
+    durationDays,
+    days: incomingDays,
+    items: legacyItems,
+    createdAt,
+    updatedAt,
+  });
+
+  return { draft, migrationStatus };
 }
 
 export function createPlannerDraft(): PlannerDraft {
   const timestamp = nowIso();
-
-  return {
+  const draft: PlannerDraft = {
+    version: PLANNER_DRAFT_VERSION,
     id: createId("trip"),
-    name: "ทริปใหม่ของฉัน",
-    durationDays: 3,
+    name: "เน€เธโ€”เน€เธเธเน€เธเธ”เน€เธยเน€เธยเน€เธเธเน€เธเธเน€เธยเน€เธยเน€เธเธเน€เธยเน€เธยเน€เธเธ‘เน€เธย",
+    startingPoint: "",
+    durationDays: DEFAULT_DURATION_DAYS,
+    days: Array.from({ length: DEFAULT_DURATION_DAYS }, (_, index) => ({ dayNumber: index + 1, items: [] })),
     items: [],
     createdAt: timestamp,
     updatedAt: timestamp,
   };
+
+  return syncDraft(draft);
 }
 
-export function readPlannerDraft(): PlannerDraft {
-  if (typeof window === "undefined") return createPlannerDraft();
+export function readPlannerDraftWithMeta(): PlannerDraftReadResult {
+  if (typeof window === "undefined") {
+    return { draft: createPlannerDraft(), migrationStatus: "fresh" };
+  }
 
   try {
     const rawDraft = window.localStorage.getItem(PLANNER_STORAGE_KEY);
-    if (!rawDraft) return createPlannerDraft();
+    if (!rawDraft) return { draft: createPlannerDraft(), migrationStatus: "fresh" };
 
-    const parsedDraft = JSON.parse(rawDraft);
-    if (!isPlannerDraft(parsedDraft)) return createPlannerDraft();
-
-    return {
-      ...parsedDraft,
-      durationDays: Math.max(1, Math.min(14, Math.round(parsedDraft.durationDays))),
-      items: normalizeItems(parsedDraft.items),
-    };
+    return migratePlannerDraft(JSON.parse(rawDraft));
   } catch {
-    return createPlannerDraft();
+    return { draft: createPlannerDraft(), migrationStatus: "fresh" };
   }
+}
+
+export function readPlannerDraft(): PlannerDraft {
+  return readPlannerDraftWithMeta().draft;
 }
 
 export function savePlannerDraft(draft: PlannerDraft) {
   if (typeof window === "undefined") return;
-  window.localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify({ ...draft, items: normalizeItems(draft.items) }));
+  window.localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(syncDraft(draft)));
   window.dispatchEvent(new Event(PLANNER_DRAFT_CHANGED_EVENT));
 }
 
@@ -83,57 +167,126 @@ export function clearPlannerDraft() {
   window.dispatchEvent(new Event(PLANNER_DRAFT_CHANGED_EVENT));
 }
 
-export function hasPlannerItem(draft: PlannerDraft, item: PlannerItemInput) {
-  return draft.items.some((draftItem) => draftItem.entityType === item.entityType && draftItem.entityId === item.entityId);
+export function getPlannerItems(draft: PlannerDraft) {
+  return flattenDays(draft.days);
 }
 
-export function addPlannerItem(draft: PlannerDraft, item: PlannerItemInput): { draft: PlannerDraft; status: PlannerAddStatus } {
+export function hasPlannerItem(draft: PlannerDraft, item: PlannerItemInput) {
+  return getPlannerItems(draft).some(
+    (draftItem) => draftItem.entityType === item.entityType && draftItem.entityId === item.entityId,
+  );
+}
+
+export function setPlannerDuration(draft: PlannerDraft, durationDays: number): PlannerDraft {
+  return syncDraft({
+    ...draft,
+    durationDays,
+    updatedAt: nowIso(),
+  });
+}
+
+export function setPlannerStartingPoint(draft: PlannerDraft, startingPoint: string): PlannerDraft {
+  return syncDraft({
+    ...draft,
+    startingPoint,
+    updatedAt: nowIso(),
+  });
+}
+
+export function addPlannerItemToDay(
+  draft: PlannerDraft,
+  item: PlannerItemInput,
+  dayNumber = 1,
+): { draft: PlannerDraft; status: PlannerAddStatus } {
   if (hasPlannerItem(draft, item)) {
     return { draft, status: "duplicate" };
   }
 
   const timestamp = nowIso();
-  const nextItem: PlannerDraftItem = {
-    ...item,
-    id: item.entityType + "-" + item.entityId,
-    order: draft.items.length + 1,
-    addedAt: timestamp,
-  };
+  const targetDayNumber = clampDayNumber(dayNumber, draft.durationDays);
+  const days = draft.days.map((day) => {
+    if (day.dayNumber !== targetDayNumber) return day;
+
+    const nextItem: PlannerDraftItem = {
+      ...item,
+      id: item.entityType + "-" + item.entityId,
+      order: day.items.length + 1,
+      addedAt: timestamp,
+    };
+
+    return { ...day, items: [...day.items, nextItem] };
+  });
 
   return {
-    draft: {
-      ...draft,
-      items: [...draft.items, nextItem],
-      updatedAt: timestamp,
-    },
+    draft: syncDraft({ ...draft, days, updatedAt: timestamp }),
     status: "added",
   };
 }
 
+export function addPlannerItem(draft: PlannerDraft, item: PlannerItemInput): { draft: PlannerDraft; status: PlannerAddStatus } {
+  return addPlannerItemToDay(draft, item, 1);
+}
+
 export function removePlannerItem(draft: PlannerDraft, itemId: string): PlannerDraft {
-  return {
-    ...draft,
-    items: normalizeItems(draft.items.filter((item) => item.id !== itemId)),
-    updatedAt: nowIso(),
-  };
+  const days = draft.days.map((day) => ({
+    ...day,
+    items: normalizeItems(day.items.filter((item) => item.id !== itemId)),
+  }));
+
+  return syncDraft({ ...draft, days, updatedAt: nowIso() });
+}
+
+export function movePlannerItemWithinDay(draft: PlannerDraft, itemId: string, direction: -1 | 1): PlannerDraft {
+  const days = draft.days.map((day) => {
+    const items = normalizeItems(day.items);
+    const currentIndex = items.findIndex((item) => item.id === itemId);
+    const nextIndex = currentIndex + direction;
+
+    if (currentIndex < 0 || nextIndex < 0 || nextIndex >= items.length) {
+      return day;
+    }
+
+    const nextItems = [...items];
+    const [movedItem] = nextItems.splice(currentIndex, 1);
+    nextItems.splice(nextIndex, 0, movedItem);
+
+    return { ...day, items: resequenceItems(nextItems) };
+  });
+
+  return syncDraft({ ...draft, days, updatedAt: nowIso() });
+}
+
+export function movePlannerItemToDay(draft: PlannerDraft, itemId: string, targetDayNumber: number): PlannerDraft {
+  const targetDay = clampDayNumber(targetDayNumber, draft.durationDays);
+  const currentDay = draft.days.find((day) => day.items.some((item) => item.id === itemId))?.dayNumber;
+  if (!currentDay || currentDay === targetDay) return draft;
+
+  let movedItem: PlannerDraftItem | undefined;
+
+  const daysWithoutItem = draft.days.map((day) => {
+    const item = day.items.find((candidate) => candidate.id === itemId);
+    if (item) movedItem = item;
+
+    return {
+      ...day,
+      items: normalizeItems(day.items.filter((candidate) => candidate.id !== itemId)),
+    };
+  });
+
+  if (!movedItem) return draft;
+
+  const itemToMove = movedItem;
+  const days = daysWithoutItem.map((day) => {
+    if (day.dayNumber !== targetDay) return day;
+    return {
+      ...day,
+      items: normalizeItems([...day.items, { ...itemToMove, order: day.items.length + 1 }]),
+    };
+  });
+
+  return syncDraft({ ...draft, days, updatedAt: nowIso() });
 }
 
 export function movePlannerItem(draft: PlannerDraft, itemId: string, direction: -1 | 1): PlannerDraft {
-  const items = normalizeItems(draft.items);
-  const currentIndex = items.findIndex((item) => item.id === itemId);
-  const nextIndex = currentIndex + direction;
-
-  if (currentIndex < 0 || nextIndex < 0 || nextIndex >= items.length) {
-    return draft;
-  }
-
-  const nextItems = [...items];
-  const [movedItem] = nextItems.splice(currentIndex, 1);
-  nextItems.splice(nextIndex, 0, movedItem);
-
-  return {
-    ...draft,
-    items: resequenceItems(nextItems),
-    updatedAt: nowIso(),
-  };
+  return movePlannerItemWithinDay(draft, itemId, direction);
 }

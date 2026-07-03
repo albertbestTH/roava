@@ -57,7 +57,7 @@ export const plannerStyles = `
 }
 .planner-form-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(170px, .45fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(150px, .45fr);
   gap: 14px;
 }
 .planner-label {
@@ -78,7 +78,8 @@ export const plannerStyles = `
   font-size: 14px;
   font-weight: 750;
 }
-.planner-notice {
+.planner-notice,
+.planner-migration-state {
   margin: 16px 0 0;
   border-radius: 14px;
   background: #f8f7f2;
@@ -86,6 +87,11 @@ export const plannerStyles = `
   padding: 14px;
   font-size: 13px;
   line-height: 1.55;
+}
+.planner-migration-state {
+  background: #e7f2eb;
+  color: var(--forest);
+  font-weight: 850;
 }
 .planner-picker-grid {
   display: grid;
@@ -126,13 +132,70 @@ export const plannerStyles = `
 .planner-selected-section .section-heading button {
   border: 0;
 }
-.planner-item-list {
+.planner-day-list {
   display: grid;
-  gap: 14px;
+  gap: 16px;
 }
+.planner-day-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  overflow: hidden;
+}
+.planner-day-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: #f8f7f2;
+  padding: 16px;
+}
+.planner-day-header p {
+  margin: 0 0 5px;
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 900;
+}
+.planner-day-header h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.planner-day-header > span {
+  border-radius: 999px;
+  background: white;
+  color: var(--forest);
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.planner-day-items {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+.planner-day-empty {
+  padding: 24px;
+  color: var(--muted);
+}
+.planner-day-empty p {
+  margin: 0;
+  color: var(--slate);
+  font-size: 16px;
+  font-weight: 900;
+}
+.planner-day-empty span {
+  display: block;
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.planner-day-item-card,
 .planner-item-card {
   display: grid;
-  grid-template-columns: 138px minmax(0, 1fr) auto;
+  grid-template-columns: 126px minmax(0, 1fr) auto 138px;
   gap: 14px;
   align-items: stretch;
   border: 1px solid var(--line);
@@ -140,9 +203,10 @@ export const plannerStyles = `
   background: white;
   overflow: hidden;
 }
+.planner-day-item-card img,
 .planner-item-card img,
 .planner-item-fallback {
-  width: 138px;
+  width: 126px;
   height: 100%;
   min-height: 132px;
   object-fit: cover;
@@ -193,8 +257,15 @@ export const plannerStyles = `
   background: white;
   color: var(--forest);
 }
+.planner-day-transfer {
+  display: grid;
+  align-content: center;
+  padding: 12px;
+  border-left: 1px solid var(--line);
+}
 .planner-empty-state {
   padding: 42px;
+  margin-bottom: 16px;
   text-align: center;
 }
 .planner-empty-state h2 {
@@ -216,6 +287,13 @@ export const plannerStyles = `
 .planner-summary-panel {
   position: sticky;
   top: 22px;
+}
+.planner-starting-point {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 .planner-summary-grid {
   display: grid;
@@ -271,6 +349,18 @@ export const plannerStyles = `
   margin: 8px 0 0;
   color: var(--muted);
 }
+@media (max-width: 1120px) {
+  .planner-day-item-card,
+  .planner-item-card {
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+  }
+  .planner-day-transfer {
+    grid-column: 2 / 4;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 0;
+  }
+}
 @media (max-width: 980px) {
   .planner-layout {
     grid-template-columns: 1fr;
@@ -279,7 +369,7 @@ export const plannerStyles = `
     position: static;
   }
 }
-@media (max-width: 680px) {
+@media (max-width: 760px) {
   .planner-form-grid,
   .planner-picker-grid {
     grid-template-columns: 1fr;
@@ -295,9 +385,11 @@ export const plannerStyles = `
   .planner-selected-section .section-heading .secondary-button {
     width: 100%;
   }
+  .planner-day-item-card,
   .planner-item-card {
     grid-template-columns: 1fr;
   }
+  .planner-day-item-card img,
   .planner-item-card img,
   .planner-item-fallback {
     width: 100%;
@@ -313,6 +405,11 @@ export const plannerStyles = `
   }
   .planner-item-actions button {
     width: 100%;
+  }
+  .planner-day-transfer {
+    grid-column: auto;
+    border-top: 1px solid var(--line);
+    padding: 12px;
   }
 }
 `;
