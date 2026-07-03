@@ -7,7 +7,7 @@ Last updated: 3 July 2026
 
 Source of truth: `docs/project-status.md`.
 
-- Current completed sprint: Planner-04 Route to Timeline Import.
+- Current completed sprint: Polish-01 Product UX Audit.
 - Current in-progress workstream: Mock-data validation before Supabase migration.
 - Next approved sprint: To be defined by COT and Founder review.
 - Supabase, authentication, favorites, saved routes, admin, community reporting, real maps, advanced search, route optimization, and real planner accounts/sync remain not started.
@@ -22,12 +22,14 @@ Source of truth: `docs/project-status.md`.
 
 | Task | Epic | Status | Priority | Type | Path |
 | --- | --- | --- | --- | --- | --- |
+| Polish-02 Planner and Explore UX Fixes | Polish | Planned | High | Frontend | To be defined from `docs/ui-polish-backlog.md` |
 | Next approved sprint | Product | Planned | Medium | Planning | To be defined by COT and Founder review |
 
 ## Completed Tasks
 
 | Task | Epic | Status | Priority | Type | Path |
 | --- | --- | --- | --- | --- | --- |
+| Polish-01 Product UX Audit | Polish | Complete | High | Documentation | `docs/tasks/polish/polish-01-product-ux-audit.md`; `docs/ui-polish-backlog.md` |
 | Planner-04 Route to Timeline Import | Planner | Complete | High | Frontend | `docs/tasks/planner/planner-04-route-to-timeline.md` |
 | Planner-03 Assisted Trip Builder | Planner | Complete | High | Frontend | `docs/tasks/planner/planner-03-assisted-trip-builder.md` |
 | RDK v2 Task Infrastructure | Foundation | Complete | High | Documentation | `docs/tasks/README.md`; `docs/tasks/task-template.md`; `docs/backlog.md` |

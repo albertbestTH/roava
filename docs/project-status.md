@@ -1,35 +1,35 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: Planner-04 Route to Timeline Import
+Sprint: Polish-01 Product UX Audit
 Status: Source of truth
 Last updated: 3 July 2026
 
 ## Latest Implementation Update
 
-Planner-04 - Route to Timeline Import is complete.
+Polish-01 - Product UX Audit is complete.
 
-The Planner now lets travelers preview a suggested route before importing it. Imports convert the route anchor and valid place stops into the day timeline, extend trip duration when needed, keep extra days empty when the draft is longer, prevent duplicate imported items, and preserve localStorage/manual editing behavior.
+The MVP UX audit reviewed Home, Explore, Search, Routes, Places, Provinces, detail pages, Planner, Header, Footer, desktop, and mobile considerations. The resulting `docs/ui-polish-backlog.md` prioritizes Planner and Explore fixes first, with no application code, UI, CSS, data, or dependency changes made in this sprint.
 
-Next planned sprint: To be defined by COT and Founder review.
+Next planned sprint: Polish-02 Planner and Explore UX Fixes.
 
 ## Current Sprint
 
-Planner-04: Route to Timeline Import
+Polish-01: Product UX Audit
 
-Goal: Import existing route days and valid place stops into the editable local Planner timeline after preview and replacement warning.
+Goal: Create a documentation-only MVP UX audit and prioritized UI polish backlog, with Planner and Explore as the first focus areas.
 
 Status: Complete
 
 ## Next Approved Sprint
 
-To be defined after MVP hardening review
+Polish-02 Planner and Explore UX Fixes
 
 Recommended focus:
 
-- Review the hardened MVP with Founder and COT.
-- Decide whether the next sprint should refine UI polish, continue planner UX, or prepare Supabase planning.
-- Do not add AI planning, route optimization, maps, bookings, Supabase, login, or favorites unless explicitly approved.
+- Fix the highest-priority Planner clarity issues from `docs/ui-polish-backlog.md`.
+- Improve Explore filter scalability and contextual counts.
+- Keep the sprint scoped to UX polish; do not add AI planning, route optimization, maps, bookings, Supabase, login, or favorites unless explicitly approved.
 
 ## Completed
 
@@ -65,6 +65,7 @@ Recommended focus:
 - Day-based trip builder timeline
 - Assisted trip builder
 - Route to timeline import
+- Product UX audit
 
 ## In Progress
 
@@ -99,6 +100,7 @@ Recommended focus:
 - Planner day ordering is manual only; it does not calculate travel time, distance, route optimization, or map feasibility.
 - Planner assisted suggestions are deterministic filters over existing route data; they are not AI recommendations or optimized itineraries.
 - Broad link sweeps can become expensive because Explore exposes many shareable filter URLs; curated route validation is preferred until automated tests exist.
+- UX polish should be handled through scoped fixes from `docs/ui-polish-backlog.md` rather than broad redesign passes.
 
 ## Decisions Already Locked
 
@@ -141,4 +143,5 @@ Recommended focus:
 - The Planner page at /planner builds a day-based localStorage draft from existing `mock-db` Routes and Places, including an editable starting point, assisted route suggestions, route preview-to-timeline import, and manual item movement between days; it is not an authenticated SavedRoute or Supabase-backed planner.
 - MVP hardening confirmed planner add/remove/reorder/clear, reload persistence, nav item count, and representative desktop/mobile route behavior in the browser.
 - The existing database draft remains historical and should not be run as production schema without review.
+- The UI polish backlog is tracked in `docs/ui-polish-backlog.md`, with Planner and Explore prioritized for the next polish sprint.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.
