@@ -11,10 +11,10 @@ import type {
 
 export const PLANNER_STORAGE_KEY = "roava.tripDraft.v1";
 export const PLANNER_DRAFT_CHANGED_EVENT = "roava:planner-draft-change";
-export const PLANNER_DRAFT_VERSION = 2;
+export const PLANNER_DRAFT_VERSION = 3;
 
 const DEFAULT_DURATION_DAYS = 3;
-const MAX_DURATION_DAYS = 14;
+const MAX_DURATION_DAYS = 30;
 const DEFAULT_TRIP_NAME = "ทริปใหม่ของฉัน";
 const MOJIBAKE_NAME_MARKERS = [
   "\u0E40\u0E18\u2014",
@@ -46,6 +46,69 @@ function createId(prefix: string) {
 function clampDuration(value: unknown) {
   const duration = typeof value === "number" && Number.isFinite(value) ? Math.round(value) : DEFAULT_DURATION_DAYS;
   return Math.max(1, Math.min(MAX_DURATION_DAYS, duration));
+}
+
+function formatDateInputValue(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function parseDateInputValue(value: unknown) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+
+  const [year, month, day] = value.split("-").map(Number);
+  const parsed = new Date(year, month - 1, day);
+
+  if (parsed.getFullYear() !== year || parsed.getMonth() !== month - 1 || parsed.getDate() !== day) {
+    return null;
+  }
+
+  return parsed;
+}
+
+function addDays(dateValue: string, daysToAdd: number) {
+  const parsed = parseDateInputValue(dateValue) ?? new Date();
+  const nextDate = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+  nextDate.setDate(nextDate.getDate() + daysToAdd);
+  return formatDateInputValue(nextDate);
+}
+
+function getInclusiveDurationDays(departureDate: string, returnDate: string) {
+  const departure = parseDateInputValue(departureDate);
+  const tripReturn = parseDateInputValue(returnDate);
+  if (!departure || !tripReturn) return DEFAULT_DURATION_DAYS;
+
+  const departureUtc = Date.UTC(departure.getFullYear(), departure.getMonth(), departure.getDate());
+  const returnUtc = Date.UTC(tripReturn.getFullYear(), tripReturn.getMonth(), tripReturn.getDate());
+  return Math.floor((returnUtc - departureUtc) / 86400000) + 1;
+}
+
+export function calculatePlannerDurationDays(departureDate: string, returnDate: string) {
+  return clampDuration(getInclusiveDurationDays(departureDate, returnDate));
+}
+
+function normalizeTravelDates(departureDate: unknown, returnDate: unknown, fallbackDuration: unknown) {
+  const fallbackDurationDays = clampDuration(fallbackDuration);
+  const normalizedDeparture = parseDateInputValue(departureDate) ? String(departureDate) : formatDateInputValue(new Date());
+  const fallbackReturn = addDays(normalizedDeparture, fallbackDurationDays - 1);
+  let normalizedReturn = parseDateInputValue(returnDate) ? String(returnDate) : fallbackReturn;
+
+  if (getInclusiveDurationDays(normalizedDeparture, normalizedReturn) < 1) {
+    normalizedReturn = normalizedDeparture;
+  }
+
+  const rawDuration = getInclusiveDurationDays(normalizedDeparture, normalizedReturn);
+  if (rawDuration > MAX_DURATION_DAYS) {
+    normalizedReturn = addDays(normalizedDeparture, MAX_DURATION_DAYS - 1);
+  }
+
+  return {
+    departureDate: normalizedDeparture,
+    returnDate: normalizedReturn,
+    durationDays: calculatePlannerDurationDays(normalizedDeparture, normalizedReturn),
+  };
 }
 
 function clampDayNumber(dayNumber: number, durationDays: number) {
@@ -109,14 +172,18 @@ function normalizeDays(durationDays: number, days: PlannerDay[], fallbackItems: 
 }
 
 function syncDraft(draft: PlannerDraft): PlannerDraft {
-  const durationDays = clampDuration(draft.durationDays);
+  const travelDates = normalizeTravelDates(draft.departureDate, draft.returnDate, draft.durationDays);
+  const durationDays = travelDates.durationDays;
   const days = normalizeDays(durationDays, draft.days, draft.items);
 
   return {
     ...draft,
     version: PLANNER_DRAFT_VERSION,
     name: normalizePlannerName(draft.name),
+    startingProvinceId: draft.startingProvinceId ?? "",
     startingPoint: draft.startingPoint ?? "",
+    departureDate: travelDates.departureDate,
+    returnDate: travelDates.returnDate,
     durationDays,
     days,
     items: flattenDays(days),
@@ -136,19 +203,31 @@ function migratePlannerDraft(value: unknown): PlannerDraftReadResult {
 
   const id = typeof value.id === "string" ? value.id : createId("trip");
   const name = normalizePlannerName(value.name);
+  const startingProvinceId = typeof value.startingProvinceId === "string" ? value.startingProvinceId : "";
   const startingPoint = typeof value.startingPoint === "string" ? value.startingPoint : "";
   const durationDays = clampDuration(value.durationDays);
+  const departureDate = typeof value.departureDate === "string" ? value.departureDate : "";
+  const returnDate = typeof value.returnDate === "string" ? value.returnDate : "";
   const createdAt = typeof value.createdAt === "string" ? value.createdAt : timestamp;
   const updatedAt = typeof value.updatedAt === "string" ? value.updatedAt : timestamp;
   const legacyItems = Array.isArray(value.items) ? (value.items as PlannerDraftItem[]) : [];
   const incomingDays = Array.isArray(value.days) ? (value.days as PlannerDay[]) : [];
-  const migrationStatus = value.version === PLANNER_DRAFT_VERSION && incomingDays.length > 0 ? "current" : "migrated_flat_v1";
+  const hasCurrentTravelFields = Boolean(startingProvinceId || departureDate || returnDate);
+  const migrationStatus =
+    value.version === PLANNER_DRAFT_VERSION && incomingDays.length > 0 && hasCurrentTravelFields
+      ? "current"
+      : incomingDays.length > 0
+        ? "migrated_travel_dates"
+        : "migrated_flat_v1";
 
   const draft = syncDraft({
     version: PLANNER_DRAFT_VERSION,
     id,
     name,
+    startingProvinceId,
     startingPoint,
+    departureDate,
+    returnDate,
     durationDays,
     days: incomingDays,
     items: legacyItems,
@@ -161,11 +240,16 @@ function migratePlannerDraft(value: unknown): PlannerDraftReadResult {
 
 export function createPlannerDraft(): PlannerDraft {
   const timestamp = nowIso();
+  const departureDate = formatDateInputValue(new Date());
+  const returnDate = addDays(departureDate, DEFAULT_DURATION_DAYS - 1);
   const draft: PlannerDraft = {
     version: PLANNER_DRAFT_VERSION,
     id: createId("trip"),
     name: DEFAULT_TRIP_NAME,
+    startingProvinceId: "",
     startingPoint: "",
+    departureDate,
+    returnDate,
     durationDays: DEFAULT_DURATION_DAYS,
     days: Array.from({ length: DEFAULT_DURATION_DAYS }, (_, index) => ({ dayNumber: index + 1, items: [] })),
     items: [],
@@ -217,9 +301,11 @@ export function hasPlannerItem(draft: PlannerDraft, item: PlannerItemInput) {
 }
 
 export function setPlannerDuration(draft: PlannerDraft, durationDays: number): PlannerDraft {
+  const normalizedDuration = clampDuration(durationDays);
   return syncDraft({
     ...draft,
-    durationDays,
+    durationDays: normalizedDuration,
+    returnDate: addDays(draft.departureDate, normalizedDuration - 1),
     updatedAt: nowIso(),
   });
 }
@@ -228,6 +314,26 @@ export function setPlannerStartingPoint(draft: PlannerDraft, startingPoint: stri
   return syncDraft({
     ...draft,
     startingPoint,
+    updatedAt: nowIso(),
+  });
+}
+
+export function setPlannerStartingProvince(draft: PlannerDraft, startingProvinceId: string): PlannerDraft {
+  return syncDraft({
+    ...draft,
+    startingProvinceId,
+    updatedAt: nowIso(),
+  });
+}
+
+export function setPlannerTravelDates(draft: PlannerDraft, departureDate: string, returnDate: string): PlannerDraft {
+  const travelDates = normalizeTravelDates(departureDate, returnDate, draft.durationDays);
+
+  return syncDraft({
+    ...draft,
+    departureDate: travelDates.departureDate,
+    returnDate: travelDates.returnDate,
+    durationDays: travelDates.durationDays,
     updatedAt: nowIso(),
   });
 }
@@ -299,6 +405,7 @@ export function importRouteTimeline(draft: PlannerDraft, routeImport: PlannerRou
     draft: syncDraft({
       ...draft,
       durationDays,
+      returnDate: addDays(draft.departureDate, durationDays - 1),
       days,
       items: [],
       updatedAt: timestamp,

@@ -1,6 +1,6 @@
 export type PlannerEntityType = "route" | "place";
-export type PlannerDraftVersion = 2;
-export type PlannerMigrationStatus = "fresh" | "current" | "migrated_flat_v1";
+export type PlannerDraftVersion = 3;
+export type PlannerMigrationStatus = "fresh" | "current" | "migrated_flat_v1" | "migrated_travel_dates";
 export type PlannerTravelStyle = "scenic" | "weekend" | "nature" | "culture" | "coastal" | "mountain";
 
 export interface PlannerItemInput {
@@ -71,7 +71,10 @@ export interface PlannerDraft {
   version: PlannerDraftVersion;
   id: string;
   name: string;
+  startingProvinceId: string;
   startingPoint: string;
+  departureDate: string;
+  returnDate: string;
   durationDays: number;
   days: PlannerDay[];
   /**

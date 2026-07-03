@@ -57,7 +57,7 @@ export const plannerStyles = `
 }
 .planner-form-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(150px, .45fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(150px, .55fr) minmax(150px, .55fr);
   gap: 14px;
 }
 .planner-label {
@@ -358,7 +358,7 @@ export const plannerStyles = `
 }
 .planner-assisted-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(180px, .65fr) minmax(140px, .45fr);
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .85fr) minmax(150px, .55fr) minmax(150px, .55fr);
   gap: 14px;
 }
 .planner-style-grid {

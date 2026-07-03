@@ -13,8 +13,9 @@ import {
   readPlannerDraftWithMeta,
   removePlannerItem,
   savePlannerDraft,
-  setPlannerDuration,
-  setPlannerStartingPoint,
+  calculatePlannerDurationDays,
+  setPlannerStartingProvince,
+  setPlannerTravelDates,
 } from "@/lib/planner-storage";
 import type {
   PlannerCatalogItem,
@@ -401,9 +402,7 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
   const [selectedPlaceId, setSelectedPlaceId] = useState("");
   const [selectedRouteDay, setSelectedRouteDay] = useState(1);
   const [selectedPlaceDay, setSelectedPlaceDay] = useState(1);
-  const [guideStartingPoint, setGuideStartingPoint] = useState("");
   const [guideProvinceId, setGuideProvinceId] = useState("");
-  const [guideDurationDays, setGuideDurationDays] = useState(3);
   const [guideTravelStyle, setGuideTravelStyle] = useState<PlannerTravelStyle>("scenic");
   const [previewRouteId, setPreviewRouteId] = useState("");
   const [pendingReplacementRouteId, setPendingReplacementRouteId] = useState("");
@@ -417,13 +416,13 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
     const savedTravelStyle: PlannerTravelStyle = "scenic";
     setDraft(result.draft);
     setMigrationStatus(result.migrationStatus);
-    setGuideStartingPoint(result.draft.startingPoint);
-    setGuideDurationDays(result.draft.durationDays);
     setGuideProvinceId(savedProvinceId);
     setGuideTravelStyle(savedTravelStyle);
     setNotice(
       result.migrationStatus === "migrated_flat_v1"
         ? "ย้ายฉบับร่างเดิมเข้าสู่ Day 1 แล้ว คุณสามารถกระจายรายการไปยังวันอื่นได้เอง"
+        : result.migrationStatus === "migrated_travel_dates"
+          ? "เพิ่มวันเดินทางให้ฉบับร่างเดิมแล้ว รายการเดิมยังอยู่ครบ"
         : "ฉบับร่างจะถูกบันทึกในเครื่องนี้โดยอัตโนมัติ",
     );
     hasLoadedDraft.current = true;
@@ -446,12 +445,16 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
     [placeCatalog, selectedPlaceId],
   );
   const suggestedRoutes = useMemo(
-    () => getSuggestedRoutes(routeCatalog, guideProvinceId, guideDurationDays, guideTravelStyle),
-    [routeCatalog, guideProvinceId, guideDurationDays, guideTravelStyle],
+    () => getSuggestedRoutes(routeCatalog, guideProvinceId, draft?.durationDays ?? 3, guideTravelStyle),
+    [routeCatalog, guideProvinceId, draft?.durationDays, guideTravelStyle],
   );
   const selectedProvince = useMemo(
     () => provinceOptions.find((province) => province.id === guideProvinceId),
     [provinceOptions, guideProvinceId],
+  );
+  const selectedStartingProvince = useMemo(
+    () => provinceOptions.find((province) => province.id === draft?.startingProvinceId),
+    [provinceOptions, draft?.startingProvinceId],
   );
   const previewRoute = useMemo(
     () => suggestedRoutes.find((route) => route.entityId === previewRouteId),
@@ -482,22 +485,36 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
     updateDraft((current) => ({ ...current, name, updatedAt: new Date().toISOString() }));
   }
 
-  function updateDuration(durationDays: number) {
-    updateDraft((current) => setPlannerDuration(current, durationDays));
+  function syncSelectedDays(durationDays: number) {
     setSelectedRouteDay((current) => Math.min(current, durationDays));
     setSelectedPlaceDay((current) => Math.min(current, durationDays));
-    setGuideDurationDays(durationDays);
-    setNotice("ปรับจำนวนวันแล้ว รายการจากวันที่เกินจะถูกย้ายมาอยู่วันสุดท้ายเพื่อไม่ให้ข้อมูลหาย");
   }
 
-  function updateStartingPoint(startingPoint: string) {
-    setGuideStartingPoint(startingPoint);
-    updateDraft((current) => setPlannerStartingPoint(current, startingPoint));
+  function updateStartingProvince(startingProvinceId: string) {
+    updateDraft((current) => setPlannerStartingProvince(current, startingProvinceId));
+    setNotice("บันทึกจังหวัดเริ่มต้นแล้ว");
+  }
+
+  function updateDepartureDate(departureDate: string) {
+    if (!draft) return;
+    const returnDate = draft.returnDate && draft.returnDate >= departureDate ? draft.returnDate : departureDate;
+    const durationDays = calculatePlannerDurationDays(departureDate, returnDate);
+    updateDraft((current) => setPlannerTravelDates(current, departureDate, returnDate));
+    syncSelectedDays(durationDays);
+    setNotice(`ปรับวันเดินทางเป็น ${durationDays} วันแล้ว`);
+  }
+
+  function updateReturnDate(returnDate: string) {
+    if (!draft) return;
+    const normalizedReturnDate = returnDate >= draft.departureDate ? returnDate : draft.departureDate;
+    const durationDays = calculatePlannerDurationDays(draft.departureDate, normalizedReturnDate);
+    updateDraft((current) => setPlannerTravelDates(current, draft.departureDate, normalizedReturnDate));
+    syncSelectedDays(durationDays);
+    setNotice(`ปรับวันเดินทางเป็น ${durationDays} วันแล้ว`);
   }
 
   function applyAssistedPreferences(current: PlannerDraft) {
-    const withStartingPoint = setPlannerStartingPoint(current, guideStartingPoint.trim());
-    return setPlannerDuration(withStartingPoint, guideDurationDays);
+    return current;
   }
 
   function addCatalogItem(item: PlannerCatalogItem | undefined, dayNumber: number) {
@@ -555,9 +572,7 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
     setSelectedPlaceId("");
     setSelectedRouteDay(1);
     setSelectedPlaceDay(1);
-    setGuideStartingPoint("");
     setGuideProvinceId(provinceOptions[0]?.id ?? "");
-    setGuideDurationDays(nextDraft.durationDays);
     setGuideTravelStyle("scenic");
     setNotice("ล้างฉบับร่างแล้ว เริ่มวางแผนใหม่ได้เลย");
   }
@@ -582,8 +597,13 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
             </div>
             <div className="planner-assisted-grid">
               <label>
-                <span className="planner-label">จุดเริ่มต้น</span>
-                <input value={guideStartingPoint} onChange={(event) => updateStartingPoint(event.target.value)} placeholder="เช่น กรุงเทพฯ, เชียงใหม่" />
+                <span className="planner-label">จังหวัดเริ่มต้น</span>
+                <select value={draft.startingProvinceId} onChange={(event) => updateStartingProvince(event.target.value)}>
+                  <option value="">เลือกจังหวัดเริ่มต้น</option>
+                  {provinceOptions.map((province) => (
+                    <option value={province.id} key={province.id}>{province.name}</option>
+                  ))}
+                </select>
               </label>
               <label>
                 <span className="planner-label">จังหวัดปลายทาง</span>
@@ -595,12 +615,12 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
                 </select>
               </label>
               <label>
-                <span className="planner-label">ระยะเวลา</span>
-                <select value={guideDurationDays} onChange={(event) => setGuideDurationDays(Number(event.target.value))}>
-                  {[1, 2, 3, 4, 5, 6, 7].map((day) => (
-                    <option value={day} key={day}>{day} วัน</option>
-                  ))}
-                </select>
+                <span className="planner-label">วันออกเดินทาง</span>
+                <input type="date" value={draft.departureDate} onInput={(event) => updateDepartureDate(event.currentTarget.value)} />
+              </label>
+              <label>
+                <span className="planner-label">วันเดินทางกลับ</span>
+                <input type="date" value={draft.returnDate} min={draft.departureDate} onInput={(event) => updateReturnDate(event.currentTarget.value)} />
               </label>
             </div>
             <div className="planner-style-grid" role="radiogroup" aria-label="เลือกสไตล์การเดินทาง">
@@ -682,20 +702,29 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
                 <input value={draft.name} onChange={(event) => updateTripName(event.target.value)} />
               </label>
               <label>
-                <span className="planner-label">จุดเริ่มต้น</span>
-                <input value={draft.startingPoint} onChange={(event) => updateStartingPoint(event.target.value)} placeholder="เช่น กรุงเทพฯ, เชียงใหม่" />
-              </label>
-              <label>
-                <span className="planner-label">ระยะเวลาทริป</span>
-                <select value={draft.durationDays} onChange={(event) => updateDuration(Number(event.target.value))}>
-                  {[1, 2, 3, 4, 5, 6, 7].map((day) => (
-                    <option value={day} key={day}>{day} วัน</option>
+                <span className="planner-label">จังหวัดเริ่มต้น</span>
+                <select value={draft.startingProvinceId} onChange={(event) => updateStartingProvince(event.target.value)}>
+                  <option value="">เลือกจังหวัดเริ่มต้น</option>
+                  {provinceOptions.map((province) => (
+                    <option value={province.id} key={province.id}>{province.name}</option>
                   ))}
                 </select>
               </label>
+              <label>
+                <span className="planner-label">วันออกเดินทาง</span>
+                <input type="date" value={draft.departureDate} onInput={(event) => updateDepartureDate(event.currentTarget.value)} />
+              </label>
+              <label>
+                <span className="planner-label">วันเดินทางกลับ</span>
+                <input type="date" value={draft.returnDate} min={draft.departureDate} onInput={(event) => updateReturnDate(event.currentTarget.value)} />
+              </label>
             </div>
-            {migrationStatus === "migrated_flat_v1" ? (
-              <p className="planner-migration-state">ย้ายฉบับร่างเดิมเป็นไทม์ไลน์รายวันแล้ว รายการเดิมถูกวางไว้ใน Day 1</p>
+            {migrationStatus === "migrated_flat_v1" || migrationStatus === "migrated_travel_dates" ? (
+              <p className="planner-migration-state">
+                {migrationStatus === "migrated_flat_v1"
+                  ? "ย้ายฉบับร่างเดิมเป็นไทม์ไลน์รายวันแล้ว รายการเดิมถูกวางไว้ใน Day 1"
+                  : "เพิ่มวันออกเดินทางและวันเดินทางกลับให้ฉบับร่างเดิมแล้ว รายการเดิมยังอยู่ครบ"}
+              </p>
             ) : null}
             <p className="planner-notice" aria-live="polite">{notice}</p>
           </section>
@@ -765,7 +794,8 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
         <aside className="panel planner-summary-panel">
           <p>Trip Summary</p>
           <h2>{draft.name || "ทริปใหม่ของฉัน"}</h2>
-          {draft.startingPoint ? <span className="planner-starting-point">เริ่มจาก {draft.startingPoint}</span> : null}
+          {selectedStartingProvince ? <span className="planner-starting-point">เริ่มจากจังหวัด{selectedStartingProvince.name}</span> : null}
+          <span className="planner-starting-point">เดินทาง {draft.departureDate} ถึง {draft.returnDate}</span>
           <div className="planner-summary-grid">
             <article>
               <span>ระยะเวลา</span>

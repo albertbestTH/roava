@@ -1,35 +1,35 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: UX2-01 Information Architecture Cleanup
+Sprint: Planner-05 Travel Dates and Starting Province
 Status: Source of truth
 Last updated: 3 July 2026
 
 ## Latest Implementation Update
 
-UX2-01 - Information Architecture Cleanup is complete.
+Planner-05 - Travel Dates and Starting Province is complete.
 
-The main site header now focuses the primary traveler journey on Home, Explore, Planner, Search, and a More menu. Routes, Places, and Provinces remain available from More, while the discovery listing pages are grouped with clear headings and counts.
+The Planner now uses a structured starting province dropdown and departure/return date inputs. Trip duration is calculated inclusively from the selected dates, Planner days update from that duration, and existing localStorage drafts migrate safely without losing itinerary items.
 
-Next planned sprint: Polish-02 Planner and Explore UX Fixes.
+Next planned sprint: To be defined by COT and Founder review.
 
 ## Current Sprint
 
-UX2-01: Information Architecture Cleanup
+Planner-05: Travel Dates and Starting Province
 
-Goal: Simplify public navigation and organize Routes, Places, and Provinces listing pages without redesigning approved UI or changing detail-page behavior.
+Goal: Replace free-text starting point and manual duration selection with structured province and travel-date fields while preserving the editable day timeline.
 
 Status: Complete
 
 ## Next Approved Sprint
 
-Polish-02 Planner and Explore UX Fixes
+To be defined by COT and Founder review
 
 Recommended focus:
 
-- Fix the highest-priority Planner clarity issues from `docs/ui-polish-backlog.md`.
-- Improve Explore filter scalability and contextual counts.
-- Keep the sprint scoped to UX polish; do not add AI planning, route optimization, maps, bookings, Supabase, login, or favorites unless explicitly approved.
+- Choose the next scoped task from `docs/backlog.md`.
+- Keep new work aligned with RDK v2 and the existing source-of-truth documents.
+- Do not add AI planning, route optimization, maps, bookings, Supabase, login, or favorites unless explicitly approved.
 
 ## Completed
 
@@ -68,6 +68,7 @@ Recommended focus:
 - Product UX audit
 - Sticky header and back-to-top
 - Information architecture cleanup
+- Planner travel dates and starting province
 
 ## In Progress
 
@@ -101,6 +102,7 @@ Recommended focus:
 - Planner localStorage remains browser-local and should not be treated as account sync.
 - Planner day ordering is manual only; it does not calculate travel time, distance, route optimization, or map feasibility.
 - Planner assisted suggestions are deterministic filters over existing route data; they are not AI recommendations or optimized itineraries.
+- Planner travel dates calculate day count only; they do not validate real-world feasibility, weather, road closures, or accommodations.
 - Broad link sweeps can become expensive because Explore exposes many shareable filter URLs; curated route validation is preferred until automated tests exist.
 - UX polish should be handled through scoped fixes from `docs/ui-polish-backlog.md` rather than broad redesign passes.
 
@@ -142,7 +144,7 @@ Recommended focus:
 - The homepage now derives discovery sections from `mock-db` instead of duplicating dataset records inside UI components.
 - The Explore page at /explore derives filter options and result sections from `mock-db` and keeps filter state in URL query parameters.
 - The Search page at /search derives results and suggestions from the existing search repository and keeps query state in URL query parameters.
-- The Planner page at /planner builds a day-based localStorage draft from existing `mock-db` Routes and Places, including an editable starting point, assisted route suggestions, route preview-to-timeline import, and manual item movement between days; it is not an authenticated SavedRoute or Supabase-backed planner.
+- The Planner page at /planner builds a day-based localStorage draft from existing `mock-db` Routes and Places, including a structured starting province, departure and return dates, assisted route suggestions, route preview-to-timeline import, and manual item movement between days; it is not an authenticated SavedRoute or Supabase-backed planner.
 - MVP hardening confirmed planner add/remove/reorder/clear, reload persistence, nav item count, and representative desktop/mobile route behavior in the browser.
 - The existing database draft remains historical and should not be run as production schema without review.
 - The UI polish backlog is tracked in `docs/ui-polish-backlog.md`, with Planner and Explore prioritized for the next polish sprint.
