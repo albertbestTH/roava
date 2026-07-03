@@ -13,6 +13,21 @@ export const PLANNER_DRAFT_VERSION = 2;
 
 const DEFAULT_DURATION_DAYS = 3;
 const MAX_DURATION_DAYS = 14;
+const DEFAULT_TRIP_NAME = "ทริปใหม่ของฉัน";
+const MOJIBAKE_NAME_MARKERS = [
+  "\u0E40\u0E18\u2014",
+  "\u0E40\u0E18\u0E03",
+  "\u0E40\u0E18\u0083",
+  "\u0E40\u0E18\u0089",
+  "\u0E40\u0E19\u0083",
+  "\u0E40\u0E19\u0088",
+  "\u0E40\u0E19\u20AC",
+  "\u0E40\u0E19\u2014",
+  "\u0E40\u0E19\u2122",
+  "\u00E0",
+  "\u00C2",
+  "\uFFFD",
+];
 
 function nowIso() {
   return new Date().toISOString();
@@ -33,6 +48,15 @@ function clampDuration(value: unknown) {
 
 function clampDayNumber(dayNumber: number, durationDays: number) {
   return Math.max(1, Math.min(durationDays, Math.round(dayNumber) || 1));
+}
+
+function hasMojibakeName(value: string) {
+  return /[\u0080-\u009F]/.test(value) || MOJIBAKE_NAME_MARKERS.some((marker) => value.includes(marker));
+}
+
+function normalizePlannerName(value: unknown) {
+  if (typeof value !== "string") return DEFAULT_TRIP_NAME;
+  return hasMojibakeName(value) ? DEFAULT_TRIP_NAME : value;
 }
 
 function normalizeItems(items: PlannerDraftItem[]) {
@@ -76,6 +100,7 @@ function syncDraft(draft: PlannerDraft): PlannerDraft {
   return {
     ...draft,
     version: PLANNER_DRAFT_VERSION,
+    name: normalizePlannerName(draft.name),
     startingPoint: draft.startingPoint ?? "",
     durationDays,
     days,
@@ -95,7 +120,7 @@ function migratePlannerDraft(value: unknown): PlannerDraftReadResult {
   }
 
   const id = typeof value.id === "string" ? value.id : createId("trip");
-  const name = typeof value.name === "string" ? value.name : "เธ—เธฃเธดเธเนเธซเธกเนเธเธญเธเธเธฑเธ";
+  const name = normalizePlannerName(value.name);
   const startingPoint = typeof value.startingPoint === "string" ? value.startingPoint : "";
   const durationDays = clampDuration(value.durationDays);
   const createdAt = typeof value.createdAt === "string" ? value.createdAt : timestamp;
@@ -124,7 +149,7 @@ export function createPlannerDraft(): PlannerDraft {
   const draft: PlannerDraft = {
     version: PLANNER_DRAFT_VERSION,
     id: createId("trip"),
-    name: "เธ—เธฃเธดเธเนเธซเธกเนเธเธญเธเธเธฑเธ",
+    name: DEFAULT_TRIP_NAME,
     startingPoint: "",
     durationDays: DEFAULT_DURATION_DAYS,
     days: Array.from({ length: DEFAULT_DURATION_DAYS }, (_, index) => ({ dayNumber: index + 1, items: [] })),

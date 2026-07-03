@@ -492,7 +492,7 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
                         <span>{[route.subtitle, route.region].filter(Boolean).join(" / ")}</span>
                         <h4>{route.title}</h4>
                         {route.description ? <p>{route.description}</p> : null}
-                        <small>{route.provinceNames?.slice(0, 3).join(" ยท ")}</small>
+                        <small>{route.provinceNames?.slice(0, 3).join(" · ")}</small>
                       </div>
                       <button className="secondary-button" type="button" onClick={() => addSuggestedRoute(route)} disabled={hasPlannerItem(draft, route)}>
                         {hasPlannerItem(draft, route) ? "มีในทริปแล้ว" : "เพิ่มเส้นทางนี้"}
