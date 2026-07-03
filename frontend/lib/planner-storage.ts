@@ -95,7 +95,7 @@ function migratePlannerDraft(value: unknown): PlannerDraftReadResult {
   }
 
   const id = typeof value.id === "string" ? value.id : createId("trip");
-  const name = typeof value.name === "string" ? value.name : "เน€เธโ€”เน€เธเธเน€เธเธ”เน€เธยเน€เธยเน€เธเธเน€เธเธเน€เธยเน€เธยเน€เธเธเน€เธยเน€เธยเน€เธเธ‘เน€เธย";
+  const name = typeof value.name === "string" ? value.name : "เธ—เธฃเธดเธเนเธซเธกเนเธเธญเธเธเธฑเธ";
   const startingPoint = typeof value.startingPoint === "string" ? value.startingPoint : "";
   const durationDays = clampDuration(value.durationDays);
   const createdAt = typeof value.createdAt === "string" ? value.createdAt : timestamp;
@@ -124,7 +124,7 @@ export function createPlannerDraft(): PlannerDraft {
   const draft: PlannerDraft = {
     version: PLANNER_DRAFT_VERSION,
     id: createId("trip"),
-    name: "เน€เธโ€”เน€เธเธเน€เธเธ”เน€เธยเน€เธยเน€เธเธเน€เธเธเน€เธยเน€เธยเน€เธเธเน€เธยเน€เธยเน€เธเธ‘เน€เธย",
+    name: "เธ—เธฃเธดเธเนเธซเธกเนเธเธญเธเธเธฑเธ",
     startingPoint: "",
     durationDays: DEFAULT_DURATION_DAYS,
     days: Array.from({ length: DEFAULT_DURATION_DAYS }, (_, index) => ({ dayNumber: index + 1, items: [] })),

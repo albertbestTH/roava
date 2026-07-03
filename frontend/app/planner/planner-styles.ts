@@ -349,6 +349,143 @@ export const plannerStyles = `
   margin: 8px 0 0;
   color: var(--muted);
 }
+.planner-assisted-panel {
+  padding: 24px;
+}
+.planner-assisted-panel .planner-panel-header svg {
+  color: var(--forest);
+  flex: 0 0 auto;
+}
+.planner-assisted-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .65fr) minmax(140px, .45fr);
+  gap: 14px;
+}
+.planner-style-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.planner-style-option {
+  min-height: 96px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f8f7f2;
+  color: var(--slate);
+  padding: 14px;
+  text-align: left;
+}
+.planner-style-option.active {
+  border-color: rgba(15, 99, 63, .38);
+  background: #e7f2eb;
+  color: var(--forest);
+}
+.planner-style-option b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.planner-style-option span {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.planner-assisted-results {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.planner-assisted-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.planner-assisted-heading p {
+  margin: 0 0 6px;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 900;
+}
+.planner-assisted-heading h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.planner-suggestion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.planner-suggestion-card {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  overflow: hidden;
+  padding: 0 12px 12px 0;
+}
+.planner-suggestion-card img,
+.planner-suggestion-card .planner-item-fallback {
+  width: 118px;
+  height: 100%;
+  min-height: 150px;
+  object-fit: cover;
+}
+.planner-suggestion-card div {
+  min-width: 0;
+  padding-top: 13px;
+}
+.planner-suggestion-card span,
+.planner-suggestion-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.45;
+}
+.planner-suggestion-card h4 {
+  margin: 7px 0 0;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.planner-suggestion-card p {
+  display: -webkit-box;
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.planner-suggestion-card button {
+  grid-column: 2;
+  justify-self: start;
+}
+.planner-assisted-empty {
+  border-radius: 14px;
+  background: #f8f7f2;
+  padding: 18px;
+}
+.planner-assisted-empty p {
+  margin: 0;
+  color: var(--slate);
+  font-weight: 900;
+}
+.planner-assisted-empty span {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
 @media (max-width: 1120px) {
   .planner-day-item-card,
   .planner-item-card {
@@ -359,6 +496,10 @@ export const plannerStyles = `
     border-left: 0;
     border-top: 1px solid var(--line);
     padding-top: 0;
+  }
+  .planner-style-grid,
+  .planner-suggestion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 980px) {
@@ -371,10 +512,14 @@ export const plannerStyles = `
 }
 @media (max-width: 760px) {
   .planner-form-grid,
-  .planner-picker-grid {
+  .planner-picker-grid,
+  .planner-assisted-grid,
+  .planner-style-grid,
+  .planner-suggestion-grid {
     grid-template-columns: 1fr;
   }
   .planner-panel-header,
+  .planner-assisted-heading,
   .planner-selected-section .section-heading {
     display: block;
   }
@@ -410,6 +555,27 @@ export const plannerStyles = `
     grid-column: auto;
     border-top: 1px solid var(--line);
     padding: 12px;
+  }
+  .planner-assisted-heading .secondary-button {
+    width: 100%;
+    margin-top: 12px;
+  }
+  .planner-suggestion-card {
+    grid-template-columns: 1fr;
+    padding: 0 0 14px;
+  }
+  .planner-suggestion-card img,
+  .planner-suggestion-card .planner-item-fallback {
+    width: 100%;
+    height: 172px;
+  }
+  .planner-suggestion-card div,
+  .planner-suggestion-card button {
+    margin-inline: 14px;
+  }
+  .planner-suggestion-card button {
+    grid-column: auto;
+    width: calc(100% - 28px);
   }
 }
 `;

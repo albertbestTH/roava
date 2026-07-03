@@ -1,6 +1,7 @@
 export type PlannerEntityType = "route" | "place";
 export type PlannerDraftVersion = 2;
 export type PlannerMigrationStatus = "fresh" | "current" | "migrated_flat_v1";
+export type PlannerTravelStyle = "scenic" | "weekend" | "nature" | "culture" | "coastal" | "mountain";
 
 export interface PlannerItemInput {
   entityType: PlannerEntityType;
@@ -15,6 +16,18 @@ export interface PlannerItemInput {
 export interface PlannerCatalogItem extends PlannerItemInput {
   meta?: string;
   description?: string;
+  provinceIds?: string[];
+  provinceNames?: string[];
+  region?: string;
+  durationDays?: number;
+  tags?: string[];
+}
+
+export interface PlannerProvinceOption {
+  id: string;
+  slug: string;
+  name: string;
+  region: string;
 }
 
 export interface PlannerDraftItem extends PlannerItemInput {
@@ -37,7 +50,7 @@ export interface PlannerDraft {
   days: PlannerDay[];
   /**
    * Compatibility aggregate used by existing planner badges and duplicate checks.
-   * The day timeline is the source of truth for ordering in Planner-02.
+   * The day timeline is the source of truth for ordering in Planner-02+.
    */
   items: PlannerDraftItem[];
   createdAt: string;

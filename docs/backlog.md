@@ -7,7 +7,7 @@ Last updated: 3 July 2026
 
 Source of truth: `docs/project-status.md`.
 
-- Current completed sprint: Planner-02 Trip Builder Timeline.
+- Current completed sprint: Planner-03 Assisted Trip Builder.
 - Current in-progress workstream: Mock-data validation before Supabase migration.
 - Next approved sprint: To be defined by COT and Founder review.
 - Supabase, authentication, favorites, saved routes, admin, community reporting, real maps, advanced search, route optimization, and real planner accounts/sync remain not started.
@@ -28,6 +28,7 @@ Source of truth: `docs/project-status.md`.
 
 | Task | Epic | Status | Priority | Type | Path |
 | --- | --- | --- | --- | --- | --- |
+| Planner-03 Assisted Trip Builder | Planner | Complete | High | Frontend | `docs/tasks/planner/planner-03-assisted-trip-builder.md` |
 | RDK v2 Task Infrastructure | Foundation | Complete | High | Documentation | `docs/tasks/README.md`; `docs/tasks/task-template.md`; `docs/backlog.md` |
 | Planner-02 Trip Builder Timeline | Planner | Complete | High | Frontend | `docs/tasks/planner/planner-02-trip-builder-timeline.md` |
 
