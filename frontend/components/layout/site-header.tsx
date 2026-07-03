@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import { PlannerNavLink } from "@/components/planner/planner-nav-link";
+import { BackToTopButton } from "./back-to-top-button";
 import { RoavaLogo } from "./roava-logo";
 
 export function DesktopNavigation() {
@@ -20,16 +21,19 @@ export function DesktopNavigation() {
 
 export function SiteHeader() {
   return (
-    <header className="public-header">
-      <div className="roava-shell public-header-inner">
-        <a href="/" aria-label="Roava home"><RoavaLogo /></a>
-        <DesktopNavigation />
-        <div className="header-actions">
-          <a className="icon-button" aria-label="ค้นหา" href="/search"><Search /></a>
-          <button className="primary-button">เข้าสู่ระบบ</button>
-          <button className="secondary-button">สมัครใช้งาน</button>
+    <>
+      <header className="public-header">
+        <div className="roava-shell public-header-inner">
+          <a href="/" aria-label="Roava home"><RoavaLogo /></a>
+          <DesktopNavigation />
+          <div className="header-actions">
+            <a className="icon-button" aria-label="ค้นหา" href="/search"><Search /></a>
+            <button className="primary-button">เข้าสู่ระบบ</button>
+            <button className="secondary-button">สมัครใช้งาน</button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <BackToTopButton />
+    </>
   );
 }

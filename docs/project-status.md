@@ -1,23 +1,23 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: Polish-01 Product UX Audit
+Sprint: Polish-02A Sticky Header and Back-to-Top
 Status: Source of truth
 Last updated: 3 July 2026
 
 ## Latest Implementation Update
 
-Polish-01 - Product UX Audit is complete.
+Polish-02A - Sticky Header and Back-to-Top is complete.
 
-The MVP UX audit reviewed Home, Explore, Search, Routes, Places, Provinces, detail pages, Planner, Header, Footer, desktop, and mobile considerations. The resulting `docs/ui-polish-backlog.md` prioritizes Planner and Explore fixes first, with no application code, UI, CSS, data, or dependency changes made in this sprint.
+The main site header now remains visible while scrolling, and public pages that use `SiteHeader` include an accessible back-to-top button that appears after scrolling down and smoothly returns travelers to the top of the page. The navigation structure and visual direction were preserved.
 
 Next planned sprint: Polish-02 Planner and Explore UX Fixes.
 
 ## Current Sprint
 
-Polish-01: Product UX Audit
+Polish-02A: Sticky Header and Back-to-Top
 
-Goal: Create a documentation-only MVP UX audit and prioritized UI polish backlog, with Planner and Explore as the first focus areas.
+Goal: Improve page navigation while scrolling without redesigning the header or changing page layouts beyond necessary shared behavior.
 
 Status: Complete
 
@@ -66,6 +66,7 @@ Recommended focus:
 - Assisted trip builder
 - Route to timeline import
 - Product UX audit
+- Sticky header and back-to-top
 
 ## In Progress
 
@@ -144,4 +145,5 @@ Recommended focus:
 - MVP hardening confirmed planner add/remove/reorder/clear, reload persistence, nav item count, and representative desktop/mobile route behavior in the browser.
 - The existing database draft remains historical and should not be run as production schema without review.
 - The UI polish backlog is tracked in `docs/ui-polish-backlog.md`, with Planner and Explore prioritized for the next polish sprint.
+- Shared public pages now use a sticky header and back-to-top control for easier long-page navigation.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.

@@ -14,6 +14,8 @@ Last updated: 3 July 2026
 
 No P0 issues were confirmed from the documentation/source review. The highest-value polish work is Planner clarity and Explore filter usability. The MVP has broad route coverage and working discovery surfaces, but a few flows still expose implementation shape too directly: long filter rows, deterministic Planner suggestions without enough explanation, UI-only auth buttons, and mixed-language labels.
 
+Latest completed polish sprint: Polish-02A Sticky Header and Back-to-Top.
+
 Recommended next implementation sprint: Polish-02 Planner and Explore UX Fixes.
 
 ## Prioritized Issues
@@ -40,6 +42,12 @@ Recommended next implementation sprint: Polish-02 Planner and Explore UX Fixes.
 | UX-018 | Province detail | Province hero renders `province.description`; new province records may intentionally omit descriptions until verified editorial data is approved. | P2 | Use an explicit fallback description for minimal province records to avoid blank or weak hero copy. | `frontend/app/provinces/[slug]/page.tsx` |
 | UX-019 | Mobile navigation | Header uses the same desktop navigation component; audit should verify mobile fit because many nav links are now present: Explore, Planner, Routes, Places, Provinces, Mobile Preview, anchors, auth actions. | P1 | Add or validate a mobile-specific public navigation pattern with accessible menu behavior. | `frontend/components/layout/site-header.tsx`, `frontend/app/roava-styles.ts` |
 | UX-020 | Whole product | English labels remain visible in public Thai-first UI, including "Explore Roava", "Matching Routes", "Route Preview", "Trip Summary", and "Draft Itinerary". | P2 | Decide which labels are intentional product terminology and localize the rest for Thai-first consistency. | `frontend/components/explore/explore-sections.tsx`, `frontend/components/planner/trip-planner.tsx`, `frontend/components/search/search-sections.tsx` |
+
+## Completed Polish Items
+
+| Sprint | Scope | Outcome | Files |
+| --- | --- | --- | --- |
+| Polish-02A Sticky Header and Back-to-Top | Shared page navigation | Main site header remains visible while scrolling and a fixed accessible back-to-top button appears after scrolling down. | `frontend/components/layout/site-header.tsx`, `frontend/components/layout/back-to-top-button.tsx`, `frontend/app/globals.css` |
 
 ## Recommended Polish Sprints
 
