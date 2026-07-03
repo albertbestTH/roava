@@ -30,6 +30,12 @@ export default async function PlacesPage({ searchParams }: PlacesPageProps) {
     const matchesProvince = selectedProvince ? place.provinceId === selectedProvince.id : true;
     return matchesCategory && matchesProvince;
   });
+  const placeGroups = categories
+    .map((category) => ({
+      category,
+      places: filteredPlaces.filter((place) => place.category === category.id),
+    }))
+    .filter((group) => group.places.length > 0);
 
   return (
     <>
@@ -39,7 +45,7 @@ export default async function PlacesPage({ searchParams }: PlacesPageProps) {
         <section className="roava-shell routes-page-hero places-page-hero">
           <p>Place Discovery</p>
           <h1>สถานที่สำหรับ Road Trip</h1>
-          <span>ค้นหาคาเฟ่ จุดชมวิว ลานกางเต็นท์ ปั๊มน้ำมัน และจุดแวะที่ช่วยให้ทริปเดินทางง่ายขึ้น</span>
+          <span>พบ {filteredPlaces.length} จากทั้งหมด {places.length} สถานที่ จัดกลุ่มตามหมวดหมู่ที่มีอยู่ในข้อมูล Roava</span>
         </section>
         <section className="roava-shell places-filter-section">
           <div className="place-filter-panel panel">
@@ -64,9 +70,22 @@ export default async function PlacesPage({ searchParams }: PlacesPageProps) {
           </div>
         </section>
         <section className="roava-shell routes-grid-section">
-          {filteredPlaces.length > 0 ? (
-            <div className="places-page-grid">
-              {filteredPlaces.map((place) => <PlaceCard key={place.slug} place={place} categoryLabel={categoryById.get(place.category)?.labelTh} />)}
+          {placeGroups.length > 0 ? (
+            <div className="discovery-group-list">
+              {placeGroups.map(({ category, places: groupPlaces }) => (
+                <section className="discovery-group-block" key={category.id}>
+                  <div className="discovery-group-heading">
+                    <div>
+                      <h3>{category.labelTh}</h3>
+                      <span>{category.description ?? "สถานที่ในหมวดหมู่นี้"}</span>
+                    </div>
+                    <b>{groupPlaces.length} สถานที่</b>
+                  </div>
+                  <div className="places-page-grid">
+                    {groupPlaces.map((place) => <PlaceCard key={place.slug} place={place} categoryLabel={categoryById.get(place.category)?.labelTh} />)}
+                  </div>
+                </section>
+              ))}
             </div>
           ) : (
             <div className="place-empty-state panel">

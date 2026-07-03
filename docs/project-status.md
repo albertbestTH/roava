@@ -1,23 +1,23 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: Polish-02A Sticky Header and Back-to-Top
+Sprint: UX2-01 Information Architecture Cleanup
 Status: Source of truth
 Last updated: 3 July 2026
 
 ## Latest Implementation Update
 
-Polish-02A - Sticky Header and Back-to-Top is complete.
+UX2-01 - Information Architecture Cleanup is complete.
 
-The main site header now remains visible while scrolling, and public pages that use `SiteHeader` include an accessible back-to-top button that appears after scrolling down and smoothly returns travelers to the top of the page. The navigation structure and visual direction were preserved.
+The main site header now focuses the primary traveler journey on Home, Explore, Planner, Search, and a More menu. Routes, Places, and Provinces remain available from More, while the discovery listing pages are grouped with clear headings and counts.
 
 Next planned sprint: Polish-02 Planner and Explore UX Fixes.
 
 ## Current Sprint
 
-Polish-02A: Sticky Header and Back-to-Top
+UX2-01: Information Architecture Cleanup
 
-Goal: Improve page navigation while scrolling without redesigning the header or changing page layouts beyond necessary shared behavior.
+Goal: Simplify public navigation and organize Routes, Places, and Provinces listing pages without redesigning approved UI or changing detail-page behavior.
 
 Status: Complete
 
@@ -67,6 +67,7 @@ Recommended focus:
 - Route to timeline import
 - Product UX audit
 - Sticky header and back-to-top
+- Information architecture cleanup
 
 ## In Progress
 
@@ -146,4 +147,5 @@ Recommended focus:
 - The existing database draft remains historical and should not be run as production schema without review.
 - The UI polish backlog is tracked in `docs/ui-polish-backlog.md`, with Planner and Explore prioritized for the next polish sprint.
 - Shared public pages now use a sticky header and back-to-top control for easier long-page navigation.
+- Primary public navigation now keeps Routes, Places, and Provinces inside a More menu, and the main discovery listing pages group records by existing route, place, and province metadata.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.

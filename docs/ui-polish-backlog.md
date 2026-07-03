@@ -14,7 +14,7 @@ Last updated: 3 July 2026
 
 No P0 issues were confirmed from the documentation/source review. The highest-value polish work is Planner clarity and Explore filter usability. The MVP has broad route coverage and working discovery surfaces, but a few flows still expose implementation shape too directly: long filter rows, deterministic Planner suggestions without enough explanation, UI-only auth buttons, and mixed-language labels.
 
-Latest completed polish sprint: Polish-02A Sticky Header and Back-to-Top.
+Latest completed polish sprint: UX2-01 Information Architecture Cleanup.
 
 Recommended next implementation sprint: Polish-02 Planner and Explore UX Fixes.
 
@@ -47,6 +47,7 @@ Recommended next implementation sprint: Polish-02 Planner and Explore UX Fixes.
 
 | Sprint | Scope | Outcome | Files |
 | --- | --- | --- | --- |
+| UX2-01 Information Architecture Cleanup | Header navigation and discovery listing pages | Primary navigation now focuses on Home, Explore, Planner, Search, and More; Routes, Places, and Provinces live under More; discovery listing pages are grouped with headings and counts. | `frontend/components/layout/site-header.tsx`, `frontend/app/routes/page.tsx`, `frontend/app/places/page.tsx`, `frontend/app/provinces/page.tsx`, `frontend/app/globals.css` |
 | Polish-02A Sticky Header and Back-to-Top | Shared page navigation | Main site header remains visible while scrolling and a fixed accessible back-to-top button appears after scrolling down. | `frontend/components/layout/site-header.tsx`, `frontend/components/layout/back-to-top-button.tsx`, `frontend/app/globals.css` |
 
 ## Recommended Polish Sprints

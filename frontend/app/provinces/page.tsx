@@ -9,6 +9,12 @@ export default function ProvincesPage() {
     province,
     stats: getProvinceStats(province.slug),
   }));
+  const regionGroups = Array.from(new Set(provinces.map(({ province }) => province.region)))
+    .map((region) => ({
+      region,
+      provinces: provinces.filter(({ province }) => province.region === region),
+    }))
+    .filter((group) => group.provinces.length > 0);
 
   return (
     <>
@@ -18,12 +24,25 @@ export default function ProvincesPage() {
         <section className="roava-shell routes-page-hero provinces-page-hero">
           <p>Province Discovery</p>
           <h1>ค้นพบจังหวัดสำหรับ Road Trip</h1>
-          <span>เลือกจังหวัดที่อยากออกเดินทาง แล้วดูเส้นทางและสถานที่แนะนำที่เชื่อมกับ mock data ของ Roava</span>
+          <span>มีทั้งหมด {provinces.length} จังหวัด จัดกลุ่มตาม 6 ภูมิภาคของ Roava เพื่อให้เลือกพื้นที่ออกเดินทางได้ง่ายขึ้น</span>
         </section>
         <section className="roava-shell routes-grid-section">
-          {provinces.length > 0 ? (
-            <div className="provinces-page-grid">
-              {provinces.map(({ province, stats }) => <ProvinceCard key={province.slug} province={province} stats={stats} />)}
+          {regionGroups.length > 0 ? (
+            <div className="discovery-group-list">
+              {regionGroups.map((group) => (
+                <section className="discovery-group-block" key={group.region}>
+                  <div className="discovery-group-heading">
+                    <div>
+                      <h3>{group.region}</h3>
+                      <span>จังหวัดใน{group.region}ที่เชื่อมกับเส้นทางและสถานที่ของ Roava</span>
+                    </div>
+                    <b>{group.provinces.length} จังหวัด</b>
+                  </div>
+                  <div className="provinces-page-grid">
+                    {group.provinces.map(({ province, stats }) => <ProvinceCard key={province.slug} province={province} stats={stats} />)}
+                  </div>
+                </section>
+              ))}
             </div>
           ) : (
             <div className="place-empty-state panel">

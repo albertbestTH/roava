@@ -21,7 +21,7 @@ img { display: block; }
 
 .back-to-top-button {
   position: fixed;
-  right: max(18px, calc((100vw - 1180px) / 2));
+  right: 18px;
   bottom: 22px;
   z-index: 60;
   display: grid;
@@ -89,7 +89,113 @@ img { display: block; }
   flex-wrap: wrap;
 }
 
+.more-nav-menu {
+  position: relative;
+}
+
+.more-nav-menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.more-nav-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-nav-menu summary:after {
+  content: "▾";
+  margin-left: 6px;
+  color: #165f43;
+  font-size: 11px;
+}
+
+.more-nav-panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 80;
+  display: grid;
+  min-width: 210px;
+  gap: 4px;
+  border: 1px solid #dfe5df;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .98);
+  padding: 10px;
+  box-shadow: 0 24px 55px rgba(23, 35, 31, .14);
+}
+
+.more-nav-panel a {
+  border-radius: 9px;
+  padding: 10px 11px;
+}
+
+.more-nav-panel a:hover {
+  background: #e7f2eb;
+}
+
+.discovery-group-section,
+.discovery-group-list {
+  display: grid;
+  gap: 24px;
+}
+
+.discovery-group-section {
+  padding-top: 34px;
+}
+
+.discovery-group-block {
+  display: grid;
+  gap: 16px;
+}
+
+.discovery-group-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid #dfe5df;
+  padding-bottom: 12px;
+}
+
+.discovery-group-heading h3 {
+  margin: 0;
+  color: #17231f;
+  font-size: 26px;
+  line-height: 1.18;
+}
+
+.discovery-group-heading span {
+  display: block;
+  margin-top: 7px;
+  color: #6d776f;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.discovery-group-heading b {
+  border-radius: 999px;
+  background: #e7f2eb;
+  color: #165f43;
+  padding: 8px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 @media (max-width: 680px) {
+  .more-nav-panel {
+    left: 0;
+    right: auto;
+  }
+
+  .discovery-group-heading {
+    display: block;
+  }
+
+  .discovery-group-heading b {
+    display: inline-flex;
+    margin-top: 12px;
+  }
+
   .back-to-top-button {
     right: 16px;
     bottom: max(18px, calc(env(safe-area-inset-bottom) + 18px));
