@@ -1,6 +1,16 @@
-﻿# Planner-02: Trip Builder Timeline
+---
+Task: Planner-02 Trip Builder Timeline
+Epic: Planner
+Status: Complete
+Priority: High
+Dependencies: Planner-01 Trip Planner Foundation; MVP-Review-01 Product Hardening Sprint
+Type: Frontend
+Scope: frontend/app/planner; frontend/components/planner; frontend/lib/planner-storage.ts; frontend/types/planner.ts; docs/data-contracts.md; docs/project-status.md
+---
 
-Status: Planned
+# Planner-02: Trip Builder Timeline
+
+Status: Complete
 Recommended commit message: `feat: build day-based trip builder`
 
 ## Goal

@@ -2,7 +2,7 @@
 
 Sprint: 02.5 Product Alignment Reset
 Status: Source of truth index
-Last updated: 2 July 2026
+Last updated: 3 July 2026
 
 ## Source Of Truth
 
@@ -20,7 +20,9 @@ The following files are the current product and architecture source of truth:
 10. definition-of-done.md
 11. validation-checklist.md
 12. sprints/README.md
-13. project-status.md
+13. tasks/README.md
+14. backlog.md
+15. project-status.md
 
 Future implementation must follow these documents unless the Founder approves a product change.
 
@@ -38,7 +40,9 @@ Future implementation must follow these documents unless the Founder approves a 
 10. definition-of-done.md - Understand completion standards by sprint type.
 11. validation-checklist.md - Understand required validation and scope checks.
 12. sprints/README.md - Understand how future sprint briefs should be stored and executed.
-13. project-status.md - Understand current sprint status, risks, and locked decisions.
+13. tasks/README.md - Understand how RDK v2 task briefs should be stored, indexed, and executed.
+14. backlog.md - Understand current task-level status and planned work packets.
+15. project-status.md - Understand current sprint status, risks, and locked decisions.
 
 ## Historical Documents
 
