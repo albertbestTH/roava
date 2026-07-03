@@ -7,6 +7,7 @@ import {
   clearPlannerDraft,
   createPlannerDraft,
   hasPlannerItem,
+  importRouteTimeline,
   movePlannerItemToDay,
   movePlannerItemWithinDay,
   readPlannerDraftWithMeta,
@@ -22,6 +23,7 @@ import type {
   PlannerDraftItem,
   PlannerMigrationStatus,
   PlannerProvinceOption,
+  PlannerRouteImportDay,
   PlannerTravelStyle,
 } from "@/types/planner";
 
@@ -132,6 +134,118 @@ function getSuggestedRoutes(
     .sort((a, b) => b.score - a.score || a.durationDiff - b.durationDiff || a.route.title.localeCompare(b.route.title, "th"))
     .slice(0, 6)
     .map((candidate) => candidate.route);
+}
+
+function formatRoutePreviewDuration(minutes?: number) {
+  if (!minutes) return "";
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  if (!hours) return remainingMinutes + " นาที";
+  return remainingMinutes ? hours + " ชม. " + remainingMinutes + " นาที" : hours + " ชม.";
+}
+
+function getImportStats(route: PlannerCatalogItem) {
+  const seen = new Set<string>();
+  let duplicateCount = 0;
+  let stopCount = 0;
+
+  if (route.importPlan) {
+    seen.add(route.importPlan.routeItem.entityType + ":" + route.importPlan.routeItem.entityId);
+    route.importPlan.days.forEach((day) => {
+      day.stops.forEach((stop) => {
+        const key = stop.entityType + ":" + stop.entityId;
+        stopCount += 1;
+        if (seen.has(key)) duplicateCount += 1;
+        else seen.add(key);
+      });
+    });
+  }
+
+  return { stopCount, duplicateCount, importedCount: seen.size };
+}
+
+function RouteImportPreview({
+  route,
+  tripHasItems,
+  isPendingReplacement,
+  onImport,
+}: {
+  route: PlannerCatalogItem | undefined;
+  tripHasItems: boolean;
+  isPendingReplacement: boolean;
+  onImport: (route: PlannerCatalogItem) => void;
+}) {
+  if (!route) {
+    return (
+      <div className="planner-route-preview planner-assisted-empty">
+        <p>เลือกเส้นทางเพื่อดูตัวอย่างไทม์ไลน์</p>
+        <span>กดดูตัวอย่างจากการ์ดเส้นทาง แล้วตรวจวันและจุดแวะก่อนนำเข้า</span>
+      </div>
+    );
+  }
+
+  if (!route.importPlan || route.importPlan.days.length === 0) {
+    return (
+      <div className="planner-route-preview planner-assisted-empty">
+        <p>ยังไม่มีข้อมูลไทม์ไลน์สำหรับเส้นทางนี้</p>
+        <span>ยังเพิ่มเส้นทางนี้แบบรายการเดียวจากส่วนเพิ่มรายการเองได้</span>
+      </div>
+    );
+  }
+
+  const stats = getImportStats(route);
+  const importDays = route.importPlan.days.filter((day) => day.dayNumber <= (route.importPlan?.durationDays ?? 0));
+
+  return (
+    <article className="planner-route-preview">
+      <div className="planner-route-preview-header">
+        <div>
+          <p>Route Preview</p>
+          <h3>{route.title}</h3>
+          <span>{[route.subtitle, route.region].filter(Boolean).join(" / ")}</span>
+        </div>
+        <button className="primary-button" type="button" onClick={() => onImport(route)}>
+          {tripHasItems && isPendingReplacement ? "ยืนยันแทนที่ไทม์ไลน์" : "นำเข้าไทม์ไลน์"}
+        </button>
+      </div>
+      <div className="planner-route-preview-meta">
+        <span>{route.importPlan.durationDays} วัน</span>
+        <span>{stats.importedCount} รายการที่จะนำเข้า</span>
+        {stats.duplicateCount > 0 ? <span>ข้าม {stats.duplicateCount} จุดแวะซ้ำ</span> : null}
+      </div>
+      {tripHasItems ? (
+        <p className="planner-route-preview-warning" aria-live="polite">
+          การนำเข้าเส้นทางนี้จะแทนที่ไทม์ไลน์ปัจจุบัน กดนำเข้าอีกครั้งเพื่อยืนยัน
+        </p>
+      ) : null}
+      <div className="planner-route-preview-days">
+        {importDays.map((day: PlannerRouteImportDay) => (
+          <section className="planner-route-preview-day" key={day.dayNumber}>
+            <div>
+              <h4>วันที่ {day.dayNumber}{day.title ? ": " + day.title : ""}</h4>
+              <span>
+                {[day.estimatedDistanceKm ? day.estimatedDistanceKm + " กม." : "", formatRoutePreviewDuration(day.estimatedDurationMinutes)]
+                  .filter(Boolean)
+                  .join(" / ")}
+              </span>
+            </div>
+            {day.stops.length > 0 ? (
+              <ol className="planner-route-preview-stops">
+                {day.stops.map((stop) => (
+                  <li key={stop.stopId}>
+                    <b>{stop.title}</b>
+                    <span>{[stop.estimatedArrivalTime, stop.subtitle].filter(Boolean).join(" / ")}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="planner-route-preview-empty">ยังไม่มีจุดแวะที่เชื่อมกับสถานที่ใน Roava</p>
+            )}
+          </section>
+        ))}
+      </div>
+    </article>
+  );
 }
 
 function CatalogPicker({
@@ -291,6 +405,8 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
   const [guideProvinceId, setGuideProvinceId] = useState("");
   const [guideDurationDays, setGuideDurationDays] = useState(3);
   const [guideTravelStyle, setGuideTravelStyle] = useState<PlannerTravelStyle>("scenic");
+  const [previewRouteId, setPreviewRouteId] = useState("");
+  const [pendingReplacementRouteId, setPendingReplacementRouteId] = useState("");
   const [notice, setNotice] = useState("ฉบับร่างจะถูกบันทึกในเครื่องนี้โดยอัตโนมัติ");
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const hasLoadedDraft = useRef(false);
@@ -337,6 +453,17 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
     () => provinceOptions.find((province) => province.id === guideProvinceId),
     [provinceOptions, guideProvinceId],
   );
+  const previewRoute = useMemo(
+    () => suggestedRoutes.find((route) => route.entityId === previewRouteId),
+    [suggestedRoutes, previewRouteId],
+  );
+
+  useEffect(() => {
+    if (previewRouteId && !suggestedRoutes.some((route) => route.entityId === previewRouteId)) {
+      setPreviewRouteId("");
+      setPendingReplacementRouteId("");
+    }
+  }, [previewRouteId, suggestedRoutes]);
 
   if (!draft) return <TripLoadingState />;
 
@@ -383,17 +510,35 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
     });
   }
 
-  function addSuggestedRoute(route: PlannerCatalogItem) {
+  function previewSuggestedRoute(route: PlannerCatalogItem) {
+    setPreviewRouteId(route.entityId);
+    setPendingReplacementRouteId("");
+    setNotice(`ดูตัวอย่าง “${route.title}” แล้ว ตรวจวันและจุดแวะก่อนนำเข้าได้เลย`);
+  }
+
+  function importSuggestedRoute(route: PlannerCatalogItem) {
+    if (!draft) return;
+
+    if (!route.importPlan) {
+      setNotice("เส้นทางนี้ยังไม่มีข้อมูลไทม์ไลน์สำหรับนำเข้า");
+      return;
+    }
+
+    if (draft.items.length > 0 && pendingReplacementRouteId !== route.entityId) {
+      setPendingReplacementRouteId(route.entityId);
+      setNotice("การนำเข้าเส้นทางนี้จะแทนที่ไทม์ไลน์ปัจจุบัน กดนำเข้าอีกครั้งเพื่อยืนยัน");
+      return;
+    }
+
     updateDraft((current) => {
       const preparedDraft = applyAssistedPreferences(current);
-      const result = addPlannerItemToDay(preparedDraft, route, 1);
-      setNotice(
-        result.status === "duplicate"
-          ? "เส้นทางนี้อยู่ในทริปแล้ว คุณยังจัดวันและลำดับเองได้"
-          : `เพิ่ม “${route.title}” เป็นตัวเลือกตั้งต้นใน Day 1 แล้ว`,
-      );
+      const result = importRouteTimeline(preparedDraft, route.importPlan!);
+      const extendedText = result.durationExtended ? ` และขยายทริปเป็น ${result.durationDays} วัน` : "";
+      const duplicateText = result.skippedDuplicateCount > 0 ? ` ข้าม ${result.skippedDuplicateCount} รายการซ้ำ` : "";
+      setNotice(`นำเข้า “${route.title}” เป็นไทม์ไลน์แล้ว${extendedText}${duplicateText}`);
       return result.draft;
     });
+    setPendingReplacementRouteId("");
   }
 
   function continueWithBlankTrip() {
@@ -494,8 +639,13 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
                         {route.description ? <p>{route.description}</p> : null}
                         <small>{route.provinceNames?.slice(0, 3).join(" · ")}</small>
                       </div>
-                      <button className="secondary-button" type="button" onClick={() => addSuggestedRoute(route)} disabled={hasPlannerItem(draft, route)}>
-                        {hasPlannerItem(draft, route) ? "มีในทริปแล้ว" : "เพิ่มเส้นทางนี้"}
+                      <button
+                        className="secondary-button"
+                        type="button"
+                        onClick={() => previewSuggestedRoute(route)}
+                        aria-pressed={previewRouteId === route.entityId}
+                      >
+                        {previewRouteId === route.entityId ? "กำลังดูตัวอย่าง" : "ดูตัวอย่าง"}
                       </button>
                     </article>
                   ))}
@@ -506,6 +656,12 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
                   <span>ลองเปลี่ยนจังหวัด ระยะเวลา หรือเริ่มทริปเปล่าแล้วเลือกเส้นทางเองได้</span>
                 </div>
               )}
+              <RouteImportPreview
+                route={previewRoute}
+                tripHasItems={draft.items.length > 0}
+                isPendingReplacement={pendingReplacementRouteId === previewRoute?.entityId}
+                onImport={importSuggestedRoute}
+              />
             </div>
           </section>
 

@@ -486,6 +486,100 @@ export const plannerStyles = `
   font-size: 13px;
   line-height: 1.55;
 }
+.planner-route-preview {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  padding: 18px;
+}
+.planner-route-preview-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+.planner-route-preview-header p {
+  margin: 0 0 6px;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 900;
+}
+.planner-route-preview-header h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.planner-route-preview-header span,
+.planner-route-preview-meta span,
+.planner-route-preview-day > div span,
+.planner-route-preview-stops span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.planner-route-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.planner-route-preview-meta span {
+  border-radius: 999px;
+  background: #f8f7f2;
+  color: var(--forest);
+  padding: 7px 10px;
+  font-weight: 900;
+}
+.planner-route-preview-warning {
+  margin: 0;
+  border-radius: 14px;
+  background: #fff1d8;
+  color: #8a5a00;
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 850;
+  line-height: 1.55;
+}
+.planner-route-preview-days {
+  display: grid;
+  gap: 12px;
+}
+.planner-route-preview-day {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8f7f2;
+  padding: 14px;
+}
+.planner-route-preview-day h4 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.planner-route-preview-stops {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+}
+.planner-route-preview-stops li {
+  color: var(--forest);
+}
+.planner-route-preview-stops b {
+  display: block;
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.planner-route-preview-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
 @media (max-width: 1120px) {
   .planner-day-item-card,
   .planner-item-card {
@@ -556,9 +650,13 @@ export const plannerStyles = `
     border-top: 1px solid var(--line);
     padding: 12px;
   }
-  .planner-assisted-heading .secondary-button {
+  .planner-assisted-heading .secondary-button,
+  .planner-route-preview-header .primary-button {
     width: 100%;
     margin-top: 12px;
+  }
+  .planner-route-preview-header {
+    display: block;
   }
   .planner-suggestion-card {
     grid-template-columns: 1fr;

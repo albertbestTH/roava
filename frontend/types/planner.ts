@@ -13,6 +13,31 @@ export interface PlannerItemInput {
   sourcePath: string;
 }
 
+export interface PlannerRouteImportStop extends PlannerItemInput {
+  stopId: string;
+  dayNumber: number;
+  order: number;
+  estimatedArrivalTime?: string;
+  note?: string;
+}
+
+export interface PlannerRouteImportDay {
+  dayNumber: number;
+  title?: string;
+  summary?: string;
+  estimatedDistanceKm?: number;
+  estimatedDurationMinutes?: number;
+  stops: PlannerRouteImportStop[];
+}
+
+export interface PlannerRouteImportPlan {
+  routeItem: PlannerItemInput;
+  routeTitle: string;
+  routeSubtitle?: string;
+  durationDays: number;
+  days: PlannerRouteImportDay[];
+}
+
 export interface PlannerCatalogItem extends PlannerItemInput {
   meta?: string;
   description?: string;
@@ -21,6 +46,7 @@ export interface PlannerCatalogItem extends PlannerItemInput {
   region?: string;
   durationDays?: number;
   tags?: string[];
+  importPlan?: PlannerRouteImportPlan;
 }
 
 export interface PlannerProvinceOption {
@@ -60,6 +86,14 @@ export interface PlannerDraft {
 export interface PlannerDraftReadResult {
   draft: PlannerDraft;
   migrationStatus: PlannerMigrationStatus;
+}
+
+export interface PlannerRouteImportResult {
+  draft: PlannerDraft;
+  importedCount: number;
+  skippedDuplicateCount: number;
+  durationExtended: boolean;
+  durationDays: number;
 }
 
 export type PlannerAddStatus = "added" | "duplicate";

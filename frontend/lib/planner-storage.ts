@@ -5,6 +5,8 @@ import type {
   PlannerDraftItem,
   PlannerDraftReadResult,
   PlannerItemInput,
+  PlannerRouteImportPlan,
+  PlannerRouteImportResult,
 } from "@/types/planner";
 
 export const PLANNER_STORAGE_KEY = "roava.tripDraft.v1";
@@ -57,6 +59,19 @@ function hasMojibakeName(value: string) {
 function normalizePlannerName(value: unknown) {
   if (typeof value !== "string") return DEFAULT_TRIP_NAME;
   return hasMojibakeName(value) ? DEFAULT_TRIP_NAME : value;
+}
+
+function getPlannerItemKey(item: Pick<PlannerItemInput, "entityType" | "entityId">) {
+  return item.entityType + ":" + item.entityId;
+}
+
+function createDraftItem(item: PlannerItemInput, order: number, addedAt: string): PlannerDraftItem {
+  return {
+    ...item,
+    id: item.entityType + "-" + item.entityId,
+    order,
+    addedAt,
+  };
 }
 
 function normalizeItems(items: PlannerDraftItem[]) {
@@ -197,9 +212,8 @@ export function getPlannerItems(draft: PlannerDraft) {
 }
 
 export function hasPlannerItem(draft: PlannerDraft, item: PlannerItemInput) {
-  return getPlannerItems(draft).some(
-    (draftItem) => draftItem.entityType === item.entityType && draftItem.entityId === item.entityId,
-  );
+  const itemKey = getPlannerItemKey(item);
+  return getPlannerItems(draft).some((draftItem) => getPlannerItemKey(draftItem) === itemKey);
 }
 
 export function setPlannerDuration(draft: PlannerDraft, durationDays: number): PlannerDraft {
@@ -232,12 +246,7 @@ export function addPlannerItemToDay(
   const days = draft.days.map((day) => {
     if (day.dayNumber !== targetDayNumber) return day;
 
-    const nextItem: PlannerDraftItem = {
-      ...item,
-      id: item.entityType + "-" + item.entityId,
-      order: day.items.length + 1,
-      addedAt: timestamp,
-    };
+    const nextItem = createDraftItem(item, day.items.length + 1, timestamp);
 
     return { ...day, items: [...day.items, nextItem] };
   });
@@ -245,6 +254,59 @@ export function addPlannerItemToDay(
   return {
     draft: syncDraft({ ...draft, days, updatedAt: timestamp }),
     status: "added",
+  };
+}
+
+export function importRouteTimeline(draft: PlannerDraft, routeImport: PlannerRouteImportPlan): PlannerRouteImportResult {
+  const timestamp = nowIso();
+  const importDayNumbers = routeImport.days.map((day) => day.dayNumber).filter((dayNumber) => dayNumber > 0);
+  const requiredDuration = Math.max(routeImport.durationDays, ...importDayNumbers, 1);
+  const durationDays = clampDuration(Math.max(draft.durationDays, requiredDuration));
+  const seenItems = new Set<string>();
+  let skippedDuplicateCount = 0;
+
+  function addUniqueItem(items: PlannerDraftItem[], item: PlannerItemInput) {
+    const itemKey = getPlannerItemKey(item);
+    if (seenItems.has(itemKey)) {
+      skippedDuplicateCount += 1;
+      return;
+    }
+
+    seenItems.add(itemKey);
+    items.push(createDraftItem(item, items.length + 1, timestamp));
+  }
+
+  const days = Array.from({ length: durationDays }, (_, index) => {
+    const dayNumber = index + 1;
+    const importedItems: PlannerDraftItem[] = [];
+    const routeDays = routeImport.days.filter((day) => day.dayNumber === dayNumber);
+
+    if (dayNumber === 1) {
+      addUniqueItem(importedItems, routeImport.routeItem);
+    }
+
+    routeDays.forEach((routeDay) => {
+      [...routeDay.stops]
+        .sort((a, b) => a.order - b.order)
+        .forEach((stop) => addUniqueItem(importedItems, stop));
+    });
+
+    return { dayNumber, items: importedItems };
+  });
+  const importedCount = days.reduce((total, day) => total + day.items.length, 0);
+
+  return {
+    draft: syncDraft({
+      ...draft,
+      durationDays,
+      days,
+      items: [],
+      updatedAt: timestamp,
+    }),
+    importedCount,
+    skippedDuplicateCount,
+    durationExtended: durationDays > draft.durationDays,
+    durationDays,
   };
 }
 
