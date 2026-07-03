@@ -13,10 +13,13 @@ export interface AddToTripButtonProps {
 export function AddToTripButton({ item, label = "เพิ่มในทริป", addedLabel = "เพิ่มแล้ว" }: AddToTripButtonProps) {
   const [isReady, setIsReady] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
 
   useEffect(() => {
     const draft = readPlannerDraft();
-    setIsAdded(hasPlannerItem(draft, item));
+    const itemIsAdded = hasPlannerItem(draft, item);
+    setIsAdded(itemIsAdded);
+    setStatusMessage(itemIsAdded ? "รายการนี้อยู่ในทริปแล้ว" : "");
     setIsReady(true);
   }, [item.entityId, item.entityType]);
 
@@ -25,14 +28,16 @@ export function AddToTripButton({ item, label = "เพิ่มในทริ�
     const result = addPlannerItem(draft, item);
     savePlannerDraft(result.draft);
     setIsAdded(true);
+    setStatusMessage(result.status === "duplicate" ? "รายการนี้อยู่ในทริปแล้ว" : "เพิ่มลงทริปแล้ว");
   }
 
   return (
-    <>
+    <span className="add-to-trip-control">
       <button className="primary-button" type="button" onClick={handleAddToTrip} disabled={!isReady}>
         {!isReady ? "กำลังโหลด..." : isAdded ? addedLabel : label}
       </button>
       {isAdded ? <a className="secondary-button" href="/planner">ดูทริป</a> : null}
-    </>
+      {statusMessage ? <small aria-live="polite">{statusMessage}</small> : null}
+    </span>
   );
 }

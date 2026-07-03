@@ -1,6 +1,7 @@
 import type { PlannerAddStatus, PlannerDraft, PlannerDraftItem, PlannerItemInput } from "@/types/planner";
 
 export const PLANNER_STORAGE_KEY = "roava.tripDraft.v1";
+export const PLANNER_DRAFT_CHANGED_EVENT = "roava:planner-draft-change";
 
 function nowIso() {
   return new Date().toISOString();
@@ -18,6 +19,10 @@ function normalizeItems(items: PlannerDraftItem[]) {
   return [...items]
     .sort((a, b) => a.order - b.order)
     .map((item, index) => ({ ...item, order: index + 1 }));
+}
+
+function resequenceItems(items: PlannerDraftItem[]) {
+  return items.map((item, index) => ({ ...item, order: index + 1 }));
 }
 
 function isPlannerDraft(value: unknown): value is PlannerDraft {
@@ -69,11 +74,13 @@ export function readPlannerDraft(): PlannerDraft {
 export function savePlannerDraft(draft: PlannerDraft) {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify({ ...draft, items: normalizeItems(draft.items) }));
+  window.dispatchEvent(new Event(PLANNER_DRAFT_CHANGED_EVENT));
 }
 
 export function clearPlannerDraft() {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(PLANNER_STORAGE_KEY);
+  window.dispatchEvent(new Event(PLANNER_DRAFT_CHANGED_EVENT));
 }
 
 export function hasPlannerItem(draft: PlannerDraft, item: PlannerItemInput) {
@@ -126,7 +133,7 @@ export function movePlannerItem(draft: PlannerDraft, itemId: string, direction: 
 
   return {
     ...draft,
-    items: normalizeItems(nextItems),
+    items: resequenceItems(nextItems),
     updatedAt: nowIso(),
   };
 }

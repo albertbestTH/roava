@@ -1,34 +1,34 @@
 # Roava Project Status
 
 Version: 0.1
-Sprint: Planner-01 Trip Planner Foundation
+Sprint: MVP-Review-01 Product Hardening Sprint
 Status: Source of truth
 Last updated: 3 July 2026
 
 ## Latest Implementation Update
 
-Planner-01 - Trip Planner Foundation is complete.
+MVP-Review-01 - Product Hardening Sprint is complete.
 
-Roava now has a responsive `/planner` page with a local trip draft stored in the user's browser. Travelers can name the trip, choose duration, add existing Routes and Places from repository data, reorder or remove items, clear the draft, and add items directly from Route and Place detail pages.
+The MVP has been reviewed across Home, Explore, Search, Routes, Places, Provinces, Planner, and desktop/mobile navigation. Confirmed fixes were limited to planner feedback/count behavior, planner reorder persistence, and a mobile footer overflow issue.
 
 Next planned sprint: To be defined by COT and Founder review.
 
 ## Current Sprint
 
-Planner-01: Trip Planner Foundation
+MVP-Review-01: Product Hardening Sprint
 
-Goal: Add the first client-side trip draft experience using existing repository/mock data without authentication, Supabase, maps, AI planning, route optimization, bookings, or new dataset records.
+Goal: Harden the current MVP by fixing only confirmed high-confidence issues in navigation, planner feedback, mobile layout, state handling, and validation.
 
 Status: Complete
 
 ## Next Approved Sprint
 
-To be defined after Planner-01 review
+To be defined after MVP hardening review
 
 Recommended focus:
 
-- Review the local planner foundation with Founder and COT.
-- Decide whether the next sprint should refine planner UX, continue Discovery, or prepare Supabase planning.
+- Review the hardened MVP with Founder and COT.
+- Decide whether the next sprint should refine UI polish, continue planner UX, or prepare Supabase planning.
 - Do not add AI planning, route optimization, maps, bookings, Supabase, login, or favorites unless explicitly approved.
 
 ## Completed
@@ -61,6 +61,7 @@ Recommended focus:
 - Explore discovery experience
 - Universal search experience
 - Trip planner foundation
+- MVP product hardening review
 
 ## In Progress
 
@@ -91,6 +92,8 @@ Recommended focus:
 - New expanded route records intentionally use `needs_check` until route sequencing receives deeper editorial verification.
 - Google Maps export may have practical limitations around stop count and URL formats.
 - Supabase implementation before contract approval may lock the project into premature schema decisions.
+- Planner localStorage remains browser-local and should not be treated as account sync.
+- Broad link sweeps can become expensive because Explore exposes many shareable filter URLs; curated route validation is preferred until automated tests exist.
 
 ## Decisions Already Locked
 
@@ -131,5 +134,6 @@ Recommended focus:
 - The Explore page at /explore derives filter options and result sections from `mock-db` and keeps filter state in URL query parameters.
 - The Search page at /search derives results and suggestions from the existing search repository and keeps query state in URL query parameters.
 - The Planner page at /planner builds a localStorage draft from existing `mock-db` Routes and Places; it is not an authenticated SavedRoute or Supabase-backed planner.
+- MVP hardening confirmed planner add/remove/reorder/clear, reload persistence, nav item count, and representative desktop/mobile route behavior in the browser.
 - The existing database draft remains historical and should not be run as production schema without review.
 - The source-of-truth documentation is in docs/README.md and the sprint documents it references.

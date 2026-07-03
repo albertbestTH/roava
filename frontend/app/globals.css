@@ -9,3 +9,41 @@ body { min-height: 100vh; margin: 0; background: var(--background); color: var(-
 button, input, select { font: inherit; }
 img { display: block; }
 ::selection { background: #165f43; color: white; }
+
+.planner-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.planner-nav-link b {
+  display: inline-flex;
+  min-width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #e7f2eb;
+  color: #165f43;
+  padding: 0 7px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.add-to-trip-control {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.add-to-trip-control small {
+  width: 100%;
+  color: #165f43;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.public-footer .footer-links {
+  flex-wrap: wrap;
+}

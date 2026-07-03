@@ -1,4 +1,5 @@
 import { Search } from "lucide-react";
+import { PlannerNavLink } from "@/components/planner/planner-nav-link";
 import { RoavaLogo } from "./roava-logo";
 
 export function DesktopNavigation() {
@@ -7,7 +8,7 @@ export function DesktopNavigation() {
       <a href="/">หน้าแรก</a>
       <a href="/#map">แผนที่</a>
       <a href="/explore">สำรวจ</a>
-      <a href="/planner">วางแผน</a>
+      <PlannerNavLink />
       <a href="/routes">เส้นทาง</a>
       <a href="/places">สถานที่</a>
       <a href="/provinces">จังหวัด</a>
