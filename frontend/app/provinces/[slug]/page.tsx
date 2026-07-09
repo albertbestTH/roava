@@ -1,8 +1,9 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PlaceCard } from "@/components/place";
-import { ProvinceNotFound } from "@/components/province";
+import { ProvinceNotFound, ProvinceTravelSummary } from "@/components/province";
 import { RouteCard } from "@/components/route/route-card";
+import { getProvinceTravelProfile } from "@/lib/data/province-travel-profiles";
 import { getCategories, getPlacesByProvinceSlug, getProvinceBySlug, getProvinceStats, getRoutesByProvinceSlug } from "@/lib/mock-db";
 import { roavaStyles } from "../../roava-styles";
 
@@ -21,6 +22,7 @@ export default async function ProvinceDetailPage({ params }: ProvinceDetailPageP
   const routes = getRoutesByProvinceSlug(province.slug);
   const places = getPlacesByProvinceSlug(province.slug);
   const stats = getProvinceStats(province.slug);
+  const profile = getProvinceTravelProfile(province);
   const categories = getCategories().filter((category) => category.id !== "route");
   const categoryById = new Map(categories.map((category) => [category.id, category]));
   const categoryShortcuts = categories.filter((category) => places.some((place) => place.category === category.id));
@@ -36,15 +38,17 @@ export default async function ProvinceDetailPage({ params }: ProvinceDetailPageP
             <a className="route-back-link" href="/provinces">← จังหวัดทั้งหมด</a>
             <p>{province.region}</p>
             <h1>{province.nameTh}</h1>
-            <span>{province.description}</span>
+            <span>{profile.intro}</span>
             <div className="route-hero-meta">
               <b>{province.nameEn}</b>
+              <b>ช่วงน่าไป {profile.bestSeason}</b>
               <b>{stats.routeCount} เส้นทาง</b>
               <b>{stats.placeCount} สถานที่</b>
             </div>
           </div>
         </section>
         <section className="roava-shell province-detail-sections">
+          <ProvinceTravelSummary profile={profile} stats={stats} />
           <section className="route-detail-section">
             <div className="route-section-heading"><p>Categories</p><h2>หมวดหมู่ในจังหวัดนี้</h2></div>
             {categoryShortcuts.length > 0 ? (
