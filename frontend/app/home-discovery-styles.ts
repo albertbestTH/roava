@@ -77,10 +77,15 @@ export const homeDiscoveryStyles = `
 .tx2-region-pill:after { content: "→"; opacity: .58; }
 .tx2-province-cluster { grid-column: 1 / 2; display: flex; flex-wrap: wrap; gap: 8px; align-self: end; }
 .tx2-province-cluster a { border: 1px solid rgba(22,95,67,.14); border-radius: 999px; background: rgba(255,255,255,.82); color: var(--slate); padding: 7px 10px; font-size: 12px; font-weight: 850; }
-.tx2-map-planner-card { grid-column: 2 / 3; align-self: end; border: 1px solid rgba(22,95,67,.12); border-radius: 18px; background: rgba(255,254,250,.86); padding: 16px; box-shadow: 0 18px 36px rgba(23,35,31,.08); }
+.tx2-map-planner-card { grid-column: 2 / 3; align-self: end; border: 1px solid rgba(22,95,67,.12); border-radius: 18px; background: linear-gradient(180deg, rgba(255,254,250,.92), rgba(245,249,243,.86)); padding: 16px; box-shadow: 0 18px 36px rgba(23,35,31,.08); }
 .tx2-map-planner-card span { color: #c66f39; font-size: 11px; font-weight: 950; }
 .tx2-map-planner-card b { display: block; margin: 6px 0 8px; color: var(--forest); line-height: 1.35; }
 .tx2-map-planner-card p { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.tx2-map-preview-details { display: grid; gap: 7px; margin-bottom: 12px; }
+.tx2-map-preview-details small { display: grid; gap: 2px; border-radius: 12px; background: rgba(231,242,235,.72); color: var(--slate); padding: 9px 10px; font-size: 12px; line-height: 1.35; }
+.tx2-map-preview-details strong { color: var(--forest); font-size: 10px; font-weight: 950; text-transform: uppercase; letter-spacing: .02em; }
+.tx2-map-style-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.tx2-map-style-chips em { border: 1px solid rgba(22,95,67,.14); border-radius: 999px; background: rgba(255,254,250,.82); color: var(--forest); padding: 6px 8px; font-size: 11px; font-style: normal; font-weight: 900; }
 .tx2-map-preview-stats { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
 .tx2-map-preview-stats small { border-radius: 999px; background: #e7f2eb; color: var(--forest); padding: 6px 8px; font-size: 11px; font-weight: 900; }
 .tx2-map-planner-card a { display: inline-flex; align-items: center; gap: 7px; color: var(--forest); font-size: 13px; font-weight: 900; }

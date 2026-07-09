@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from "react";
 import {
   type LucideIcon,
   ArrowRight,
@@ -57,17 +57,20 @@ interface FeaturedProvinceMapMeta {
   name: string;
   region: string;
   idea: string;
+  bestSeason: string;
+  routeHighlight: string;
+  styles: string[];
   routeCount: number;
   placeCount: number;
 }
 
 const featuredProvinceMapMeta: Record<string, FeaturedProvinceMapMeta> = {
-  "TH-10": { name: "กรุงเทพมหานคร", region: "ภาคกลาง", idea: "เริ่มทริปจากเมืองใหญ่ แล้วต่อไปเส้นทางวัฒนธรรม คาเฟ่ และเมืองใกล้กรุง", routeCount: 8, placeCount: 14 },
-  "TH-22": { name: "จันทบุรี", region: "ภาคตะวันออก", idea: "ขับเลียบทะเล แวะชุมชนเก่า และต่อเส้นทางคุ้งวิมานถึงเนินนางพญา", routeCount: 5, placeCount: 9 },
-  "TH-30": { name: "นครราชสีมา", region: "ภาคตะวันออกเฉียงเหนือ", idea: "ประตูสู่อีสานสำหรับทริปเขาใหญ่ วิวภูเขา และเมืองวัฒนธรรม", routeCount: 6, placeCount: 11 },
-  "TH-50": { name: "เชียงใหม่", region: "ภาคเหนือ", idea: "ฐานเริ่มต้นของเส้นทางภูเขา วัด คาเฟ่ และโร้ดทริปขึ้นเหนือ", routeCount: 12, placeCount: 18 },
-  "TH-55": { name: "น่าน", region: "ภาคเหนือ", idea: "เมืองสงบสำหรับถนนภูเขา วัฒนธรรมล้านนา และทริปบ่อเกลือสะปัน", routeCount: 7, placeCount: 12 },
-  "TH-83": { name: "ภูเก็ต", region: "ภาคใต้", idea: "ต่อทริปทะเลอันดามัน ชายหาด จุดชมวิว และเส้นทางพังงาเขาหลัก", routeCount: 6, placeCount: 13 },
+  "TH-10": { name: "กรุงเทพมหานคร", region: "ภาคกลาง", idea: "เริ่มทริปจากเมืองใหญ่ แล้วต่อไปเส้นทางวัฒนธรรม คาเฟ่ และเมืองใกล้กรุง", bestSeason: "พ.ย. - ก.พ.", routeHighlight: "กรุงเทพฯ - อยุธยา - นครปฐม", styles: ["วัฒนธรรม", "คาเฟ่", "วันเดียว"], routeCount: 8, placeCount: 14 },
+  "TH-22": { name: "จันทบุรี", region: "ภาคตะวันออก", idea: "ขับเลียบทะเล แวะชุมชนเก่า และต่อเส้นทางคุ้งวิมานถึงเนินนางพญา", bestSeason: "พ.ย. - เม.ย.", routeHighlight: "จันทบุรี - คุ้งวิมาน - เนินนางพญา", styles: ["ทะเล", "ชุมชน", "ถ่ายรูป"], routeCount: 5, placeCount: 9 },
+  "TH-30": { name: "นครราชสีมา", region: "ภาคตะวันออกเฉียงเหนือ", idea: "ประตูสู่อีสานสำหรับทริปเขาใหญ่ วิวภูเขา และเมืองวัฒนธรรม", bestSeason: "พ.ย. - ก.พ.", routeHighlight: "เขาใหญ่ - ปากช่อง - วังน้ำเขียว", styles: ["อุทยาน", "ครอบครัว", "ธรรมชาติ"], routeCount: 6, placeCount: 11 },
+  "TH-50": { name: "เชียงใหม่", region: "ภาคเหนือ", idea: "ฐานเริ่มต้นของเส้นทางภูเขา วัด คาเฟ่ และโร้ดทริปขึ้นเหนือ", bestSeason: "พ.ย. - ก.พ.", routeHighlight: "เชียงใหม่ - ปาย - แม่ฮ่องสอน", styles: ["ภูเขา", "วัฒนธรรม", "คาเฟ่"], routeCount: 12, placeCount: 18 },
+  "TH-55": { name: "น่าน", region: "ภาคเหนือ", idea: "เมืองสงบสำหรับถนนภูเขา วัฒนธรรมล้านนา และทริปบ่อเกลือสะปัน", bestSeason: "ต.ค. - ก.พ.", routeHighlight: "น่าน - บ่อเกลือ - สะปัน", styles: ["ภูเขา", "ชุมชน", "ขับรถชมวิว"], routeCount: 7, placeCount: 12 },
+  "TH-83": { name: "ภูเก็ต", region: "ภาคใต้", idea: "ต่อทริปทะเลอันดามัน ชายหาด จุดชมวิว และเส้นทางพังงาเขาหลัก", bestSeason: "พ.ย. - เม.ย.", routeHighlight: "ภูเก็ต - พังงา - เขาหลัก", styles: ["ทะเล", "จุดชมวิว", "ครอบครัว"], routeCount: 6, placeCount: 13 },
 };
 const categoryLabels: Record<PlaceCategoryId, string> = {
   route: "เส้นทาง",
@@ -219,13 +222,15 @@ function RecommendedRoutes({ routes, provinces }: { routes: RoadTripRoute[]; pro
 }
 
 function ThailandMapPreview({ provinces, routes, places }: { provinces: Province[]; routes: RoadTripRoute[]; places: Place[] }) {
-  const [selectedProvince, setSelectedProvince] = useState<{ id: string; label: string } | null>({ id: "TH-50", label: "Chiang Mai" });
-  const [hoveredProvince, setHoveredProvince] = useState("");
+  const defaultProvince = { id: "TH-50", label: "Chiang Mai" };
+  const [selectedProvince, setSelectedProvince] = useState<{ id: string; label: string } | null>(defaultProvince);
+  const [hoveredProvince, setHoveredProvince] = useState<{ id: string; label: string } | null>(null);
   const regions = Array.from(new Set(provinces.map((province) => province.region))).slice(0, 6);
   const provincePins = provinces.filter((province) => ["เชียงใหม่", "น่าน", "กรุงเทพมหานคร", "จันทบุรี", "ภูเก็ต"].includes(province.nameTh)).slice(0, 5);
   const flowSteps = ["Thailand", "Region", "Province", "Planner"];
-  const selectedMeta = selectedProvince ? featuredProvinceMapMeta[selectedProvince.id] : undefined;
-  const selectedLabel = selectedMeta?.name ?? selectedProvince?.label ?? "เลือกจังหวัดบนแผนที่";
+  const activeProvince = hoveredProvince ?? selectedProvince ?? defaultProvince;
+  const activeMeta = featuredProvinceMapMeta[activeProvince.id];
+  const activeLabel = activeMeta?.name ?? activeProvince.label;
 
   function getProvinceFromTarget(target: EventTarget | null) {
     if (!(target instanceof SVGPathElement)) return null;
@@ -239,6 +244,7 @@ function ThailandMapPreview({ provinces, routes, places }: { provinces: Province
     target instanceof SVGPathElement && target.ownerSVGElement?.querySelectorAll(".is-selected").forEach((path) => path.classList.remove("is-selected"));
     target instanceof SVGPathElement && target.classList.add("is-selected");
     setSelectedProvince(province);
+    setHoveredProvince(null);
   }
 
   function handleMapClick(event: MouseEvent<SVGSVGElement>) {
@@ -252,14 +258,23 @@ function ThailandMapPreview({ provinces, routes, places }: { provinces: Province
 
   function handleMapPointerOver(event: MouseEvent<SVGSVGElement>) {
     const province = getProvinceFromTarget(event.target);
-    if (province) setHoveredProvince(featuredProvinceMapMeta[province.id]?.name ?? province.label);
+    if (province) setHoveredProvince(province);
   }
 
   function handleMapPointerOut(event: MouseEvent<SVGSVGElement>) {
-    if (getProvinceFromTarget(event.target)) setHoveredProvince("");
+    if (getProvinceFromTarget(event.target)) setHoveredProvince(null);
   }
 
-  return <section id="thailand-map" className="roava-shell tx2-map-section"><div className="tx2-map-copy"><p>Thailand Discovery Map</p><h2>เลือกภูมิภาค เจาะจังหวัด แล้วต่อเป็นแผนทริป</h2><span>พรีวิวแผนที่ค้นพบแบบ Roava สำหรับไล่จากภาพรวมทั้งไทย ไปยังภูมิภาค จังหวัด เส้นทาง และแผนเดินทางของคุณ</span><div className="tx2-map-data-chips"><span>{provinces.length} จังหวัด</span><span>{routes.length} เส้นทาง</span><span>{places.length} สถานที่</span></div><div className="tx2-map-flow" aria-label="Thailand to planner flow">{flowSteps.map((step, index) => <span key={step}>{step}{index < flowSteps.length - 1 ? <ArrowRight size={13} /> : null}</span>)}</div><div className="tx2-map-actions"><a className="primary-button" href="/provinces">สำรวจจังหวัด <ArrowRight size={16} /></a><a className="secondary-button" href="/planner"><CalendarDays size={16} /> เปิดวางแผนทริป</a></div></div><div className="tx2-thailand-map" aria-label="ตัวอย่างแผนที่ค้นพบประเทศไทย"><div className="tx2-map-canvas"><svg className="tx2-thailand-inline-map" viewBox="0 0 559.57092 1024.7631" role="img" aria-labelledby="tx2-thailand-map-title" onClick={handleMapClick} onKeyDown={handleMapKeyDown} onMouseOver={handleMapPointerOver} onMouseOut={handleMapPointerOut}><title id="tx2-thailand-map-title">แผนที่ประเทศไทย เลือกจังหวัดเพื่อดูตัวอย่าง</title><g dangerouslySetInnerHTML={{ __html: thailandMapPaths }} /></svg><span className="tx2-map-label label-north">ภาคเหนือ</span><span className="tx2-map-label label-central">ภาคกลาง</span><span className="tx2-map-label label-northeast">ภาคตะวันออกเฉียงเหนือ</span><span className="tx2-map-label label-east">ภาคตะวันออก</span><span className="tx2-map-label label-south">ภาคใต้</span><span className="tx2-map-selected-province" aria-live="polite">{hoveredProvince || selectedLabel}</span></div><div className="tx2-region-cluster">{regions.map((region, index) => <a key={region} className={`tx2-region-pill region-${index + 1}`} href={`/explore?region=${encodeURIComponent(region)}`}>{region}</a>)}</div><div className="tx2-province-cluster">{provincePins.map((province) => <a key={province.id} href={`/provinces/${province.slug}`}>{province.nameTh}</a>)}</div><div className="tx2-map-planner-card"><span>{selectedMeta ? selectedMeta.region : "ตัวอย่างจังหวัด"}</span><b>{selectedLabel}</b><p>{selectedMeta?.idea ?? "จังหวัดนี้พร้อมเป็นจุดเริ่มต้นสำหรับการสำรวจเส้นทางและสถานที่ใน Roava เมื่อข้อมูลรายละเอียดพร้อมใช้งาน"}</p><div className="tx2-map-preview-stats"><small>{selectedMeta?.routeCount ?? 0} เส้นทาง</small><small>{selectedMeta?.placeCount ?? 0} สถานที่</small></div><a href="/planner">เริ่มวางแผน <ArrowRight size={14} /></a></div></div></section>;
+  function handleMapFocus(event: FocusEvent<SVGSVGElement>) {
+    const province = getProvinceFromTarget(event.target);
+    if (province) setHoveredProvince(province);
+  }
+
+  function handleMapBlur(event: FocusEvent<SVGSVGElement>) {
+    if (getProvinceFromTarget(event.target)) setHoveredProvince(null);
+  }
+
+  return <section id="thailand-map" className="roava-shell tx2-map-section"><div className="tx2-map-copy"><p>Thailand Discovery Map</p><h2>เลือกภูมิภาค เจาะจังหวัด แล้วต่อเป็นแผนทริป</h2><span>พรีวิวแผนที่ค้นพบแบบ Roava สำหรับไล่จากภาพรวมทั้งไทย ไปยังภูมิภาค จังหวัด เส้นทาง และแผนเดินทางของคุณ</span><div className="tx2-map-data-chips"><span>{provinces.length} จังหวัด</span><span>{routes.length} เส้นทาง</span><span>{places.length} สถานที่</span></div><div className="tx2-map-flow" aria-label="Thailand to planner flow">{flowSteps.map((step, index) => <span key={step}>{step}{index < flowSteps.length - 1 ? <ArrowRight size={13} /> : null}</span>)}</div><div className="tx2-map-actions"><a className="primary-button" href="/provinces">สำรวจจังหวัด <ArrowRight size={16} /></a><a className="secondary-button" href="/planner"><CalendarDays size={16} /> เปิดวางแผนทริป</a></div></div><div className="tx2-thailand-map" aria-label="ตัวอย่างแผนที่ค้นพบประเทศไทย"><div className="tx2-map-canvas"><svg className="tx2-thailand-inline-map" viewBox="0 0 559.57092 1024.7631" role="img" aria-labelledby="tx2-thailand-map-title" onClick={handleMapClick} onKeyDown={handleMapKeyDown} onMouseOver={handleMapPointerOver} onMouseOut={handleMapPointerOut} onFocus={handleMapFocus} onBlur={handleMapBlur}><title id="tx2-thailand-map-title">แผนที่ประเทศไทย เลือกจังหวัดเพื่อดูตัวอย่าง</title><g dangerouslySetInnerHTML={{ __html: thailandMapPaths }} /></svg><span className="tx2-map-label label-north">ภาคเหนือ</span><span className="tx2-map-label label-central">ภาคกลาง</span><span className="tx2-map-label label-northeast">ภาคตะวันออกเฉียงเหนือ</span><span className="tx2-map-label label-east">ภาคตะวันออก</span><span className="tx2-map-label label-south">ภาคใต้</span><span className="tx2-map-selected-province" aria-live="polite">{activeLabel}</span></div><div className="tx2-region-cluster">{regions.map((region, index) => <a key={region} className={`tx2-region-pill region-${index + 1}`} href={`/explore?region=${encodeURIComponent(region)}`}>{region}</a>)}</div><div className="tx2-province-cluster">{provincePins.map((province) => <a key={province.id} href={`/provinces/${province.slug}`}>{province.nameTh}</a>)}</div><div className="tx2-map-planner-card"><span>{activeMeta ? activeMeta.region : "ตัวอย่างจังหวัด"}</span><b>{activeLabel}</b><p>{activeMeta?.idea ?? "จังหวัดนี้พร้อมเป็นจุดเริ่มต้นสำหรับการสำรวจเส้นทางและสถานที่ใน Roava เมื่อข้อมูลรายละเอียดพร้อมใช้งาน"}</p><div className="tx2-map-preview-details"><small><strong>ช่วงน่าไป</strong>{activeMeta?.bestSeason ?? "เลือกช่วงเดินทางเอง"}</small><small><strong>เส้นทางเด่น</strong>{activeMeta?.routeHighlight ?? "รอจับคู่เส้นทางจากข้อมูล Roava"}</small></div><div className="tx2-map-style-chips">{(activeMeta?.styles ?? ["สำรวจ", "วางแผนเอง", "ยืดหยุ่น"]).map((style) => <em key={style}>{style}</em>)}</div><div className="tx2-map-preview-stats"><small>{activeMeta?.routeCount ?? 0} เส้นทาง</small><small>{activeMeta?.placeCount ?? 0} สถานที่</small></div><a href="/planner">เริ่มวางแผน <ArrowRight size={14} /></a></div></div></section>;
 }
 
 function WeekendInspiration({ routes, provinces }: { routes: RoadTripRoute[]; provinces: Province[] }) {
