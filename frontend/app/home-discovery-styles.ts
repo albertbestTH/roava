@@ -44,19 +44,37 @@ export const homeDiscoveryStyles = `
 .tx2-route-feature-card h3 { margin: 0; color: white; font-size: 20px; line-height: 1.24; }
 .tx2-route-feature-card p { margin: 7px 0 8px; color: rgba(255,255,255,.86); font-size: 13px; line-height: 1.45; }
 .tx2-route-feature-card span { color: rgba(255,255,255,.9); font-size: 12px; font-weight: 850; }
-.tx2-map-section { display: grid; grid-template-columns: .78fr 1.22fr; gap: 32px; align-items: center; margin-top: 36px; padding: 34px; border: 1px solid rgba(223,229,223,.82); border-radius: 24px; background: linear-gradient(135deg, #fffefa 0%, #eef5ec 100%); overflow: hidden; }
+.tx2-map-section { position: relative; display: grid; grid-template-columns: minmax(0, .78fr) minmax(360px, 1.22fr); gap: 32px; align-items: stretch; margin-top: 36px; padding: 34px; border: 1px solid rgba(223,229,223,.82); border-radius: 24px; background: linear-gradient(135deg, #fffefa 0%, #eef5ec 100%); overflow: hidden; }
+.tx2-map-copy { display: flex; min-width: 0; flex-direction: column; justify-content: center; }
 .tx2-map-copy h2 { margin: 0; color: var(--forest); font-size: clamp(28px, 3.5vw, 40px); line-height: 1.14; }
-.tx2-map-copy span { display: block; margin: 14px 0 22px; color: var(--muted); line-height: 1.7; }
-.tx2-thailand-map { position: relative; min-height: 330px; border-radius: 24px; background: radial-gradient(circle at 28% 24%, rgba(22,95,67,.12), transparent 20%), radial-gradient(circle at 70% 66%, rgba(22,95,67,.12), transparent 22%), #edf5eb; overflow: hidden; }
-.tx2-map-shape { position: absolute; border-radius: 46% 54% 48% 52%; background: rgba(83,139,106,.58); border: 1px solid rgba(255,255,255,.85); }
-.tx2-map-shape.one { width: 155px; height: 130px; left: 44%; top: 38px; transform: rotate(20deg); }
-.tx2-map-shape.two { width: 120px; height: 150px; left: 48%; top: 150px; transform: rotate(-12deg); }
-.tx2-map-shape.three { width: 72px; height: 205px; left: 55%; top: 246px; transform: rotate(-8deg); }
-.tx2-map-shape.four { width: 48px; height: 46px; left: 76%; top: 210px; }
-.tx2-region-pill { position: absolute; z-index: 2; border: 1px solid rgba(22,95,67,.25); border-radius: 999px; background: rgba(255,255,255,.78); color: var(--forest); padding: 8px 12px; font-size: 12px; font-weight: 900; }
-.region-1 { left: 34%; top: 36px; } .region-2 { left: 58%; top: 74px; } .region-3 { left: 29%; top: 164px; } .region-4 { left: 65%; top: 180px; } .region-5 { left: 39%; top: 256px; } .region-6 { left: 61%; top: 288px; }
-.tx2-map-stats { position: absolute; left: 24px; bottom: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
-.tx2-map-stats span { border-radius: 999px; background: white; color: var(--forest); padding: 8px 11px; font-size: 12px; font-weight: 850; }
+.tx2-map-copy span { display: block; margin: 14px 0 0; color: var(--muted); line-height: 1.7; }
+.tx2-map-data-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 16px; }
+.tx2-map-data-chips span { margin: 0; border: 1px solid rgba(22,95,67,.14); border-radius: 999px; background: rgba(255,255,255,.82); color: var(--forest); padding: 8px 11px; font-size: 12px; font-weight: 900; line-height: 1; }
+.tx2-map-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tx2-map-flow span { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; background: rgba(22,95,67,.08); color: var(--forest); padding: 7px 10px; font-size: 12px; font-weight: 900; }
+.tx2-map-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.tx2-thailand-map { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, .72fr); gap: 16px; min-height: 420px; border-radius: 24px; background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.92), transparent 28%), linear-gradient(145deg, #eaf4ed 0%, #d9e9df 54%, #f7f2e7 100%); padding: 22px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(22,95,67,.08); }
+.tx2-map-canvas { position: relative; min-height: 366px; border-radius: 22px; background: radial-gradient(circle at 42% 18%, rgba(255,255,255,.86), transparent 20%), radial-gradient(circle at 58% 72%, rgba(255,255,255,.6), transparent 24%), rgba(255,255,255,.34); overflow: hidden; }
+.tx2-map-canvas:before { content: "ประเทศไทย"; position: absolute; left: 18px; top: 16px; z-index: 3; border-radius: 999px; background: rgba(255,255,255,.78); color: var(--forest); padding: 7px 10px; font-size: 12px; font-weight: 950; }
+.tx2-map-canvas:after { content: ""; position: absolute; inset: 18px; border: 1px dashed rgba(22,95,67,.13); border-radius: 20px; pointer-events: none; }
+.tx2-map-shape { position: absolute; z-index: 1; background: linear-gradient(160deg, rgba(51,126,86,.82), rgba(22,95,67,.54)); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 16px 32px rgba(22,95,67,.12); }
+.tx2-map-shape.one { width: 126px; height: 144px; left: 42%; top: 38px; border-radius: 58% 42% 48% 52%; transform: rotate(17deg); }
+.tx2-map-shape.two { width: 118px; height: 142px; left: 47%; top: 144px; border-radius: 44% 56% 48% 52%; transform: rotate(-12deg); }
+.tx2-map-shape.three { width: 62px; height: 172px; left: 55%; top: 258px; border-radius: 42% 58% 52% 48%; transform: rotate(-7deg); }
+.tx2-map-shape.four { width: 48px; height: 42px; left: 72%; top: 220px; border-radius: 52% 48% 44% 56%; }
+.tx2-map-route-line { position: absolute; z-index: 2; left: 51%; top: 76px; width: 7px; height: 252px; border-radius: 999px; background: linear-gradient(180deg, #fffefa 0%, #f0c46e 44%, #fffefa 100%); transform: rotate(-11deg); box-shadow: 0 0 0 5px rgba(255,255,255,.22); }
+.tx2-map-pin { position: absolute; z-index: 4; width: 14px; height: 14px; border: 3px solid #fffefa; border-radius: 999px; background: var(--forest); box-shadow: 0 8px 18px rgba(22,95,67,.22); }
+.tx2-map-pin.pin-1 { left: 48%; top: 68px; } .tx2-map-pin.pin-2 { left: 58%; top: 142px; } .tx2-map-pin.pin-3 { left: 49%; top: 214px; } .tx2-map-pin.pin-4 { left: 66%; top: 238px; } .tx2-map-pin.pin-5 { left: 58%; top: 330px; }
+.tx2-region-cluster, .tx2-province-cluster, .tx2-map-planner-card { position: relative; z-index: 5; }
+.tx2-region-cluster { display: grid; gap: 8px; align-content: start; }
+.tx2-region-pill { display: inline-flex; align-items: center; justify-content: space-between; border: 1px solid rgba(22,95,67,.18); border-radius: 999px; background: rgba(255,255,255,.78); color: var(--forest); padding: 8px 11px; font-size: 12px; font-weight: 900; }
+.tx2-region-pill:after { content: "→"; opacity: .58; }
+.tx2-province-cluster { grid-column: 1 / 2; display: flex; flex-wrap: wrap; gap: 8px; align-self: end; }
+.tx2-province-cluster a { border: 1px solid rgba(22,95,67,.14); border-radius: 999px; background: rgba(255,255,255,.82); color: var(--slate); padding: 7px 10px; font-size: 12px; font-weight: 850; }
+.tx2-map-planner-card { grid-column: 2 / 3; align-self: end; border: 1px solid rgba(22,95,67,.12); border-radius: 18px; background: rgba(255,254,250,.86); padding: 16px; box-shadow: 0 18px 36px rgba(23,35,31,.08); }
+.tx2-map-planner-card span { color: #c66f39; font-size: 11px; font-weight: 950; }
+.tx2-map-planner-card b { display: block; margin: 6px 0 12px; color: var(--forest); line-height: 1.35; }
+.tx2-map-planner-card a { display: inline-flex; align-items: center; gap: 7px; color: var(--forest); font-size: 13px; font-weight: 900; }
 .tx2-weekend-strip, .tx2-nature-list { display: grid; gap: 14px; }
 .tx2-weekend-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .tx2-weekend-card, .tx2-place-mini-card { border-radius: 14px; }
@@ -85,6 +103,6 @@ export const homeDiscoveryStyles = `
 .tx2-final-cta h2 { margin: 0; max-width: 660px; font-size: clamp(24px, 3vw, 34px); line-height: 1.25; letter-spacing: 0; }
 .tx2-final-cta .secondary-button { border: 0; background: white; color: var(--forest); box-shadow: none; }
 @media (max-width: 1080px) { .tx2-weekend-strip, .tx2-category-row, .tx2-today-grid, .tx2-journey-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 860px) { .tx2-hero-section, .tx2-map-section { grid-template-columns: 1fr; } .tx2-featured-routes-grid, .tx2-nature-list, .tx2-journey-grid { grid-template-columns: 1fr; } .tx2-hero-media, .tx2-hero-media img { min-height: 245px; max-height: none; } }
-@media (max-width: 640px) { .roava-shell { width: min(100% - 28px, 520px); } .tx2-home-page .public-header { padding-top: 14px; } .tx2-hero-section { gap: 24px; padding-top: 20px; } .tx2-hero-copy h1 { font-size: 40px; } .tx2-hero-copy p { font-size: 16px; } .tx2-actions-section { padding: 16px; } .tx2-section { padding-top: 38px; } .tx2-section-header, .tx2-journey-intro { align-items: flex-start; flex-direction: column; gap: 8px; } .tx2-weekend-strip, .tx2-category-row, .tx2-today-grid { grid-template-columns: 1fr; } .tx2-journey-card { min-height: 0; } .tx2-map-section { padding: 22px; } .tx2-thailand-map { min-height: 300px; } .tx2-final-cta { align-items: flex-start; flex-direction: column; padding: 24px; } .tx2-final-cta .secondary-button, .tx2-hero-actions .primary-button, .tx2-hero-actions .secondary-button { width: 100%; } }
+@media (max-width: 860px) { .tx2-hero-section, .tx2-map-section { grid-template-columns: 1fr; } .tx2-featured-routes-grid, .tx2-nature-list, .tx2-journey-grid { grid-template-columns: 1fr; } .tx2-hero-media, .tx2-hero-media img { min-height: 245px; max-height: none; } .tx2-thailand-map { grid-template-columns: 1fr; min-height: 0; } .tx2-map-canvas { min-height: 330px; } .tx2-province-cluster, .tx2-map-planner-card { grid-column: auto; } .tx2-region-cluster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .roava-shell { width: min(100% - 28px, 520px); } .tx2-home-page .public-header { padding-top: 14px; } .tx2-hero-section { gap: 24px; padding-top: 20px; } .tx2-hero-copy h1 { font-size: 40px; } .tx2-hero-copy p { font-size: 16px; } .tx2-actions-section { padding: 16px; } .tx2-section { padding-top: 38px; } .tx2-section-header, .tx2-journey-intro { align-items: flex-start; flex-direction: column; gap: 8px; } .tx2-weekend-strip, .tx2-category-row, .tx2-today-grid { grid-template-columns: 1fr; } .tx2-journey-card { min-height: 0; } .tx2-map-section { padding: 22px; } .tx2-map-flow, .tx2-map-actions { align-items: stretch; flex-direction: column; } .tx2-map-actions .primary-button, .tx2-map-actions .secondary-button { width: 100%; } .tx2-thailand-map { padding: 16px; } .tx2-map-canvas { min-height: 300px; } .tx2-region-cluster { grid-template-columns: 1fr; } .tx2-map-shape.one { left: 35%; } .tx2-map-shape.two { left: 42%; } .tx2-map-shape.three { left: 51%; } .tx2-map-route-line { left: 48%; } .tx2-final-cta { align-items: flex-start; flex-direction: column; padding: 24px; } .tx2-final-cta .secondary-button, .tx2-hero-actions .primary-button, .tx2-hero-actions .secondary-button { width: 100%; } }
 `;
