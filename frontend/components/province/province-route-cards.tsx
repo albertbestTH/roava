@@ -1,43 +1,95 @@
-import { ArrowRight, CalendarDays, ListChecks, MapPinned, Route as RouteIcon } from "lucide-react";
+import { ArrowRight, CalendarDays, Flag, ListChecks, MapPin, Route as RouteIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { ProvinceTravelProfile } from "@/types/province";
 import type { Route as RoadTripRoute } from "@/types/route";
 
 const gridStyle: CSSProperties = {
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+  gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
   gap: 16,
 };
 
 const cardStyle: CSSProperties = {
   display: "grid",
-  minHeight: 430,
+  minHeight: 460,
   border: "1px solid rgba(223,229,223,.95)",
   borderRadius: 18,
-  background: "rgba(255,255,255,.96)",
-  boxShadow: "0 18px 40px rgba(23,35,31,.10)",
+  background: "rgba(255,255,255,.97)",
+  boxShadow: "0 20px 44px rgba(23,35,31,.11)",
   color: "inherit",
   overflow: "hidden",
 };
 
 const visualStyle: CSSProperties = {
   position: "relative",
-  minHeight: 150,
+  minHeight: 178,
   background:
-    "radial-gradient(circle at 18% 28%, rgba(243,155,50,.34), transparent 22%), radial-gradient(circle at 74% 26%, rgba(231,242,235,.95), transparent 26%), linear-gradient(135deg, #dfeee4 0%, #b7d6c3 48%, #165f43 100%)",
+    "linear-gradient(135deg, #f8f7f2 0%, #e7f2eb 42%, #b9d8c4 100%)",
   overflow: "hidden",
 };
 
-const roadStyle: CSSProperties = {
+const routeBadgeStyle: CSSProperties = {
   position: "absolute",
-  left: "-8%",
-  right: "-8%",
-  bottom: 24,
-  height: 52,
-  borderTop: "2px solid rgba(255,255,255,.80)",
+  left: 16,
+  top: 16,
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 7,
+  borderRadius: 999,
+  background: "rgba(255,255,255,.86)",
+  color: "var(--forest)",
+  boxShadow: "0 12px 26px rgba(23,35,31,.12)",
+  padding: "8px 11px",
+  fontSize: 12,
+  fontWeight: 900,
+};
+
+const routeLineStyle: CSSProperties = {
+  position: "absolute",
+  left: 28,
+  right: 28,
+  top: 94,
+  height: 62,
+};
+
+const pathStyle: CSSProperties = {
+  position: "absolute",
+  left: 0,
+  right: 0,
+  top: 18,
+  height: 26,
+  borderTop: "4px solid #165f43",
   borderRadius: "50% 50% 0 0",
-  transform: "rotate(-4deg)",
-  background: "linear-gradient(90deg, rgba(22,95,67,.18), rgba(22,95,67,.62))",
+  transform: "rotate(-3deg)",
+  boxShadow: "0 -1px 0 rgba(255,255,255,.8)",
+};
+
+const stopStyle: CSSProperties = {
+  position: "absolute",
+  top: 7,
+  display: "grid",
+  placeItems: "center",
+  width: 28,
+  height: 28,
+  border: "4px solid #fffefa",
+  borderRadius: "50%",
+  background: "#165f43",
+  color: "white",
+  boxShadow: "0 12px 24px rgba(23,35,31,.18)",
+};
+
+const routeLabelsStyle: CSSProperties = {
+  position: "absolute",
+  left: 20,
+  right: 20,
+  bottom: 16,
+  display: "grid",
+  gridTemplateColumns: "1fr auto 1fr",
+  alignItems: "center",
+  gap: 10,
+  color: "var(--forest)",
+  fontSize: 12,
+  fontWeight: 900,
 };
 
 const bodyStyle: CSSProperties = {
@@ -127,6 +179,15 @@ function getRouteStyles(route: RoadTripRoute): string[] {
   return styles.slice(0, 3).map((style) => style.replace(/_/g, " "));
 }
 
+function getRouteEndpoints(route: RoadTripRoute): { destination: string; start: string } {
+  const parts = route.title.split(/[-–—]/).map((part) => part.trim()).filter(Boolean);
+  if (parts.length >= 2) {
+    return { start: parts[0], destination: parts[parts.length - 1] };
+  }
+
+  return { start: "เริ่มทริป", destination: "ปลายทาง" };
+}
+
 export function ProvinceRouteCards({ bestSeason, provinceSlug, routes }: ProvinceRouteCardsProps) {
   if (routes.length === 0) {
     return <div className="province-empty-panel panel">ยังไม่มีเส้นทางที่เชื่อมกับจังหวัดนี้</div>;
@@ -137,11 +198,23 @@ export function ProvinceRouteCards({ bestSeason, provinceSlug, routes }: Provinc
       {routes.map((route) => {
         const styles = getRouteStyles(route);
         const stopCount = route.stops.length || route.days.reduce((total, day) => total + day.stopIds.length, 0);
+        const endpoints = getRouteEndpoints(route);
 
         return (
           <article key={route.slug} style={cardStyle}>
             <div aria-hidden="true" style={visualStyle}>
-              <span style={roadStyle} />
+              <span style={routeBadgeStyle}><RouteIcon size={15} /> เส้นทางขับรถ</span>
+              <div style={routeLineStyle}>
+                <span style={pathStyle} />
+                <span style={{ ...stopStyle, left: 0 }}><MapPin size={13} /></span>
+                <span style={{ ...stopStyle, left: "calc(50% - 14px)", background: "#f39b32" }}>2</span>
+                <span style={{ ...stopStyle, right: 0 }}><Flag size={13} /></span>
+              </div>
+              <div style={routeLabelsStyle}>
+                <span>{endpoints.start}</span>
+                <span>→</span>
+                <span style={{ textAlign: "right" }}>{endpoints.destination}</span>
+              </div>
             </div>
             <div style={bodyStyle}>
               <div>
@@ -150,7 +223,7 @@ export function ProvinceRouteCards({ bestSeason, provinceSlug, routes }: Provinc
               </div>
               <div style={metaGridStyle}>
                 <span style={metaItemStyle}><span aria-hidden="true" style={iconStyle}><CalendarDays size={16} /></span>{formatDuration(route)}</span>
-                <span style={metaItemStyle}><span aria-hidden="true" style={iconStyle}><MapPinned size={16} /></span>{stopCount > 0 ? `${stopCount} จุดแวะ` : "เลือกจุดแวะเองได้"}</span>
+                <span style={metaItemStyle}><span aria-hidden="true" style={iconStyle}><MapPin size={16} /></span>{stopCount > 0 ? `${stopCount} จุดแวะ` : "เลือกจุดแวะเองได้"}</span>
                 <span style={metaItemStyle}><span aria-hidden="true" style={iconStyle}><RouteIcon size={16} /></span>ช่วงน่าไป: {bestSeason}</span>
               </div>
               <div style={chipRowStyle}>
