@@ -1,7 +1,7 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PlaceCard } from "@/components/place";
-import { ProvinceHero, ProvinceNotFound, ProvinceTravelSummary } from "@/components/province";
+import { getProvinceCategoryLabel, ProvinceCategoryCards, ProvinceHero, ProvinceNotFound, ProvinceTravelSummary } from "@/components/province";
 import { RouteCard } from "@/components/route/route-card";
 import { getProvinceTravelProfile } from "@/lib/data/province-travel-profiles";
 import { getCategories, getPlacesByProvinceSlug, getProvinceBySlug, getProvinceStats, getRoutesByProvinceSlug } from "@/lib/mock-db";
@@ -24,7 +24,6 @@ export default async function ProvinceDetailPage({ params }: ProvinceDetailPageP
   const stats = getProvinceStats(province.slug);
   const profile = getProvinceTravelProfile(province);
   const categories = getCategories().filter((category) => category.id !== "route");
-  const categoryById = new Map(categories.map((category) => [category.id, category]));
   const categoryShortcuts = categories.filter((category) => places.some((place) => place.category === category.id));
 
   return (
@@ -36,13 +35,9 @@ export default async function ProvinceDetailPage({ params }: ProvinceDetailPageP
         <section className="roava-shell province-detail-sections">
           <ProvinceTravelSummary profile={profile} stats={stats} />
           <section className="route-detail-section">
-            <div className="route-section-heading"><p>Categories</p><h2>หมวดหมู่ในจังหวัดนี้</h2></div>
+            <div className="route-section-heading"><p>Categories</p><h2>เลือกหมวดสถานที่ในจังหวัดนี้</h2></div>
             {categoryShortcuts.length > 0 ? (
-              <div className="province-category-shortcuts panel">
-                {categoryShortcuts.map((category) => (
-                  <a key={category.id} href={"/places?category=" + category.id + "&province=" + province.slug}>{category.shortLabelTh ?? category.labelTh}</a>
-                ))}
-              </div>
+              <ProvinceCategoryCards categories={categoryShortcuts} places={places} provinceSlug={province.slug} />
             ) : (
               <div className="province-empty-panel panel">ยังไม่มีหมวดหมู่สถานที่สำหรับจังหวัดนี้</div>
             )}
@@ -61,7 +56,7 @@ export default async function ProvinceDetailPage({ params }: ProvinceDetailPageP
             <div className="route-section-heading"><p>Places</p><h2>สถานที่ใน {province.nameTh}</h2></div>
             {places.length > 0 ? (
               <div className="province-place-grid">
-                {places.map((place) => <PlaceCard key={place.slug} place={place} categoryLabel={categoryById.get(place.category)?.labelTh} />)}
+                {places.map((place) => <PlaceCard key={place.slug} place={place} categoryLabel={getProvinceCategoryLabel(place.category)} />)}
               </div>
             ) : (
               <div className="province-empty-panel panel">ยังไม่มีสถานที่ที่เชื่อมกับจังหวัดนี้</div>
