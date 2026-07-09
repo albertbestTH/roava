@@ -22,7 +22,7 @@ const cardStyle: CSSProperties = {
 
 const visualStyle: CSSProperties = {
   position: "relative",
-  minHeight: 178,
+  minHeight: 188,
   background:
     "linear-gradient(135deg, #f8f7f2 0%, #e7f2eb 42%, #b9d8c4 100%)",
   overflow: "hidden",
@@ -36,7 +36,7 @@ const routeBadgeStyle: CSSProperties = {
   alignItems: "center",
   gap: 7,
   borderRadius: 999,
-  background: "rgba(255,255,255,.86)",
+  background: "rgba(255,255,255,.88)",
   color: "var(--forest)",
   boxShadow: "0 12px 26px rgba(23,35,31,.12)",
   padding: "8px 11px",
@@ -44,52 +44,86 @@ const routeBadgeStyle: CSSProperties = {
   fontWeight: 900,
 };
 
-const routeLineStyle: CSSProperties = {
+const timelineWrapStyle: CSSProperties = {
   position: "absolute",
-  left: 28,
-  right: 28,
-  top: 94,
-  height: 62,
-};
-
-const pathStyle: CSSProperties = {
-  position: "absolute",
-  left: 0,
-  right: 0,
-  top: 18,
-  height: 26,
-  borderTop: "4px solid #165f43",
-  borderRadius: "50% 50% 0 0",
-  transform: "rotate(-3deg)",
-  boxShadow: "0 -1px 0 rgba(255,255,255,.8)",
-};
-
-const stopStyle: CSSProperties = {
-  position: "absolute",
-  top: 7,
+  left: 22,
+  right: 22,
+  top: 72,
   display: "grid",
-  placeItems: "center",
-  width: 28,
-  height: 28,
-  border: "4px solid #fffefa",
-  borderRadius: "50%",
-  background: "#165f43",
-  color: "white",
-  boxShadow: "0 12px 24px rgba(23,35,31,.18)",
+  gap: 14,
 };
 
-const routeLabelsStyle: CSSProperties = {
+const timelineLineStyle: CSSProperties = {
+  position: "relative",
+  display: "grid",
+  gridTemplateColumns: "repeat(3, 1fr)",
+  alignItems: "center",
+  minHeight: 46,
+};
+
+const connectorStyle: CSSProperties = {
   position: "absolute",
   left: 20,
   right: 20,
-  bottom: 16,
+  top: 21,
+  height: 4,
+  borderRadius: 999,
+  background: "linear-gradient(90deg, #165f43 0%, #f39b32 50%, #165f43 100%)",
+  boxShadow: "0 8px 18px rgba(22,95,67,.18)",
+};
+
+const dotWrapStyle: CSSProperties = {
+  position: "relative",
+  zIndex: 1,
   display: "grid",
-  gridTemplateColumns: "1fr auto 1fr",
-  alignItems: "center",
+  justifyItems: "center",
+};
+
+const dotStyle: CSSProperties = {
+  display: "grid",
+  placeItems: "center",
+  width: 42,
+  height: 42,
+  border: "5px solid #fffefa",
+  borderRadius: "50%",
+  background: "#165f43",
+  color: "white",
+  boxShadow: "0 14px 26px rgba(23,35,31,.18)",
+};
+
+const middleDotStyle: CSSProperties = {
+  ...dotStyle,
+  background: "#f39b32",
+};
+
+const timelineLabelsStyle: CSSProperties = {
+  display: "grid",
+  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
   gap: 10,
+};
+
+const timelineLabelStyle: CSSProperties = {
+  display: "grid",
+  gap: 4,
+  minWidth: 0,
   color: "var(--forest)",
-  fontSize: 12,
+};
+
+const timelineKickerStyle: CSSProperties = {
+  color: "rgba(22,95,67,.72)",
+  fontSize: 10,
   fontWeight: 900,
+  textTransform: "uppercase",
+};
+
+const timelineNameStyle: CSSProperties = {
+  overflow: "hidden",
+  color: "var(--slate)",
+  fontSize: 12,
+  fontWeight: 950,
+  lineHeight: 1.25,
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
 };
 
 const bodyStyle: CSSProperties = {
@@ -179,13 +213,35 @@ function getRouteStyles(route: RoadTripRoute): string[] {
   return styles.slice(0, 3).map((style) => style.replace(/_/g, " "));
 }
 
-function getRouteEndpoints(route: RoadTripRoute): { destination: string; start: string } {
-  const parts = route.title.split(/[-–—]/).map((part) => part.trim()).filter(Boolean);
-  if (parts.length >= 2) {
-    return { start: parts[0], destination: parts[parts.length - 1] };
+function getRouteTitleParts(route: RoadTripRoute): string[] {
+  return route.title.split(/[-–—]/).map((part) => part.trim()).filter(Boolean);
+}
+
+function getRouteSequence(route: RoadTripRoute): [string, string, string] {
+  const customStops = route.stops
+    .sort((a, b) => a.order - b.order)
+    .map((stop) => stop.customName)
+    .filter((name): name is string => Boolean(name));
+
+  if (customStops.length >= 3) {
+    return [customStops[0], customStops[Math.floor(customStops.length / 2)], customStops[customStops.length - 1]];
   }
 
-  return { start: "เริ่มทริป", destination: "ปลายทาง" };
+  if (customStops.length === 2) {
+    return [customStops[0], "จุดแวะระหว่างทาง", customStops[1]];
+  }
+
+  const titleParts = getRouteTitleParts(route);
+  if (titleParts.length >= 3) {
+    return [titleParts[0], titleParts[Math.floor(titleParts.length / 2)], titleParts[titleParts.length - 1]];
+  }
+
+  if (titleParts.length === 2) {
+    return [titleParts[0], "จุดแวะระหว่างทาง", titleParts[1]];
+  }
+
+  const dayTitle = route.days.find((day) => day.title)?.title;
+  return ["เริ่มทริป", dayTitle ?? "จุดแวะหลัก", "ปลายทาง"];
 }
 
 export function ProvinceRouteCards({ bestSeason, provinceSlug, routes }: ProvinceRouteCardsProps) {
@@ -198,22 +254,24 @@ export function ProvinceRouteCards({ bestSeason, provinceSlug, routes }: Provinc
       {routes.map((route) => {
         const styles = getRouteStyles(route);
         const stopCount = route.stops.length || route.days.reduce((total, day) => total + day.stopIds.length, 0);
-        const endpoints = getRouteEndpoints(route);
+        const [startLabel, stopLabel, destinationLabel] = getRouteSequence(route);
 
         return (
           <article key={route.slug} style={cardStyle}>
             <div aria-hidden="true" style={visualStyle}>
               <span style={routeBadgeStyle}><RouteIcon size={15} /> เส้นทางขับรถ</span>
-              <div style={routeLineStyle}>
-                <span style={pathStyle} />
-                <span style={{ ...stopStyle, left: 0 }}><MapPin size={13} /></span>
-                <span style={{ ...stopStyle, left: "calc(50% - 14px)", background: "#f39b32" }}>2</span>
-                <span style={{ ...stopStyle, right: 0 }}><Flag size={13} /></span>
-              </div>
-              <div style={routeLabelsStyle}>
-                <span>{endpoints.start}</span>
-                <span>→</span>
-                <span style={{ textAlign: "right" }}>{endpoints.destination}</span>
+              <div style={timelineWrapStyle}>
+                <div style={timelineLineStyle}>
+                  <span style={connectorStyle} />
+                  <span style={dotWrapStyle}><span style={dotStyle}><MapPin size={15} /></span></span>
+                  <span style={dotWrapStyle}><span style={middleDotStyle}>2</span></span>
+                  <span style={dotWrapStyle}><span style={dotStyle}><Flag size={15} /></span></span>
+                </div>
+                <div style={timelineLabelsStyle}>
+                  <span style={timelineLabelStyle}><small style={timelineKickerStyle}>Start</small><b style={timelineNameStyle}>{startLabel}</b></span>
+                  <span style={{ ...timelineLabelStyle, textAlign: "center" }}><small style={timelineKickerStyle}>Stop</small><b style={timelineNameStyle}>{stopLabel}</b></span>
+                  <span style={{ ...timelineLabelStyle, textAlign: "right" }}><small style={timelineKickerStyle}>Destination</small><b style={timelineNameStyle}>{destinationLabel}</b></span>
+                </div>
               </div>
             </div>
             <div style={bodyStyle}>
