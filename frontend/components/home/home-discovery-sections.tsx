@@ -169,7 +169,7 @@ function SectionHeader({ eyebrow, title, body, href }: { eyebrow?: string; title
 }
 
 function RouteFeatureCard({ route, provinces }: { route: RoadTripRoute; provinces: Province[] }) {
-  return <a className="tx2-route-feature-card" href={`/routes/${route.slug}`}><img src={routeImage(route)} alt={route.title} /><div><h3>{route.title}</h3><p>{route.subtitle ?? route.summary ?? "เส้นทางแนะนำสำหรับออกเดินทางครั้งถัดไป"}</p><span>{durationLabel(route)} · {distanceLabel(route)} · {provinceName(provinces, route.provinceIds[0])}</span></div></a>;
+  return <a className="tx2-route-feature-card" href={`/routes/${route.slug}`}><img src={routeFallbackImage} alt={route.title} /><div><h3>{route.title}</h3><p>{route.subtitle ?? route.summary ?? "เส้นทางแนะนำสำหรับออกเดินทางครั้งถัดไป"}</p><span>{durationLabel(route)} · {distanceLabel(route)} · {provinceName(provinces, route.provinceIds[0])}</span></div></a>;
 }
 
 function WeekendCard({ route, provinces }: { route: RoadTripRoute; provinces: Province[] }) {
