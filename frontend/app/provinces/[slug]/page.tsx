@@ -1,8 +1,7 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PlaceCard } from "@/components/place";
-import { getProvinceCategoryLabel, ProvinceCategoryCards, ProvinceHero, ProvinceNotFound, ProvinceTravelSummary } from "@/components/province";
-import { RouteCard } from "@/components/route/route-card";
+import { getProvinceCategoryLabel, ProvinceCategoryCards, ProvinceHero, ProvinceNotFound, ProvinceRouteCards, ProvinceTravelSummary } from "@/components/province";
 import { getProvinceTravelProfile } from "@/lib/data/province-travel-profiles";
 import { getCategories, getPlacesByProvinceSlug, getProvinceBySlug, getProvinceStats, getRoutesByProvinceSlug } from "@/lib/mock-db";
 import { roavaStyles } from "../../roava-styles";
@@ -43,14 +42,8 @@ export default async function ProvinceDetailPage({ params }: ProvinceDetailPageP
             )}
           </section>
           <section id="province-routes" className="route-detail-section">
-            <div className="route-section-heading"><p>Routes</p><h2>เส้นทางใน {province.nameTh}</h2></div>
-            {routes.length > 0 ? (
-              <div className="province-route-grid">
-                {routes.map((route) => <RouteCard key={route.slug} route={route} />)}
-              </div>
-            ) : (
-              <div className="province-empty-panel panel">ยังไม่มีเส้นทางที่เชื่อมกับจังหวัดนี้</div>
-            )}
+            <div className="route-section-heading"><p>Routes</p><h2>เส้นทางแนะนำใน {province.nameTh}</h2></div>
+            <ProvinceRouteCards bestSeason={profile.bestSeason} provinceSlug={province.slug} routes={routes} />
           </section>
           <section id="province-places" className="route-detail-section">
             <div className="route-section-heading"><p>Places</p><h2>สถานที่ใน {province.nameTh}</h2></div>
