@@ -9,13 +9,13 @@ export interface ProvinceTravelSummaryProps {
 }
 
 const sectionStyle: CSSProperties = {
-  padding: 26,
+  padding: 32,
 };
 
 const introStyle: CSSProperties = {
   display: "grid",
-  gap: 10,
-  marginBottom: 22,
+  gap: 12,
+  marginBottom: 28,
 };
 
 const kickerStyle: CSSProperties = {
@@ -37,23 +37,23 @@ const descriptionStyle: CSSProperties = {
   margin: 0,
   color: "var(--muted)",
   fontSize: 15,
-  lineHeight: 1.7,
+  lineHeight: 1.75,
 };
 
 const stepsStyle: CSSProperties = {
   display: "grid",
   gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
-  gap: 14,
+  gap: 16,
 };
 
 const stepCardStyle: CSSProperties = {
   display: "grid",
-  gap: 12,
+  gap: 14,
   border: "1px solid rgba(223,229,223,.95)",
   borderRadius: 16,
   background: "linear-gradient(180deg, rgba(255,255,255,.96), rgba(248,247,242,.92))",
   boxShadow: "0 16px 34px rgba(23,35,31,.08)",
-  padding: 18,
+  padding: 20,
 };
 
 const iconStyle: CSSProperties = {
