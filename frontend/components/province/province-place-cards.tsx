@@ -29,6 +29,12 @@ const visualStyle: CSSProperties = {
   overflow: "hidden",
 };
 
+const imageStyle: CSSProperties = {
+  width: "100%",
+  height: 136,
+  objectFit: "cover",
+};
+
 const markerStyle: CSSProperties = {
   position: "absolute",
   left: "50%",
@@ -121,6 +127,17 @@ export interface ProvincePlaceCardsProps {
   province: Province;
 }
 
+function isSafeLocalPlaceImagePath(path: string | undefined): path is string {
+  if (!path) return false;
+  if (!path.startsWith("/") || path.startsWith("//")) return false;
+  if (path.includes("://") || path.startsWith("/maps/")) return false;
+  return /\.(avif|jpe?g|png|webp)$/i.test(path.split("?")[0]);
+}
+
+function getSafeLocalPlaceImage(place: Place): string | undefined {
+  return [place.coverImageUrl, ...place.galleryImageUrls].find(isSafeLocalPlaceImagePath);
+}
+
 function getPlaceDescription(place: Place): string {
   return place.shortDescription ?? place.roadTripNotes ?? "สถานที่นี้เหมาะสำหรับใช้เป็นจุดแวะในแผนทริปของจังหวัดนี้";
 }
@@ -128,6 +145,18 @@ function getPlaceDescription(place: Place): string {
 function getPlaceTags(place: Place): string[] {
   const categoryLabel = getProvinceCategoryLabel(place.category);
   return [categoryLabel, ...place.tags].filter(Boolean).slice(0, 3);
+}
+
+function PlaceVisual({ imagePath, place, province }: { imagePath?: string; place: Place; province: Province }) {
+  if (imagePath) {
+    return <img src={imagePath} alt={`${place.nameTh} ใน${province.nameTh}`} style={imageStyle} />;
+  }
+
+  return (
+    <div aria-hidden="true" style={visualStyle}>
+      <span style={markerStyle}><MapPinned size={21} style={markerIconStyle} /></span>
+    </div>
+  );
 }
 
 export function ProvincePlaceCards({ places, province }: ProvincePlaceCardsProps) {
@@ -140,12 +169,11 @@ export function ProvincePlaceCards({ places, province }: ProvincePlaceCardsProps
       {places.map((place) => {
         const categoryLabel = getProvinceCategoryLabel(place.category);
         const tags = getPlaceTags(place);
+        const imagePath = getSafeLocalPlaceImage(place);
 
         return (
           <article key={place.slug} style={cardStyle}>
-            <div aria-hidden="true" style={visualStyle}>
-              <span style={markerStyle}><MapPinned size={21} style={markerIconStyle} /></span>
-            </div>
+            <PlaceVisual imagePath={imagePath} place={place} province={province} />
             <div style={bodyStyle}>
               <div>
                 <h3 style={titleStyle}>{place.nameTh}</h3>
