@@ -1,7 +1,6 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { PlaceCard } from "@/components/place";
-import { getProvinceCategoryLabel, ProvinceCategoryCards, ProvinceHero, ProvinceNotFound, ProvinceRouteCards, ProvinceTravelSummary } from "@/components/province";
+import { ProvinceCategoryCards, ProvinceHero, ProvinceNotFound, ProvincePlaceCards, ProvinceRouteCards, ProvinceTravelSummary } from "@/components/province";
 import { getProvinceTravelProfile } from "@/lib/data/province-travel-profiles";
 import { getCategories, getPlacesByProvinceSlug, getProvinceBySlug, getProvinceStats, getRoutesByProvinceSlug } from "@/lib/mock-db";
 import { roavaStyles } from "../../roava-styles";
@@ -47,13 +46,7 @@ export default async function ProvinceDetailPage({ params }: ProvinceDetailPageP
           </section>
           <section id="province-places" className="route-detail-section">
             <div className="route-section-heading"><p>Places</p><h2>สถานที่ใน {province.nameTh}</h2></div>
-            {places.length > 0 ? (
-              <div className="province-place-grid">
-                {places.map((place) => <PlaceCard key={place.slug} place={place} categoryLabel={getProvinceCategoryLabel(place.category)} />)}
-              </div>
-            ) : (
-              <div className="province-empty-panel panel">ยังไม่มีสถานที่ที่เชื่อมกับจังหวัดนี้</div>
-            )}
+            <ProvincePlaceCards places={places} province={province} />
           </section>
         </section>
         <SiteFooter />
