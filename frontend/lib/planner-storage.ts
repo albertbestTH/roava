@@ -198,7 +198,7 @@ function migratePlannerDraft(value: unknown): PlannerDraftReadResult {
   const timestamp = nowIso();
 
   if (!isRecord(value)) {
-    return { draft: createPlannerDraft(), migrationStatus: "fresh" };
+    return { draft: createPlannerDraft(), migrationStatus: "fresh", hasStoredDraft: true };
   }
 
   const id = typeof value.id === "string" ? value.id : createId("trip");
@@ -235,7 +235,7 @@ function migratePlannerDraft(value: unknown): PlannerDraftReadResult {
     updatedAt,
   });
 
-  return { draft, migrationStatus };
+  return { draft, migrationStatus, hasStoredDraft: true };
 }
 
 export function createPlannerDraft(): PlannerDraft {
@@ -262,16 +262,16 @@ export function createPlannerDraft(): PlannerDraft {
 
 export function readPlannerDraftWithMeta(): PlannerDraftReadResult {
   if (typeof window === "undefined") {
-    return { draft: createPlannerDraft(), migrationStatus: "fresh" };
+    return { draft: createPlannerDraft(), migrationStatus: "fresh", hasStoredDraft: false };
   }
 
   try {
     const rawDraft = window.localStorage.getItem(PLANNER_STORAGE_KEY);
-    if (!rawDraft) return { draft: createPlannerDraft(), migrationStatus: "fresh" };
+    if (!rawDraft) return { draft: createPlannerDraft(), migrationStatus: "fresh", hasStoredDraft: false };
 
     return migratePlannerDraft(JSON.parse(rawDraft));
   } catch {
-    return { draft: createPlannerDraft(), migrationStatus: "fresh" };
+    return { draft: createPlannerDraft(), migrationStatus: "fresh", hasStoredDraft: true };
   }
 }
 

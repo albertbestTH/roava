@@ -31,7 +31,7 @@ export function ProvinceTravelSummary({ profile, stats }: ProvinceTravelSummaryP
           <b key={style}>{style}</b>
         ))}
       </div>
-      <a className="primary-button" href={`/planner?province=${profile.slug}`}>
+      <a className="primary-button" href={`/planner?destination=${profile.slug}`}>
         เริ่มวางแผนจากจังหวัดนี้
       </a>
     </section>

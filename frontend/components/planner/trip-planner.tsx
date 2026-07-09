@@ -32,6 +32,7 @@ export interface TripPlannerProps {
   routeCatalog: PlannerCatalogItem[];
   placeCatalog: PlannerCatalogItem[];
   provinceOptions: PlannerProvinceOption[];
+  initialDestinationSlug?: string;
 }
 
 type SaveState = "idle" | "saving" | "saved";
@@ -395,7 +396,7 @@ function PlannerDayCard({
   );
 }
 
-export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: TripPlannerProps) {
+export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions, initialDestinationSlug }: TripPlannerProps) {
   const [draft, setDraft] = useState<PlannerDraft | null>(null);
   const [migrationStatus, setMigrationStatus] = useState<PlannerMigrationStatus>("fresh");
   const [selectedRouteId, setSelectedRouteId] = useState("");
@@ -412,7 +413,12 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
 
   useEffect(() => {
     const result = readPlannerDraftWithMeta();
-    const savedProvinceId = provinceOptions[0]?.id ?? "";
+    const destinationProvince = initialDestinationSlug
+      ? provinceOptions.find((province) => province.slug === initialDestinationSlug)
+      : undefined;
+    const savedProvinceId = !result.hasStoredDraft && destinationProvince
+      ? destinationProvince.id
+      : (provinceOptions[0]?.id ?? "");
     const savedTravelStyle: PlannerTravelStyle = "scenic";
     setDraft(result.draft);
     setMigrationStatus(result.migrationStatus);
@@ -426,7 +432,7 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions }: Tri
         : "ฉบับร่างจะถูกบันทึกในเครื่องนี้โดยอัตโนมัติ",
     );
     hasLoadedDraft.current = true;
-  }, [provinceOptions]);
+  }, [initialDestinationSlug, provinceOptions]);
 
   useEffect(() => {
     if (!draft || !hasLoadedDraft.current) return;

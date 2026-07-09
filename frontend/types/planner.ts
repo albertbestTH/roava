@@ -89,6 +89,7 @@ export interface PlannerDraft {
 export interface PlannerDraftReadResult {
   draft: PlannerDraft;
   migrationStatus: PlannerMigrationStatus;
+  hasStoredDraft: boolean;
 }
 
 export interface PlannerRouteImportResult {

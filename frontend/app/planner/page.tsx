@@ -14,7 +14,14 @@ function isRouteImportStop(stop: PlannerRouteImportStop | null): stop is Planner
   return Boolean(stop);
 }
 
-export default function PlannerPage() {
+interface PlannerPageProps {
+  searchParams?: Promise<{ destination?: string | string[] }>;
+}
+
+export default async function PlannerPage({ searchParams }: PlannerPageProps) {
+  const resolvedSearchParams = await searchParams;
+  const destinationParam = resolvedSearchParams?.destination;
+  const initialDestinationSlug = Array.isArray(destinationParam) ? destinationParam[0] : destinationParam;
   const routes = getRoutes();
   const places = getPlaces();
   const provinces = getProvinces();
@@ -124,7 +131,7 @@ export default function PlannerPage() {
       <style dangerouslySetInnerHTML={{ __html: roavaStyles + plannerStyles }} />
       <main className="roava-page planner-page">
         <SiteHeader />
-        <TripPlanner routeCatalog={routeCatalog} placeCatalog={placeCatalog} provinceOptions={provinceOptions} />
+        <TripPlanner routeCatalog={routeCatalog} placeCatalog={placeCatalog} provinceOptions={provinceOptions} initialDestinationSlug={initialDestinationSlug} />
         <SiteFooter />
       </main>
     </>
