@@ -1,7 +1,7 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PlaceCard } from "@/components/place";
-import { ProvinceNotFound, ProvinceTravelSummary } from "@/components/province";
+import { ProvinceHero, ProvinceNotFound, ProvinceTravelSummary } from "@/components/province";
 import { RouteCard } from "@/components/route/route-card";
 import { getProvinceTravelProfile } from "@/lib/data/province-travel-profiles";
 import { getCategories, getPlacesByProvinceSlug, getProvinceBySlug, getProvinceStats, getRoutesByProvinceSlug } from "@/lib/mock-db";
@@ -32,21 +32,7 @@ export default async function ProvinceDetailPage({ params }: ProvinceDetailPageP
       <style dangerouslySetInnerHTML={{ __html: roavaStyles }} />
       <main className="roava-page">
         <SiteHeader />
-        <section className="roava-shell route-detail-hero province-detail-hero panel">
-          <img src={province.coverImageUrl} alt={province.nameTh} />
-          <div className="route-detail-hero-copy">
-            <a className="route-back-link" href="/provinces">← จังหวัดทั้งหมด</a>
-            <p>{province.region}</p>
-            <h1>{province.nameTh}</h1>
-            <span>{profile.intro}</span>
-            <div className="route-hero-meta">
-              <b>{province.nameEn}</b>
-              <b>ช่วงน่าไป {profile.bestSeason}</b>
-              <b>{stats.routeCount} เส้นทาง</b>
-              <b>{stats.placeCount} สถานที่</b>
-            </div>
-          </div>
-        </section>
+        <ProvinceHero province={province} profile={profile} stats={stats} hasPlaces={places.length > 0} hasRoutes={routes.length > 0} />
         <section className="roava-shell province-detail-sections">
           <ProvinceTravelSummary profile={profile} stats={stats} />
           <section className="route-detail-section">
@@ -61,7 +47,7 @@ export default async function ProvinceDetailPage({ params }: ProvinceDetailPageP
               <div className="province-empty-panel panel">ยังไม่มีหมวดหมู่สถานที่สำหรับจังหวัดนี้</div>
             )}
           </section>
-          <section className="route-detail-section">
+          <section id="province-routes" className="route-detail-section">
             <div className="route-section-heading"><p>Routes</p><h2>เส้นทางใน {province.nameTh}</h2></div>
             {routes.length > 0 ? (
               <div className="province-route-grid">
@@ -71,7 +57,7 @@ export default async function ProvinceDetailPage({ params }: ProvinceDetailPageP
               <div className="province-empty-panel panel">ยังไม่มีเส้นทางที่เชื่อมกับจังหวัดนี้</div>
             )}
           </section>
-          <section className="route-detail-section">
+          <section id="province-places" className="route-detail-section">
             <div className="route-section-heading"><p>Places</p><h2>สถานที่ใน {province.nameTh}</h2></div>
             {places.length > 0 ? (
               <div className="province-place-grid">

@@ -7,7 +7,7 @@ export const featuredProvinceTravelProfiles: Record<string, ProvinceTravelProfil
     bestSeason: "พ.ย. - ก.พ.",
     travelStyles: ["เมือง", "วัฒนธรรม", "อาหาร"],
   },
-  "chanthaburi": {
+  chanthaburi: {
     slug: "chanthaburi",
     intro: "จังหวัดชายฝั่งสำหรับถนนเลียบทะเล จุดชมวิว ชุมชนเก่า และทริปขับรถระยะสั้น",
     bestSeason: "พ.ย. - เม.ย.",
