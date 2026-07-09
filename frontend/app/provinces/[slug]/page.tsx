@@ -42,6 +42,63 @@ const sectionTitleStyle: CSSProperties = {
   lineHeight: 1.15,
 };
 
+const provincePolishStyles = `
+.province-detail-sections .primary-button {
+  background: linear-gradient(135deg, #165f43, #0f4d35);
+  box-shadow: 0 16px 34px rgba(22, 95, 67, .20);
+}
+.province-detail-sections .secondary-button {
+  background: rgba(255, 254, 250, .78);
+  color: var(--forest);
+  box-shadow: inset 0 0 0 1px rgba(22, 95, 67, .20);
+}
+.province-detail-sections .primary-button:hover,
+.province-detail-sections .primary-button:focus-visible {
+  box-shadow: 0 18px 38px rgba(22, 95, 67, .26);
+}
+.province-detail-sections .secondary-button:hover,
+.province-detail-sections .secondary-button:focus-visible {
+  background: #fffefa;
+  box-shadow: inset 0 0 0 1px rgba(22, 95, 67, .34), 0 12px 26px rgba(23, 35, 31, .08);
+}
+.province-polish-card {
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  will-change: transform;
+}
+.province-polish-card:hover,
+.province-polish-card:focus-within,
+.province-polish-card:focus-visible {
+  border-color: rgba(22, 95, 67, .24) !important;
+  box-shadow: 0 24px 58px rgba(23, 35, 31, .14) !important;
+  transform: translateY(-4px);
+}
+.province-polish-card:focus-visible {
+  outline: 3px solid rgba(22, 95, 67, .26);
+  outline-offset: 4px;
+}
+.province-polish-card .province-polish-visual {
+  transition: transform .24s ease, filter .24s ease;
+  transform-origin: center;
+}
+.province-polish-card:hover .province-polish-visual,
+.province-polish-card:focus-within .province-polish-visual,
+.province-polish-card:focus-visible .province-polish-visual {
+  filter: saturate(1.05);
+  transform: scale(1.025);
+}
+@media (prefers-reduced-motion: reduce) {
+  .province-polish-card,
+  .province-polish-card .province-polish-visual {
+    transition: none;
+  }
+  .province-polish-card:hover,
+  .province-polish-card:focus-within,
+  .province-polish-card:focus-visible {
+    transform: none;
+  }
+}
+`;
+
 function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="route-section-heading" style={sectionHeadingStyle}>
@@ -69,6 +126,7 @@ export default async function ProvinceDetailPage({ params }: ProvinceDetailPageP
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: roavaStyles }} />
+      <style dangerouslySetInnerHTML={{ __html: provincePolishStyles }} />
       <main className="roava-page">
         <SiteHeader />
         <ProvinceHero province={province} profile={profile} stats={stats} hasPlaces={places.length > 0} hasRoutes={routes.length > 0} />

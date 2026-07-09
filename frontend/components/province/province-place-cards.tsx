@@ -149,11 +149,11 @@ function getPlaceTags(place: Place): string[] {
 
 function PlaceVisual({ imagePath, place, province }: { imagePath?: string; place: Place; province: Province }) {
   if (imagePath) {
-    return <img src={imagePath} alt={`${place.nameTh} ใน${province.nameTh}`} style={imageStyle} />;
+    return <img className="province-polish-visual" src={imagePath} alt={`${place.nameTh} ใน${province.nameTh}`} style={imageStyle} />;
   }
 
   return (
-    <div aria-hidden="true" style={visualStyle}>
+    <div aria-hidden="true" className="province-polish-visual" style={visualStyle}>
       <span style={markerStyle}><MapPinned size={21} style={markerIconStyle} /></span>
     </div>
   );
@@ -172,7 +172,7 @@ export function ProvincePlaceCards({ places, province }: ProvincePlaceCardsProps
         const imagePath = getSafeLocalPlaceImage(place);
 
         return (
-          <article key={place.slug} style={cardStyle}>
+          <article className="province-polish-card" key={place.slug} style={cardStyle}>
             <PlaceVisual imagePath={imagePath} place={place} province={province} />
             <div style={bodyStyle}>
               <div>

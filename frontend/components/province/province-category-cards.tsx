@@ -176,7 +176,7 @@ export function ProvinceCategoryCards({ categories, places, provinceSlug }: Prov
         const label = meta?.label ?? category.labelEn;
 
         return (
-          <a key={category.id} href={"/places?category=" + category.id + "&province=" + provinceSlug} style={cardStyle}>
+          <a className="province-polish-card" key={category.id} href={"/places?category=" + category.id + "&province=" + provinceSlug} style={cardStyle}>
             <span aria-hidden="true" style={cardAccentStyle} />
             <span style={headerStyle}>
               <span aria-hidden="true" style={iconStyle}>{meta?.icon ?? <MapPinned size={21} />}</span>

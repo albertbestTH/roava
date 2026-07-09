@@ -257,8 +257,8 @@ export function ProvinceRouteCards({ bestSeason, provinceSlug, routes }: Provinc
         const [startLabel, stopLabel, destinationLabel] = getRouteSequence(route);
 
         return (
-          <article key={route.slug} style={cardStyle}>
-            <div aria-hidden="true" style={visualStyle}>
+          <article className="province-polish-card" key={route.slug} style={cardStyle}>
+            <div aria-hidden="true" className="province-polish-visual" style={visualStyle}>
               <span style={routeBadgeStyle}><RouteIcon size={15} /> เส้นทางขับรถ</span>
               <div style={timelineWrapStyle}>
                 <div style={timelineLineStyle}>
