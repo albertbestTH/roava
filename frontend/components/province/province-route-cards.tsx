@@ -1,5 +1,6 @@
 import { ArrowRight, CalendarDays, Flag, ListChecks, MapPin, Route as RouteIcon } from "lucide-react";
 import type { CSSProperties } from "react";
+import { buildRouteProfile } from "@/lib/data/route-profiles";
 import type { ProvinceTravelProfile } from "@/types/province";
 import type { Route as RoadTripRoute } from "@/types/route";
 
@@ -199,51 +200,6 @@ export interface ProvinceRouteCardsProps {
   routes: RoadTripRoute[];
 }
 
-function formatDuration(route: RoadTripRoute): string {
-  if (!route.durationDays) return "ปรับระยะเวลาเองได้";
-  return route.durationNights > 0 ? `${route.durationDays} วัน ${route.durationNights} คืน` : `${route.durationDays} วัน`;
-}
-
-function getRouteSummary(route: RoadTripRoute): string {
-  return route.summary ?? route.subtitle ?? "เส้นทางนี้เหมาะสำหรับใช้เป็นฐานเริ่มวางแผนทริปในจังหวัดนี้";
-}
-
-function getRouteStyles(route: RoadTripRoute): string[] {
-  const styles = route.tags.length > 0 ? route.tags : route.recommendedVehicleTypes;
-  return styles.slice(0, 3).map((style) => style.replace(/_/g, " "));
-}
-
-function getRouteTitleParts(route: RoadTripRoute): string[] {
-  return route.title.split(/[-–—]/).map((part) => part.trim()).filter(Boolean);
-}
-
-function getRouteSequence(route: RoadTripRoute): [string, string, string] {
-  const customStops = route.stops
-    .sort((a, b) => a.order - b.order)
-    .map((stop) => stop.customName)
-    .filter((name): name is string => Boolean(name));
-
-  if (customStops.length >= 3) {
-    return [customStops[0], customStops[Math.floor(customStops.length / 2)], customStops[customStops.length - 1]];
-  }
-
-  if (customStops.length === 2) {
-    return [customStops[0], "จุดแวะระหว่างทาง", customStops[1]];
-  }
-
-  const titleParts = getRouteTitleParts(route);
-  if (titleParts.length >= 3) {
-    return [titleParts[0], titleParts[Math.floor(titleParts.length / 2)], titleParts[titleParts.length - 1]];
-  }
-
-  if (titleParts.length === 2) {
-    return [titleParts[0], "จุดแวะระหว่างทาง", titleParts[1]];
-  }
-
-  const dayTitle = route.days.find((day) => day.title)?.title;
-  return ["เริ่มทริป", dayTitle ?? "จุดแวะหลัก", "ปลายทาง"];
-}
-
 export function ProvinceRouteCards({ bestSeason, provinceSlug, routes }: ProvinceRouteCardsProps) {
   if (routes.length === 0) {
     return <div className="province-empty-panel panel">ยังไม่มีเส้นทางที่เชื่อมกับจังหวัดนี้</div>;
@@ -252,9 +208,9 @@ export function ProvinceRouteCards({ bestSeason, provinceSlug, routes }: Provinc
   return (
     <div style={gridStyle}>
       {routes.map((route) => {
-        const styles = getRouteStyles(route);
-        const stopCount = route.stops.length || route.days.reduce((total, day) => total + day.stopIds.length, 0);
-        const [startLabel, stopLabel, destinationLabel] = getRouteSequence(route);
+        const profile = buildRouteProfile(route, { bestSeason, provinceSlugs: [provinceSlug] });
+        const styles = profile.travelStyles;
+        const [startLabel, stopLabel, destinationLabel] = profile.sequence;
 
         return (
           <article className="province-polish-card" key={route.slug} style={cardStyle}>
@@ -276,13 +232,13 @@ export function ProvinceRouteCards({ bestSeason, provinceSlug, routes }: Provinc
             </div>
             <div style={bodyStyle}>
               <div>
-                <h3 style={titleStyle}>{route.title}</h3>
-                <p style={descriptionStyle}>{getRouteSummary(route)}</p>
+                <h3 style={titleStyle}>{profile.title}</h3>
+                <p style={descriptionStyle}>{profile.summary}</p>
               </div>
               <div style={metaGridStyle}>
-                <span style={metaItemStyle}><span aria-hidden="true" style={iconStyle}><CalendarDays size={16} /></span>{formatDuration(route)}</span>
-                <span style={metaItemStyle}><span aria-hidden="true" style={iconStyle}><MapPin size={16} /></span>{stopCount > 0 ? `${stopCount} จุดแวะ` : "เลือกจุดแวะเองได้"}</span>
-                <span style={metaItemStyle}><span aria-hidden="true" style={iconStyle}><RouteIcon size={16} /></span>ช่วงน่าไป: {bestSeason}</span>
+                <span style={metaItemStyle}><span aria-hidden="true" style={iconStyle}><CalendarDays size={16} /></span>{profile.duration.label}</span>
+                <span style={metaItemStyle}><span aria-hidden="true" style={iconStyle}><MapPin size={16} /></span>{profile.stopCount > 0 ? `${profile.stopCount} จุดแวะ` : "เลือกจุดแวะเองได้"}</span>
+                <span style={metaItemStyle}><span aria-hidden="true" style={iconStyle}><RouteIcon size={16} /></span>ช่วงน่าไป: {profile.bestSeason}</span>
               </div>
               <div style={chipRowStyle}>
                 {(styles.length > 0 ? styles : ["Road Trip"]).map((style) => (

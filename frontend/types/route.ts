@@ -56,3 +56,51 @@ export interface Route {
   verification: DataVerification;
   isPublished: boolean;
 }
+
+export interface RouteProfileDuration {
+  days: number;
+  nights: number;
+  label: string;
+}
+
+export interface RouteProfileStop {
+  id: string;
+  label: string;
+  order: number;
+  dayNumber?: number;
+  placeId?: string;
+  note?: string;
+}
+
+export interface RouteProfileDay {
+  dayNumber: number;
+  title: string;
+  summary?: string;
+  stops: RouteProfileStop[];
+  estimatedDistanceKm?: number;
+  estimatedDurationMinutes?: number;
+}
+
+export interface RouteProfilePlannerContext {
+  routeSlug: string;
+  routeTitle: string;
+  destinationProvinceSlugs: string[];
+  suggestedDurationDays: number;
+}
+
+export interface RouteProfile {
+  slug: string;
+  title: string;
+  summary: string;
+  provinceIds: string[];
+  provinceSlugs: string[];
+  region: string;
+  duration: RouteProfileDuration;
+  stopCount: number;
+  bestSeason: string;
+  travelStyles: string[];
+  routeStops: RouteProfileStop[];
+  timelineDays: RouteProfileDay[];
+  sequence: [string, string, string];
+  plannerContext: RouteProfilePlannerContext;
+}
