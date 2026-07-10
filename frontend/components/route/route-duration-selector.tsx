@@ -9,6 +9,7 @@ import { AdaptiveJourneyPreview } from "./adaptive-journey-preview";
 const sectionStyle: CSSProperties = {
   display: "grid",
   gap: 16,
+  scrollMarginTop: 96,
 };
 
 const introStyle: CSSProperties = {
@@ -49,6 +50,8 @@ const buttonRowStyle: CSSProperties = {
 };
 
 const buttonBaseStyle: CSSProperties = {
+  display: "grid",
+  gap: 3,
   borderWidth: 1,
   borderStyle: "solid",
   borderColor: "var(--line)",
@@ -60,6 +63,12 @@ const buttonBaseStyle: CSSProperties = {
   font: "inherit",
   fontSize: 13,
   fontWeight: 900,
+};
+
+const recommendedLabelStyle: CSSProperties = {
+  fontSize: 10,
+  fontWeight: 900,
+  opacity: 0.72,
 };
 
 const selectedButtonStyle: CSSProperties = {
@@ -84,33 +93,37 @@ function getInitialDuration(profile: RouteProfile, choices: number[]) {
 export function RouteDurationSelector({ routeProfile }: { routeProfile: RouteProfile }) {
   const durationChoices = useMemo(() => getDurationChoices(routeProfile), [routeProfile]);
   const [selectedDays, setSelectedDays] = useState(() => getInitialDuration(routeProfile, durationChoices));
+  const idealDays = routeProfile.recommendedDurationRange.idealDays;
   const generatedResult = useMemo(
     () => generateJourneyPlan(routeProfile, { days: selectedDays, pace: "balanced" }),
     [routeProfile, selectedDays],
   );
 
   return (
-    <section className="route-detail-section" style={sectionStyle}>
+    <section className="route-detail-section" id="itinerary" style={sectionStyle}>
       <div style={introStyle}>
         <div>
-          <p style={eyebrowStyle}>Adaptive Journey</p>
+          <p style={eyebrowStyle}>แผนที่ปรับได้</p>
           <h2 style={titleStyle}>เลือกจำนวนวันเดินทาง</h2>
           <span style={leadStyle}>
-            ปรับเส้นทางตามเวลาที่คุณมี ระบบจะใช้ RTI Lite เพื่อจัดกลุ่มจุดแวะใหม่โดยไม่เปลี่ยนลำดับ Journey Template
+            ปรับเส้นทางตามเวลาที่คุณมี Roava จะจัดกลุ่มจุดแวะให้เหมาะกับจำนวนวันที่เลือก โดยยังคงลำดับการเดินทางเดิม
           </span>
         </div>
         <div style={buttonRowStyle} aria-label="เลือกจำนวนวันเดินทาง">
           {durationChoices.map((days) => {
             const isSelected = days === selectedDays;
+            const isRecommended = typeof idealDays === "number" && days === idealDays;
             return (
               <button
+                aria-label={`${days} วัน${isRecommended ? " แนะนำ" : ""}`}
                 aria-pressed={isSelected}
                 key={days}
                 onClick={() => setSelectedDays(days)}
                 style={isSelected ? selectedButtonStyle : buttonBaseStyle}
                 type="button"
               >
-                {days} วัน
+                <span>{days} วัน</span>
+                {isRecommended ? <span style={recommendedLabelStyle}>แนะนำ</span> : null}
               </button>
             );
           })}

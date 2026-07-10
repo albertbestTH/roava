@@ -64,6 +64,12 @@ const stopStyle: CSSProperties = {
   padding: 13,
 };
 
+const markerColumnStyle: CSSProperties = {
+  display: "grid",
+  justifyItems: "center",
+  gap: 6,
+};
+
 const markerStyle: CSSProperties = {
   display: "grid",
   placeItems: "center",
@@ -77,21 +83,15 @@ const markerStyle: CSSProperties = {
   fontWeight: 950,
 };
 
-const stopRoleStyle: CSSProperties = {
-  display: "inline-flex",
-  width: "fit-content",
+const connectorStyle: CSSProperties = {
+  width: 2,
+  minHeight: 24,
   borderRadius: 999,
-  background: "rgba(22,95,67,.09)",
-  color: "var(--forest)",
-  padding: "5px 8px",
-  fontSize: 10,
-  fontWeight: 900,
-  textTransform: "uppercase",
+  background: "rgba(22,95,67,.18)",
 };
 
 const stopNameStyle: CSSProperties = {
   display: "block",
-  marginTop: 5,
   color: "var(--slate)",
   fontSize: 15,
   fontWeight: 900,
@@ -105,10 +105,26 @@ const noteStyle: CSSProperties = {
   lineHeight: 1.55,
 };
 
-function getRoleLabel(role: string) {
-  if (role === "anchor") return "Anchor";
-  if (role === "core") return "Core";
-  return "Optional";
+const travelerStopRoleStyle: CSSProperties = {
+  display: "inline-flex",
+  width: "fit-content",
+  marginTop: 7,
+  borderRadius: 999,
+  background: "rgba(22,95,67,.09)",
+  color: "var(--forest)",
+  padding: "5px 8px",
+  fontSize: 10,
+  fontWeight: 900,
+};
+
+function getTravelerStopLabel(index: number, totalStops: number) {
+  if (index === 0) return "เริ่มต้น";
+  if (index === totalStops - 1) return "ปลายทาง";
+  return "จุดแวะ";
+}
+
+function getTravelerDayTitle(dayNumber: number, title: string) {
+  return title.trim() === `วันที่ ${dayNumber}` ? "จุดแวะของวันนี้" : title;
 }
 
 export function RouteTimeline({ plan }: { plan: JourneyPlan }) {
@@ -118,18 +134,21 @@ export function RouteTimeline({ plan }: { plan: JourneyPlan }) {
         <article key={day.dayNumber} style={dayCardStyle}>
           <header style={dayHeaderStyle}>
             <div>
-              <span style={dayKickerStyle}>Day {day.dayNumber}</span>
-              <h3 style={dayTitleStyle}>{day.title}</h3>
+              <span style={dayKickerStyle}>วันที่ {day.dayNumber}</span>
+              <h3 style={dayTitleStyle}>{getTravelerDayTitle(day.dayNumber, day.title)}</h3>
             </div>
             <span style={stopCountStyle}>{day.stops.length} จุดแวะ</span>
           </header>
           <ol style={listStyle}>
             {day.stops.map((stop, index) => (
               <li key={stop.id} style={stopStyle}>
-                <i style={markerStyle}>{index + 1}</i>
+                <div style={markerColumnStyle} aria-hidden="true">
+                  <i style={markerStyle}>{index + 1}</i>
+                  {index < day.stops.length - 1 ? <span style={connectorStyle} /> : null}
+                </div>
                 <div>
-                  <span style={stopRoleStyle}>{getRoleLabel(stop.sourceRole)}</span>
                   <b style={stopNameStyle}>{stop.label}</b>
+                  <span style={travelerStopRoleStyle}>{getTravelerStopLabel(index, day.stops.length)}</span>
                   {stop.note ? <p style={noteStyle}>{stop.note}</p> : null}
                 </div>
               </li>

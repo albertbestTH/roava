@@ -88,32 +88,61 @@ const explanationListStyle: CSSProperties = {
   lineHeight: 1.55,
 };
 
+function toTravelerWarning(warning: string) {
+  return warning
+    .replaceAll("anchor", "จุดหลัก")
+    .replaceAll("core", "จุดสำคัญ")
+    .replaceAll("optional", "จุดเสริม")
+    .replaceAll("Journey Template", "เส้นทางต้นแบบ")
+    .replaceAll("Journey", "เส้นทาง")
+    .replaceAll("Pace", "จังหวะการเดินทาง")
+    .replaceAll("balanced", "สมดุล");
+}
+
+function toTravelerExplanation(explanation: string) {
+  if (explanation.includes("Pace")) {
+    return "จัดจำนวนจุดแวะต่อวันให้เหมาะกับจังหวะการเดินทางแบบสมดุล";
+  }
+
+  if (explanation.includes("anchor") || explanation.includes("core") || explanation.includes("optional")) {
+    return "ให้ความสำคัญกับจุดหลักของเส้นทางก่อน แล้วเติมจุดแวะเสริมเมื่อจำนวนวันเอื้อ";
+  }
+
+  if (explanation.includes("Journey Template")) {
+    return "รักษาลำดับการเดินทางจากเส้นทางต้นแบบเดิม";
+  }
+
+  return toTravelerWarning(explanation);
+}
+
 export function AdaptiveJourneyPreview({ result }: { result: GenerateJourneyPlanResult }) {
   const { plan, warnings } = result;
+  const travelerWarnings = warnings.map(toTravelerWarning);
+  const travelerExplanations = plan.explanations.map(toTravelerExplanation);
 
   return (
     <section style={panelStyle} aria-live="polite">
       <header style={headerStyle}>
         <div>
-          <p style={eyebrowStyle}>RTI Lite Preview</p>
-          <h2 style={titleStyle}>ปรับเส้นทางตามเวลาที่คุณมี</h2>
+          <p style={eyebrowStyle}>แผนแนะนำ</p>
+          <h2 style={titleStyle}>แผนการเดินทางที่ Roava แนะนำ</h2>
           <span style={leadStyle}>
-            พรีวิวนี้สร้างจาก Journey Template เดิมด้วยกฎ RTI Lite แบบ deterministic คุณยังแก้ไขต่อใน Planner ได้เสมอ
+            ปรับเส้นทางตามเวลาที่คุณมี แผนนี้จัดกลุ่มจากเส้นทางต้นแบบเดิม และยังนำไปแก้ไขต่อใน Planner ได้เสมอ
           </span>
         </div>
         <span style={countStyle}>{plan.normalizedDays} วัน · {plan.selectedStopCount} จุดแวะ</span>
       </header>
       {warnings.length > 0 ? (
         <div style={warningStyle} role="status">
-          {warnings.map((warning) => <span key={warning}>{warning}</span>)}
+          {travelerWarnings.map((warning) => <span key={warning}>{warning}</span>)}
         </div>
       ) : null}
       <RouteTimeline plan={plan} />
-      {plan.explanations.length > 0 ? (
+      {travelerExplanations.length > 0 ? (
         <aside style={explanationStyle}>
-          <b style={explanationTitleStyle}>RTI อธิบายแผนนี้</b>
+          <b style={explanationTitleStyle}>เหตุผลที่ Roava แนะนำ</b>
           <ul style={explanationListStyle}>
-            {plan.explanations.map((explanation) => <li key={explanation}>{explanation}</li>)}
+            {travelerExplanations.map((explanation, index) => <li key={`${explanation}-${index}`}>{explanation}</li>)}
           </ul>
         </aside>
       ) : null}

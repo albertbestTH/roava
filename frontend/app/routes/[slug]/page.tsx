@@ -2,10 +2,9 @@ import { ReadyToGoChecklist } from "@/components/route/ready-to-go-checklist";
 import { RecommendedStops } from "@/components/route/recommended-stops";
 import { RouteDurationSelector } from "@/components/route/route-duration-selector";
 import { RouteHero } from "@/components/route/route-hero";
-import { RouteItinerary } from "@/components/route/route-itinerary";
 import { RouteNotFound } from "@/components/route/route-not-found";
 import { RouteStats } from "@/components/route/route-stats";
-import type { ResolvedRouteStop, RouteDayWithStops } from "@/components/route/route-detail-types";
+import type { ResolvedRouteStop } from "@/components/route/route-detail-types";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { buildRouteProfile, getRouteProfileBySlug } from "@/lib/data/route-profiles";
@@ -43,11 +42,6 @@ export default async function RouteDetailPage({ params }: RouteDetailPageProps) 
   const resolvedStops: ResolvedRouteStop[] = [...route.stops]
     .sort((a, b) => a.order - b.order)
     .map((stop) => ({ stop, place: stop.placeId ? placesById.get(stop.placeId) : undefined }));
-  const resolvedStopsById = new Map(resolvedStops.map((resolvedStop) => [resolvedStop.stop.id, resolvedStop]));
-  const days: RouteDayWithStops[] = route.days.map((day) => ({
-    day,
-    stops: day.stopIds.map((stopId) => resolvedStopsById.get(stopId)).filter((stop): stop is ResolvedRouteStop => Boolean(stop)),
-  }));
   const recommendedStops = uniquePlacesFromStops(resolvedStops).slice(0, 6);
 
   return (
@@ -60,7 +54,6 @@ export default async function RouteDetailPage({ params }: RouteDetailPageProps) 
           <div className="route-detail-main">
             <RouteStats route={route} routeProfile={routeProfile} provinces={provinces} />
             <RouteDurationSelector routeProfile={routeProfile} />
-            <RouteItinerary days={days} />
             <RecommendedStops places={recommendedStops} />
           </div>
           <ReadyToGoChecklist items={route.readyToGoItems} />
