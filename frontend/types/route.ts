@@ -63,6 +63,13 @@ export interface RouteProfileDuration {
   label: string;
 }
 
+export interface RouteProfileDurationRange {
+  minDays: number;
+  maxDays: number;
+  idealDays?: number;
+  label: string;
+}
+
 export interface RouteProfileStop {
   id: string;
   label: string;
@@ -92,14 +99,20 @@ export interface RouteProfile {
   slug: string;
   title: string;
   summary: string;
+  adaptiveSummary: string;
   provinceIds: string[];
   provinceSlugs: string[];
   region: string;
   duration: RouteProfileDuration;
+  recommendedDurationRange: RouteProfileDurationRange;
   stopCount: number;
   bestSeason: string;
   travelStyles: string[];
   routeStops: RouteProfileStop[];
+  coreStops: RouteProfileStop[];
+  optionalStops: RouteProfileStop[];
+  anchorStops: RouteProfileStop[];
+  journeyIntents: string[];
   timelineDays: RouteProfileDay[];
   sequence: [string, string, string];
   plannerContext: RouteProfilePlannerContext;

@@ -15,7 +15,7 @@ export function RouteStats({ route, routeProfile, provinces }: { route: RoadTrip
       <div className="route-stats-grid">
         <StatCard label="จังหวัด" value={provinceText} />
         <StatCard label="ภูมิภาค" value={routeProfile.region} />
-        <StatCard label="ระยะเวลา" value={routeProfile.duration.label} />
+        <StatCard label="ระยะเวลาแนะนำ" value={routeProfile.recommendedDurationRange.label} />
         <StatCard label="จุดแวะ" value={routeProfile.stopCount > 0 ? `${routeProfile.stopCount} จุดแวะ` : "เลือกจุดแวะเองได้"} />
         <StatCard label="ช่วงน่าไป" value={routeProfile.bestSeason} />
         <StatCard label="ระยะทาง" value={formatRouteDistance(route)} />
@@ -25,7 +25,7 @@ export function RouteStats({ route, routeProfile, provinces }: { route: RoadTrip
       </div>
       <div className="route-summary-panel panel">
         <p>Route Overview</p>
-        <h2>{routeProfile.summary}</h2>
+        <h2>{routeProfile.adaptiveSummary}</h2>
         <span>ตรวจล่าสุด {lastVerified} · ข้อมูลจาก {route.verification.sourceLabel ?? "Roava mock data"}</span>
       </div>
     </section>

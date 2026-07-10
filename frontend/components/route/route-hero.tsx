@@ -14,12 +14,13 @@ export function RouteHero({ route, routeProfile, provinces }: { route: RoadTripR
         <a className="route-back-link" href="/routes">← เส้นทางทั้งหมด</a>
         <p>{routeProfile.region} · {provinceText}</p>
         <h1>{routeProfile.title}</h1>
-        <span>{routeProfile.summary}</span>
+        <span>{routeProfile.adaptiveSummary}</span>
         <div className="route-hero-meta">
-          <b>{routeProfile.duration.label}</b>
+          <b>{routeProfile.recommendedDurationRange.label}</b>
+          <b>ปรับได้ตามเวลาที่มี</b>
           <b>{routeProfile.stopCount} จุดแวะ</b>
           <b>{routeProfile.bestSeason}</b>
-          {routeProfile.travelStyles.map((style) => <b key={style}>{style}</b>)}
+          {routeProfile.journeyIntents.map((intent) => <b key={intent}>{intent}</b>)}
           <b>{formatRouteDistance(route)}</b>
           <b>★ {formatRouteRating(route)}</b>
           <b>{getRouteDifficulty(route)}</b>

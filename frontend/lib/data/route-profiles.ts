@@ -1,8 +1,9 @@
 import { routes } from "@/data/routes";
-import type { Route, RouteDay, RouteProfile, RouteProfileDay, RouteProfileStop, RouteStop } from "@/types/route";
+import type { Route, RouteDay, RouteProfile, RouteProfileDay, RouteProfileDurationRange, RouteProfileStop, RouteStop } from "@/types/route";
 
 const fallbackBestSeason = "ตรวจสอบฤดูกาลและสภาพอากาศก่อนออกเดินทาง";
 const fallbackRouteSummary = "เส้นทางนี้เหมาะสำหรับใช้เป็นฐานเริ่มวางแผนทริปในจังหวัดนี้";
+const flexibleJourneySummary = "ปรับได้ตามเวลาที่มี เหมาะกับทริปหลายรูปแบบ";
 const fallbackMidStop = "จุดแวะระหว่างทาง";
 const fallbackStart = "เริ่มทริป";
 const fallbackMainStop = "จุดแวะหลัก";
@@ -15,6 +16,19 @@ function provinceIdToSlug(provinceId: string) {
 export function formatRouteDurationLabel(route: Pick<Route, "durationDays" | "durationNights">) {
   if (!route.durationDays) return "ปรับระยะเวลาเองได้";
   return route.durationNights > 0 ? `${route.durationDays} วัน ${route.durationNights} คืน` : `${route.durationDays} วัน`;
+}
+
+function getRecommendedDurationRange(route: Pick<Route, "durationDays">): RouteProfileDurationRange {
+  const idealDays = route.durationDays || 1;
+  const minDays = Math.max(1, idealDays - 1);
+  const maxDays = Math.max(minDays, idealDays + 2);
+
+  return {
+    minDays,
+    maxDays,
+    idealDays,
+    label: minDays === maxDays ? `แนะนำ ${idealDays} วัน` : `แนะนำ ${minDays}–${maxDays} วัน`,
+  };
 }
 
 export function getRouteTitleParts(route: Pick<Route, "title">) {
@@ -86,14 +100,64 @@ function getRouteSequence(route: Route, routeStops: RouteProfileStop[]): [string
   return [fallbackStart, dayTitle ?? fallbackMainStop, fallbackDestination];
 }
 
+function getFallbackTemplateStops(route: Route, sequence: [string, string, string]): RouteProfileStop[] {
+  return sequence.map((label, index) => ({
+    id: `${route.id}-template-stop-${index + 1}`,
+    label,
+    order: index + 1,
+  }));
+}
+
+function uniqueStops(stops: RouteProfileStop[]) {
+  const seen = new Set<string>();
+  return stops.filter((stop) => {
+    if (seen.has(stop.id)) return false;
+    seen.add(stop.id);
+    return true;
+  });
+}
+
+function getCoreStops(stops: RouteProfileStop[]) {
+  if (stops.length <= 3) return stops;
+  return uniqueStops([stops[0], stops[Math.floor(stops.length / 2)], stops[stops.length - 1]]);
+}
+
+function getAnchorStops(stops: RouteProfileStop[]) {
+  if (stops.length <= 1) return stops;
+  return uniqueStops([stops[0], stops[stops.length - 1]]);
+}
+
+function getJourneyIntents(route: Route) {
+  const tags = new Set([...route.tags, ...route.recommendedVehicleTypes]);
+  const intents: string[] = [];
+
+  if (tags.has("mountain") || tags.has("fog") || tags.has("scenic-road")) intents.push("ขับชมวิว");
+  if (tags.has("coastal") || tags.has("beach")) intents.push("ทะเลและชายฝั่ง");
+  if (tags.has("culture") || tags.has("history") || tags.has("temple") || tags.has("heritage")) intents.push("วัฒนธรรมและเมืองเก่า");
+  if (tags.has("nature") || tags.has("park") || tags.has("waterfall") || tags.has("forest")) intents.push("ธรรมชาติและอุทยาน");
+  if (tags.has("motorcycle")) intents.push("สายขับขี่");
+  if (tags.has("family")) intents.push("ครอบครัว");
+
+  return intents.length > 0 ? intents.slice(0, 4) : ["Road Trip", "ปรับได้ตามสไตล์"];
+}
+
 export function buildRouteProfile(route: Route, options: { bestSeason?: string; provinceSlugs?: string[] } = {}): RouteProfile {
   const routeStops = getSortedRouteStops(route);
   const provinceSlugs = options.provinceSlugs ?? route.provinceIds.map(provinceIdToSlug);
+  const sequence = getRouteSequence(route, routeStops);
+  const templateStops = routeStops.length > 0 ? routeStops : getFallbackTemplateStops(route, sequence);
+  const coreStops = getCoreStops(templateStops);
+  const anchorStops = getAnchorStops(templateStops);
+  const coreStopIds = new Set(coreStops.map((stop) => stop.id));
+  const anchorStopIds = new Set(anchorStops.map((stop) => stop.id));
+  const summary = route.summary ?? route.subtitle ?? fallbackRouteSummary;
+  const recommendedDurationRange = getRecommendedDurationRange(route);
 
   return {
     slug: route.slug,
     title: route.title,
-    summary: route.summary ?? route.subtitle ?? fallbackRouteSummary,
+    summary,
+    adaptiveSummary: `${summary} ${flexibleJourneySummary}`,
     provinceIds: route.provinceIds,
     provinceSlugs,
     region: route.region ?? "Thailand",
@@ -102,12 +166,17 @@ export function buildRouteProfile(route: Route, options: { bestSeason?: string; 
       nights: route.durationNights,
       label: formatRouteDurationLabel(route),
     },
+    recommendedDurationRange,
     stopCount: routeStops.length || route.days.reduce((total, day) => total + day.stopIds.length, 0),
     bestSeason: options.bestSeason ?? fallbackBestSeason,
     travelStyles: getRouteTravelStyles(route),
     routeStops,
+    coreStops,
+    optionalStops: templateStops.filter((stop) => !coreStopIds.has(stop.id) && !anchorStopIds.has(stop.id)),
+    anchorStops,
+    journeyIntents: getJourneyIntents(route),
     timelineDays: getRouteTimelineDays(route, routeStops),
-    sequence: getRouteSequence(route, routeStops),
+    sequence,
     plannerContext: {
       routeSlug: route.slug,
       routeTitle: route.title,
