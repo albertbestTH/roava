@@ -1,20 +1,23 @@
 import type { Province } from "@/types/province";
-import type { Route as RoadTripRoute } from "@/types/route";
-import { formatRouteDistance, formatRouteDriveTime, formatRouteDuration, formatRouteRating, getRouteDifficulty } from "./route-format";
+import type { Route as RoadTripRoute, RouteProfile } from "@/types/route";
+import { formatRouteDistance, formatRouteDriveTime, formatRouteRating, getRouteDifficulty } from "./route-format";
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return <article><span>{label}</span><b>{value}</b></article>;
 }
 
-export function RouteStats({ route, provinces }: { route: RoadTripRoute; provinces: Province[] }) {
-  const provinceText = provinces.length > 0 ? provinces.map((province) => province.nameTh).join(" / ") : route.region ?? "ประเทศไทย";
+export function RouteStats({ route, routeProfile, provinces }: { route: RoadTripRoute; routeProfile: RouteProfile; provinces: Province[] }) {
+  const provinceText = provinces.length > 0 ? provinces.map((province) => province.nameTh).join(" / ") : routeProfile.region;
   const lastVerified = route.verification.lastVerifiedAt ? new Intl.DateTimeFormat("th-TH", { dateStyle: "medium" }).format(new Date(route.verification.lastVerifiedAt)) : "กำลังตรวจสอบ";
 
   return (
     <section className="route-detail-section route-stats-section">
       <div className="route-stats-grid">
         <StatCard label="จังหวัด" value={provinceText} />
-        <StatCard label="ระยะเวลา" value={formatRouteDuration(route)} />
+        <StatCard label="ภูมิภาค" value={routeProfile.region} />
+        <StatCard label="ระยะเวลา" value={routeProfile.duration.label} />
+        <StatCard label="จุดแวะ" value={routeProfile.stopCount > 0 ? `${routeProfile.stopCount} จุดแวะ` : "เลือกจุดแวะเองได้"} />
+        <StatCard label="ช่วงน่าไป" value={routeProfile.bestSeason} />
         <StatCard label="ระยะทาง" value={formatRouteDistance(route)} />
         <StatCard label="เวลาขับโดยประมาณ" value={formatRouteDriveTime(route.estimatedDurationMinutes)} />
         <StatCard label="คะแนน" value={formatRouteRating(route)} />
@@ -22,7 +25,7 @@ export function RouteStats({ route, provinces }: { route: RoadTripRoute; provinc
       </div>
       <div className="route-summary-panel panel">
         <p>Route Overview</p>
-        <h2>{route.summary}</h2>
+        <h2>{routeProfile.summary}</h2>
         <span>ตรวจล่าสุด {lastVerified} · ข้อมูลจาก {route.verification.sourceLabel ?? "Roava mock data"}</span>
       </div>
     </section>

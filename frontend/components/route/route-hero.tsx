@@ -1,40 +1,32 @@
 import type { Province } from "@/types/province";
-import type { Route as RoadTripRoute } from "@/types/route";
-import { AddToTripButton } from "@/components/planner/add-to-trip-button";
-import { formatRouteDistance, formatRouteDuration, formatRouteRating, getRouteDifficulty } from "./route-format";
+import type { Route as RoadTripRoute, RouteProfile } from "@/types/route";
+import { formatRouteDistance, formatRouteRating, getRouteDifficulty } from "./route-format";
 
-export function RouteHero({ route, provinces, googleMapsUrl }: { route: RoadTripRoute; provinces: Province[]; googleMapsUrl: string }) {
-  const provinceText = provinces.length > 0 ? provinces.map((province) => province.nameTh).join(" / ") : route.region ?? "ประเทศไทย";
+export function RouteHero({ route, routeProfile, provinces }: { route: RoadTripRoute; routeProfile: RouteProfile; provinces: Province[] }) {
+  const provinceText = provinces.length > 0 ? provinces.map((province) => province.nameTh).join(" / ") : routeProfile.region;
+  const secondaryHref = routeProfile.stopCount > 0 ? "#itinerary" : provinces[0] ? `/provinces/${provinces[0].slug}` : "/routes";
+  const secondaryLabel = routeProfile.stopCount > 0 ? "ดูจุดแวะของเส้นทาง" : provinces[0] ? "ดูจังหวัดที่เกี่ยวข้อง" : "ดูเส้นทางทั้งหมด";
 
   return (
     <section className="roava-shell route-detail-hero panel">
       <img src={route.coverImageUrl} alt={route.title} />
       <div className="route-detail-hero-copy">
         <a className="route-back-link" href="/routes">← เส้นทางทั้งหมด</a>
-        <p>{route.region} · {provinceText}</p>
-        <h1>{route.title}</h1>
-        <span>{route.subtitle}</span>
+        <p>{routeProfile.region} · {provinceText}</p>
+        <h1>{routeProfile.title}</h1>
+        <span>{routeProfile.summary}</span>
         <div className="route-hero-meta">
-          <b>{formatRouteDuration(route)}</b>
+          <b>{routeProfile.duration.label}</b>
+          <b>{routeProfile.stopCount} จุดแวะ</b>
+          <b>{routeProfile.bestSeason}</b>
+          {routeProfile.travelStyles.map((style) => <b key={style}>{style}</b>)}
           <b>{formatRouteDistance(route)}</b>
           <b>★ {formatRouteRating(route)}</b>
           <b>{getRouteDifficulty(route)}</b>
         </div>
         <div className="hero-actions">
-          <AddToTripButton
-            item={{
-              entityType: "route",
-              entityId: route.id,
-              slug: route.slug,
-              title: route.title,
-              subtitle: formatRouteDuration(route),
-              image: route.coverImageUrl,
-              sourcePath: "/routes/" + route.slug,
-            }}
-            label="เพิ่มเส้นทางในทริป"
-            addedLabel="เพิ่มเส้นทางแล้ว"
-          />
-          <a className="secondary-button" href={googleMapsUrl} target="_blank" rel="noreferrer">เปิดใน Google Maps</a>
+          <a className="primary-button" href={`/planner?route=${routeProfile.slug}`}>วางแผนจากเส้นทางนี้</a>
+          <a className="secondary-button" href={secondaryHref}>{secondaryLabel}</a>
         </div>
       </div>
     </section>
