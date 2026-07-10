@@ -1,5 +1,6 @@
 import { ReadyToGoChecklist } from "@/components/route/ready-to-go-checklist";
 import { RecommendedStops } from "@/components/route/recommended-stops";
+import { RouteDurationSelector } from "@/components/route/route-duration-selector";
 import { RouteHero } from "@/components/route/route-hero";
 import { RouteItinerary } from "@/components/route/route-itinerary";
 import { RouteNotFound } from "@/components/route/route-not-found";
@@ -58,6 +59,7 @@ export default async function RouteDetailPage({ params }: RouteDetailPageProps) 
         <section className="roava-shell route-detail-layout">
           <div className="route-detail-main">
             <RouteStats route={route} routeProfile={routeProfile} provinces={provinces} />
+            <RouteDurationSelector routeProfile={routeProfile} />
             <RouteItinerary days={days} />
             <RecommendedStops places={recommendedStops} />
           </div>
