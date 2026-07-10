@@ -49,7 +49,9 @@ const buttonRowStyle: CSSProperties = {
 };
 
 const buttonBaseStyle: CSSProperties = {
-  border: "1px solid var(--line)",
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: "var(--line)",
   borderRadius: 999,
   background: "white",
   color: "var(--forest)",
