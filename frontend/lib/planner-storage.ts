@@ -417,6 +417,23 @@ export function importRouteTimeline(draft: PlannerDraft, routeImport: PlannerRou
   };
 }
 
+export function createPlannerDraftFromRouteImport(routeImport: PlannerRouteImportPlan): PlannerRouteImportResult {
+  const freshDraft = createPlannerDraft();
+  const durationDays = clampDuration(routeImport.durationDays);
+  const exactDurationDraft = syncDraft({
+    ...freshDraft,
+    durationDays,
+    returnDate: addDays(freshDraft.departureDate, durationDays - 1),
+    days: Array.from({ length: durationDays }, (_, index) => ({ dayNumber: index + 1, items: [] })),
+    items: [],
+  });
+
+  return importRouteTimeline(exactDurationDraft, {
+    ...routeImport,
+    durationDays,
+  });
+}
+
 export function addPlannerItem(draft: PlannerDraft, item: PlannerItemInput): { draft: PlannerDraft; status: PlannerAddStatus } {
   return addPlannerItemToDay(draft, item, 1);
 }

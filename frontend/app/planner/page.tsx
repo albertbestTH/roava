@@ -1,8 +1,12 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TripPlanner } from "@/components/planner/trip-planner";
+import { getRouteProfileBySlug } from "@/lib/data/route-profiles";
 import { getCategories, getPlaces, getProvinces, getRoutes } from "@/lib/mock-db";
-import type { PlannerCatalogItem, PlannerProvinceOption, PlannerRouteImportDay, PlannerRouteImportStop } from "@/types/planner";
+import { generateJourneyPlan } from "@/lib/rti/generate-journey-plan";
+import type { JourneyPlan } from "@/types/journey";
+import type { PlannerCatalogItem, PlannerProvinceOption, PlannerRouteImportDay, PlannerRouteImportPlan, PlannerRouteImportStop } from "@/types/planner";
+import type { RouteProfile } from "@/types/route";
 import { roavaStyles } from "../roava-styles";
 import { plannerStyles } from "./planner-styles";
 
@@ -15,13 +19,81 @@ function isRouteImportStop(stop: PlannerRouteImportStop | null): stop is Planner
 }
 
 interface PlannerPageProps {
-  searchParams?: Promise<{ destination?: string | string[] }>;
+  searchParams?: Promise<{
+    destination?: string | string[];
+    route?: string | string[];
+    days?: string | string[];
+  }>;
+}
+
+function getFirstSearchParam(value?: string | string[]) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function normalizeJourneyDays(value: string | undefined, profile: RouteProfile) {
+  const parsedDays = Number(value);
+  if (Number.isFinite(parsedDays) && parsedDays > 0) return Math.floor(parsedDays);
+
+  return profile.recommendedDurationRange.idealDays
+    ?? profile.recommendedDurationRange.minDays
+    ?? 1;
+}
+
+function buildJourneyImportPlan(
+  profile: RouteProfile,
+  plan: JourneyPlan,
+  routeItem: PlannerCatalogItem,
+  placesById: Map<string, ReturnType<typeof getPlaces>[number]>,
+  provincesById: Map<string, ReturnType<typeof getProvinces>[number]>,
+  categoriesById: Map<string, ReturnType<typeof getCategories>[number]>,
+): PlannerRouteImportPlan {
+  return {
+    routeItem: {
+      entityType: routeItem.entityType,
+      entityId: routeItem.entityId,
+      slug: routeItem.slug,
+      title: routeItem.title,
+      subtitle: routeItem.subtitle,
+      image: routeItem.image,
+      sourcePath: routeItem.sourcePath,
+    },
+    routeTitle: profile.title,
+    routeSubtitle: profile.adaptiveSummary,
+    durationDays: plan.normalizedDays,
+    days: plan.days.map((day) => ({
+      dayNumber: day.dayNumber,
+      title: day.title,
+      summary: day.notes.join(" ") || undefined,
+      stops: day.stops.flatMap((stop, index): PlannerRouteImportStop[] => {
+        if (!stop.placeId) return [];
+        const place = placesById.get(stop.placeId);
+        if (!place) return [];
+        const province = provincesById.get(place.provinceId);
+        const category = categoriesById.get(place.category);
+
+        return [{
+          entityType: "place",
+          entityId: place.id,
+          slug: place.slug,
+          title: place.nameTh,
+          subtitle: [category?.labelTh, province?.nameTh].filter(Boolean).join(" / "),
+          image: place.coverImageUrl,
+          sourcePath: "/places/" + place.slug,
+          stopId: stop.id,
+          dayNumber: day.dayNumber,
+          order: index + 1,
+          note: stop.note,
+        }];
+      }),
+    })),
+  };
 }
 
 export default async function PlannerPage({ searchParams }: PlannerPageProps) {
   const resolvedSearchParams = await searchParams;
-  const destinationParam = resolvedSearchParams?.destination;
-  const initialDestinationSlug = Array.isArray(destinationParam) ? destinationParam[0] : destinationParam;
+  const initialDestinationSlug = getFirstSearchParam(resolvedSearchParams?.destination);
+  const routeSlug = getFirstSearchParam(resolvedSearchParams?.route);
+  const daysParam = getFirstSearchParam(resolvedSearchParams?.days);
   const routes = getRoutes();
   const places = getPlaces();
   const provinces = getProvinces();
@@ -126,12 +198,37 @@ export default async function PlannerPage({ searchParams }: PlannerPageProps) {
     }))
     .sort((a, b) => a.name.localeCompare(b.name, "th"));
 
+  const journeyProfile = routeSlug ? getRouteProfileBySlug(routeSlug) : undefined;
+  const journeyRouteItem = journeyProfile
+    ? routeCatalog.find((route) => route.slug === journeyProfile.slug)
+    : undefined;
+  const journeyImportPlan = journeyProfile && journeyRouteItem
+    ? buildJourneyImportPlan(
+        journeyProfile,
+        generateJourneyPlan(journeyProfile, {
+          days: normalizeJourneyDays(daysParam, journeyProfile),
+          pace: "balanced",
+        }).plan,
+        journeyRouteItem,
+        placeById,
+        provinceById,
+        categoryById,
+      )
+    : undefined;
+  const journeyDestinationSlug = journeyProfile?.plannerContext.destinationProvinceSlugs[0];
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: roavaStyles + plannerStyles }} />
       <main className="roava-page planner-page">
         <SiteHeader />
-        <TripPlanner routeCatalog={routeCatalog} placeCatalog={placeCatalog} provinceOptions={provinceOptions} initialDestinationSlug={initialDestinationSlug} />
+        <TripPlanner
+          routeCatalog={routeCatalog}
+          placeCatalog={placeCatalog}
+          provinceOptions={provinceOptions}
+          initialDestinationSlug={initialDestinationSlug ?? journeyDestinationSlug}
+          initialJourneyImportPlan={journeyImportPlan}
+        />
         <SiteFooter />
       </main>
     </>

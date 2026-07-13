@@ -6,6 +6,7 @@ import {
   addPlannerItemToDay,
   clearPlannerDraft,
   createPlannerDraft,
+  createPlannerDraftFromRouteImport,
   hasPlannerItem,
   importRouteTimeline,
   movePlannerItemToDay,
@@ -24,6 +25,7 @@ import type {
   PlannerDraftItem,
   PlannerMigrationStatus,
   PlannerProvinceOption,
+  PlannerRouteImportPlan,
   PlannerRouteImportDay,
   PlannerTravelStyle,
 } from "@/types/planner";
@@ -33,6 +35,7 @@ export interface TripPlannerProps {
   placeCatalog: PlannerCatalogItem[];
   provinceOptions: PlannerProvinceOption[];
   initialDestinationSlug?: string;
+  initialJourneyImportPlan?: PlannerRouteImportPlan;
 }
 
 type SaveState = "idle" | "saving" | "saved";
@@ -396,7 +399,13 @@ function PlannerDayCard({
   );
 }
 
-export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions, initialDestinationSlug }: TripPlannerProps) {
+export function TripPlanner({
+  routeCatalog,
+  placeCatalog,
+  provinceOptions,
+  initialDestinationSlug,
+  initialJourneyImportPlan,
+}: TripPlannerProps) {
   const [draft, setDraft] = useState<PlannerDraft | null>(null);
   const [migrationStatus, setMigrationStatus] = useState<PlannerMigrationStatus>("fresh");
   const [selectedRouteId, setSelectedRouteId] = useState("");
@@ -413,26 +422,33 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions, initi
 
   useEffect(() => {
     const result = readPlannerDraftWithMeta();
+    const hasUsableStoredDraft = result.hasStoredDraft && result.migrationStatus !== "fresh";
+    const journeyImport = !hasUsableStoredDraft && initialJourneyImportPlan
+      ? createPlannerDraftFromRouteImport(initialJourneyImportPlan)
+      : undefined;
+    const initialDraft = journeyImport?.draft ?? result.draft;
     const destinationProvince = initialDestinationSlug
       ? provinceOptions.find((province) => province.slug === initialDestinationSlug)
       : undefined;
-    const savedProvinceId = !result.hasStoredDraft && destinationProvince
+    const savedProvinceId = !hasUsableStoredDraft && destinationProvince
       ? destinationProvince.id
       : (provinceOptions[0]?.id ?? "");
     const savedTravelStyle: PlannerTravelStyle = "scenic";
-    setDraft(result.draft);
+    setDraft(initialDraft);
     setMigrationStatus(result.migrationStatus);
     setGuideProvinceId(savedProvinceId);
     setGuideTravelStyle(savedTravelStyle);
     setNotice(
-      result.migrationStatus === "migrated_flat_v1"
+      journeyImport
+        ? `นำเข้าเส้นทางเป็นแผน ${journeyImport.durationDays} วันแล้ว คุณแก้ไขและย้ายแต่ละจุดแวะได้ตามต้องการ`
+        : result.migrationStatus === "migrated_flat_v1"
         ? "ย้ายฉบับร่างเดิมเข้าสู่ Day 1 แล้ว คุณสามารถกระจายรายการไปยังวันอื่นได้เอง"
         : result.migrationStatus === "migrated_travel_dates"
           ? "เพิ่มวันเดินทางให้ฉบับร่างเดิมแล้ว รายการเดิมยังอยู่ครบ"
         : "ฉบับร่างจะถูกบันทึกในเครื่องนี้โดยอัตโนมัติ",
     );
     hasLoadedDraft.current = true;
-  }, [initialDestinationSlug, provinceOptions]);
+  }, [initialDestinationSlug, initialJourneyImportPlan, provinceOptions]);
 
   useEffect(() => {
     if (!draft || !hasLoadedDraft.current) return;
