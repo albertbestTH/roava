@@ -98,6 +98,7 @@ export function RouteDurationSelector({ routeProfile }: { routeProfile: RoutePro
     () => generateJourneyPlan(routeProfile, { days: selectedDays, pace: "balanced" }),
     [routeProfile, selectedDays],
   );
+  const plannerHref = `/planner?route=${encodeURIComponent(generatedResult.plan.templateSlug)}&days=${selectedDays}`;
 
   return (
     <section className="route-detail-section" id="itinerary" style={sectionStyle}>
@@ -129,7 +130,7 @@ export function RouteDurationSelector({ routeProfile }: { routeProfile: RoutePro
           })}
         </div>
       </div>
-      <AdaptiveJourneyPreview result={generatedResult} />
+      <AdaptiveJourneyPreview plannerHref={plannerHref} result={generatedResult} />
     </section>
   );
 }

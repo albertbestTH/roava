@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import type { GenerateJourneyPlanResult } from "@/types/journey";
 import { RouteTimeline } from "./route-timeline";
 
@@ -88,6 +89,50 @@ const explanationListStyle: CSSProperties = {
   lineHeight: 1.55,
 };
 
+const ctaPanelStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 16,
+  flexWrap: "wrap",
+  border: "1px solid rgba(22,95,67,.16)",
+  borderRadius: 16,
+  background: "#eef6f0",
+  padding: 16,
+};
+
+const ctaTextStyle: CSSProperties = {
+  display: "grid",
+  gap: 4,
+};
+
+const ctaTitleStyle: CSSProperties = {
+  color: "var(--forest)",
+  fontSize: 14,
+  fontWeight: 950,
+};
+
+const ctaLeadStyle: CSSProperties = {
+  color: "var(--muted)",
+  fontSize: 13,
+  lineHeight: 1.55,
+};
+
+const ctaLinkStyle: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  minHeight: 44,
+  borderRadius: 999,
+  background: "var(--forest)",
+  color: "white",
+  padding: "10px 16px",
+  fontSize: 13,
+  fontWeight: 950,
+  textDecoration: "none",
+  boxShadow: "0 16px 32px rgba(22,95,67,.18)",
+};
+
 function toTravelerWarning(warning: string) {
   return warning
     .replaceAll("anchor", "จุดหลัก")
@@ -115,7 +160,7 @@ function toTravelerExplanation(explanation: string) {
   return toTravelerWarning(explanation);
 }
 
-export function AdaptiveJourneyPreview({ result }: { result: GenerateJourneyPlanResult }) {
+export function AdaptiveJourneyPreview({ plannerHref, result }: { plannerHref: string; result: GenerateJourneyPlanResult }) {
   const { plan, warnings } = result;
   const travelerWarnings = warnings.map(toTravelerWarning);
   const travelerExplanations = plan.explanations.map(toTravelerExplanation);
@@ -138,6 +183,17 @@ export function AdaptiveJourneyPreview({ result }: { result: GenerateJourneyPlan
         </div>
       ) : null}
       <RouteTimeline plan={plan} />
+      <div style={ctaPanelStyle}>
+        <div style={ctaTextStyle}>
+          <b style={ctaTitleStyle}>พร้อมวางแผนต่อจากแผนนี้</b>
+          <span style={ctaLeadStyle}>
+            ส่งเส้นทางนี้พร้อมจำนวน {plan.normalizedDays} วันไปยัง Planner เพื่อปรับรายละเอียดต่อ
+          </span>
+        </div>
+        <Link aria-label={`ใช้แผน ${plan.normalizedDays} วันนี้ใน Planner`} href={plannerHref} style={ctaLinkStyle}>
+          ใช้แผนนี้ใน Planner
+        </Link>
+      </div>
       {travelerExplanations.length > 0 ? (
         <aside style={explanationStyle}>
           <b style={explanationTitleStyle}>เหตุผลที่ Roava แนะนำ</b>
