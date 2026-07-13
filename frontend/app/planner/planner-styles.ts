@@ -16,8 +16,9 @@ export const plannerStyles = `
 }
 .planner-control-panel,
 .planner-catalog-panel,
-.planner-summary-panel {
-  padding: 24px;
+.planner-summary-panel,
+.planner-ready-panel {
+  padding: 20px;
 }
 .planner-panel-header {
   display: flex;
@@ -27,14 +28,16 @@ export const plannerStyles = `
   margin-bottom: 18px;
 }
 .planner-panel-header p,
-.planner-summary-panel > p {
+.planner-summary-panel > p,
+.planner-ready-panel > p {
   margin: 0 0 8px;
   color: var(--forest);
   font-size: 12px;
   font-weight: 900;
 }
 .planner-panel-header h2,
-.planner-summary-panel h2 {
+.planner-summary-panel h2,
+.planner-ready-panel h2 {
   margin: 0;
   font-size: 26px;
   line-height: 1.18;
@@ -284,13 +287,20 @@ export const plannerStyles = `
   gap: 10px;
   justify-content: center;
 }
-.planner-summary-panel {
+.planner-sidebar {
   position: sticky;
-  top: 22px;
+  top: 110px;
+  align-self: start;
+  display: grid;
+  gap: 12px;
+  max-height: calc(100vh - 126px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 .planner-starting-point {
   display: block;
-  margin-top: 10px;
+  margin-top: 8px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.5;
@@ -299,7 +309,7 @@ export const plannerStyles = `
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin: 18px 0;
+  margin: 14px 0;
 }
 .planner-summary-grid article {
   border-radius: 14px;
@@ -321,12 +331,16 @@ export const plannerStyles = `
 }
 .planner-summary-note {
   display: block;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.55;
 }
-.planner-summary-panel .primary-button {
+.planner-ready-panel h2 {
+  margin-bottom: 14px;
+  font-size: 22px;
+}
+.planner-ready-panel .primary-button {
   width: 100%;
 }
 .planner-loading {
@@ -600,8 +614,10 @@ export const plannerStyles = `
   .planner-layout {
     grid-template-columns: 1fr;
   }
-  .planner-summary-panel {
+  .planner-sidebar {
     position: static;
+    max-height: none;
+    overflow: visible;
   }
 }
 @media (max-width: 760px) {

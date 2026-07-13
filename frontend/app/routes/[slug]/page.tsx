@@ -11,6 +11,7 @@ import { buildRouteProfile, getRouteProfileBySlug } from "@/lib/data/route-profi
 import { getPlaces, getProvinces, getRouteBySlug } from "@/lib/mock-db";
 import type { Place } from "@/types/place";
 import { roavaStyles } from "../../roava-styles";
+import { routeDetailStyles } from "./route-detail-styles";
 
 type RouteDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -47,6 +48,7 @@ export default async function RouteDetailPage({ params }: RouteDetailPageProps) 
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: roavaStyles }} />
+      <style>{routeDetailStyles}</style>
       <main className="roava-page">
         <SiteHeader />
         <RouteHero route={route} routeProfile={routeProfile} provinces={provinces} />
@@ -56,7 +58,9 @@ export default async function RouteDetailPage({ params }: RouteDetailPageProps) 
             <RouteDurationSelector routeProfile={routeProfile} />
             <RecommendedStops places={recommendedStops} />
           </div>
-          <ReadyToGoChecklist items={route.readyToGoItems} />
+          <div className="route-ready-sidebar">
+            <ReadyToGoChecklist items={route.readyToGoItems} />
+          </div>
         </section>
         <SiteFooter />
       </main>

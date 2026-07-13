@@ -797,31 +797,38 @@ export function TripPlanner({ routeCatalog, placeCatalog, provinceOptions, initi
           </section>
         </div>
 
-        <aside className="panel planner-summary-panel">
-          <p>Trip Summary</p>
-          <h2>{draft.name || "ทริปใหม่ของฉัน"}</h2>
-          {selectedStartingProvince ? <span className="planner-starting-point">เริ่มจากจังหวัด{selectedStartingProvince.name}</span> : null}
-          <span className="planner-starting-point">เดินทาง {draft.departureDate} ถึง {draft.returnDate}</span>
-          <div className="planner-summary-grid">
-            <article>
-              <span>ระยะเวลา</span>
-              <b>{draft.durationDays} วัน</b>
-            </article>
-            <article>
-              <span>เส้นทาง</span>
-              <b>{routeCount}</b>
-            </article>
-            <article>
-              <span>สถานที่</span>
-              <b>{placeCount}</b>
-            </article>
-            <article>
-              <span>ทั้งหมด</span>
-              <b>{draft.items.length}</b>
-            </article>
-          </div>
-          <span className="planner-summary-note">บันทึกล่าสุด: {formatUpdatedAt(draft.updatedAt)}</span>
-          <a className="primary-button" href="/routes">หาเส้นทางเพิ่ม</a>
+        <aside className="planner-sidebar">
+          <section className="panel planner-summary-panel">
+            <p>Trip Summary</p>
+            <h2>{draft.name || "ทริปใหม่ของฉัน"}</h2>
+            {selectedStartingProvince ? <span className="planner-starting-point">เริ่มจากจังหวัด{selectedStartingProvince.name}</span> : null}
+            <span className="planner-starting-point">เดินทาง {draft.departureDate} ถึง {draft.returnDate}</span>
+            <div className="planner-summary-grid">
+              <article>
+                <span>ระยะเวลา</span>
+                <b>{draft.durationDays} วัน</b>
+              </article>
+              <article>
+                <span>เส้นทาง</span>
+                <b>{routeCount}</b>
+              </article>
+              <article>
+                <span>สถานที่</span>
+                <b>{placeCount}</b>
+              </article>
+              <article>
+                <span>ทั้งหมด</span>
+                <b>{draft.items.length}</b>
+              </article>
+            </div>
+            <span className="planner-summary-note">บันทึกล่าสุด: {formatUpdatedAt(draft.updatedAt)}</span>
+          </section>
+
+          <section className="panel planner-ready-panel">
+            <p>Ready to Go</p>
+            <h2>พร้อมวางแผนทริปต่อ</h2>
+            <a className="primary-button" href="/routes">หาเส้นทางเพิ่ม</a>
+          </section>
         </aside>
       </section>
     </>
